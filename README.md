@@ -78,17 +78,44 @@ and the `external` kind draws with a dashed border.
 
 ## Contact form
 
-`app/api/contact/route.ts` sends through [Resend](https://resend.com) when two environment
-variables are set in Vercel:
+`app/api/contact/route.ts` sends through [Resend](https://resend.com). It needs **one**
+environment variable:
 
 ```
 RESEND_API_KEY=re_xxxxxxxx
-CONTACT_FROM=Portfolio <site@yourdomain.com>
 ```
 
-Until they are set, the form returns a clear "not wired up yet" state and offers the visitor a
+The sender defaults to `onboarding@resend.dev`, Resend's shared address, which needs no domain
+and no DNS. Resend will only deliver from that address **to the email the Resend account is
+registered to** — which is exactly where this form sends, so the default works as long as the
+Resend account uses `nidhishnandan15@gmail.com`.
+
+To send from a branded address later, verify a domain in Resend and add:
+
+```
+CONTACT_FROM=Nidhish Nandan <hello@yourdomain.com>
+```
+
+Check the configuration at any time without sending anything:
+
+```bash
+curl -s https://<your-site>/api/contact/ | jq
+```
+
+It reports whether a key is present and which sender is in use — never the values.
+
+Until a key is set, the form returns a clear "not wired up yet" state and offers the visitor a
 pre-filled `mailto:` instead — it never pretends a message was delivered. Direct email, phone,
 LinkedIn and GitHub are shown on the contact page regardless.
+
+### Abuse controls
+
+- An off-screen honeypot field; a filled one is accepted silently so a bot learns nothing.
+- Four messages per IP per ten minutes. Serverless runs several instances, so this bounds a flood
+  rather than eliminating it.
+- Newlines stripped from header-bound values, so a crafted subject or address cannot inject
+  headers.
+- Provider errors are logged for the owner and never returned to the visitor.
 
 ## Accessibility and performance
 
