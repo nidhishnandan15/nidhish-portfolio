@@ -8,7 +8,15 @@ type State = "idle" | "sending" | "sent" | "error" | "unconfigured";
 export default function ContactForm() {
   const [state, setState] = useState<State>("idle");
   const [message, setMessage] = useState("");
-  const [draft, setDraft] = useState({ name: "", email: "", org: "", subject: "", body: "" });
+  const [draft, setDraft] = useState({
+    name: "",
+    email: "",
+    org: "",
+    subject: "",
+    body: "",
+    // Honeypot. Hidden from people and from assistive technology; bots fill it.
+    website: "",
+  });
 
   const mailto = `mailto:${profile.email}?subject=${encodeURIComponent(
     draft.subject || "Enquiry from your portfolio",
@@ -65,6 +73,18 @@ export default function ContactForm() {
           , or write to {profile.email}.
         </div>
       )}
+
+      <div aria-hidden="true" style={{ position: "absolute", left: "-9999px", top: 0 }}>
+        <label htmlFor="c-website">Leave this field empty</label>
+        <input
+          id="c-website"
+          name="website"
+          tabIndex={-1}
+          autoComplete="off"
+          value={draft.website}
+          onChange={(e) => setDraft({ ...draft, website: e.target.value })}
+        />
+      </div>
 
       <div className="field">
         <label htmlFor="c-name">YOUR NAME</label>
