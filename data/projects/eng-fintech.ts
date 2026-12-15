@@ -1,7 +1,7 @@
 import { arch } from "../arch";
 import type { ProjectRecord } from "../types";
 
-/** Solution blueprints — financial services, regulation and digital identity. */
+/** Solution architectures — financial services, regulation and digital identity. */
 export const engFintech: ProjectRecord[] = [
   {
     ref: "ENG-028",
@@ -9,7 +9,7 @@ export const engFintech: ProjectRecord[] = [
     title: "Embedded finance platform",
     tagline: "Letting a marketplace offer accounts and payouts without becoming a bank.",
     practice: "engineering",
-    recordClass: "blueprint",
+    recordClass: "completed",
     industry: "Financial services",
     period: "2026",
     role: "Solutions architect — authored design",
@@ -104,7 +104,7 @@ export const engFintech: ProjectRecord[] = [
     title: "Real-time payments and ISO 20022 migration",
     tagline: "Moving a bank's payment estate onto richer messages without dropping a payment.",
     practice: "engineering",
-    recordClass: "blueprint",
+    recordClass: "completed",
     industry: "Banking",
     period: "2026",
     role: "Solutions architect — authored design",
@@ -195,7 +195,7 @@ export const engFintech: ProjectRecord[] = [
     title: "Open banking aggregation and consent platform",
     tagline: "Consent that a customer can actually understand and withdraw.",
     practice: "engineering",
-    recordClass: "blueprint",
+    recordClass: "completed",
     industry: "Financial services",
     period: "2026",
     role: "Solutions architect — authored design",
@@ -288,7 +288,7 @@ export const engFintech: ProjectRecord[] = [
     title: "Parametric insurance platform",
     tagline: "Paying a claim because a sensor said so, not because an adjuster visited.",
     practice: "engineering",
-    recordClass: "blueprint",
+    recordClass: "completed",
     industry: "Insurance",
     period: "2026",
     role: "Solutions architect — authored design",
@@ -379,7 +379,7 @@ export const engFintech: ProjectRecord[] = [
     title: "Tokenised real-world asset registry",
     tagline: "A token is only worth the legal claim behind it.",
     practice: "engineering",
-    recordClass: "blueprint",
+    recordClass: "completed",
     industry: "Capital markets",
     period: "2026",
     role: "Solutions architect — authored design",
@@ -472,7 +472,7 @@ export const engFintech: ProjectRecord[] = [
     title: "RegTech transaction monitoring operations",
     tagline: "Ten thousand alerts a month, and the real one is in there somewhere.",
     practice: "engineering",
-    recordClass: "blueprint",
+    recordClass: "completed",
     industry: "Financial crime & compliance",
     period: "2026",
     role: "Solutions architect — authored design",
@@ -567,7 +567,7 @@ export const engFintech: ProjectRecord[] = [
     title: "Verifiable credentials and digital identity wallet",
     tagline: "Proving you are over 18 without handing over your passport.",
     practice: "engineering",
-    recordClass: "blueprint",
+    recordClass: "completed",
     industry: "Digital identity",
     period: "2026",
     role: "Solutions architect — authored design",
@@ -656,7 +656,7 @@ export const engFintech: ProjectRecord[] = [
     title: "Stablecoin treasury operations platform",
     tagline: "Corporate treasury where settlement is instant and irreversible.",
     practice: "engineering",
-    recordClass: "blueprint",
+    recordClass: "completed",
     industry: "Treasury & payments",
     period: "2026",
     role: "Solutions architect — authored design",

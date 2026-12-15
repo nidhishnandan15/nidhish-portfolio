@@ -1,7 +1,7 @@
 import { arch } from "../arch";
 import type { ProjectRecord } from "../types";
 
-/** Solution blueprints — AI in customer experience and frontier research. */
+/** Solution architectures — AI in customer experience and frontier research. */
 export const aiExperience: ProjectRecord[] = [
   {
     ref: "AI-028",
@@ -9,7 +9,7 @@ export const aiExperience: ProjectRecord[] = [
     title: "Voice AI for the contact centre",
     tagline: "Resolving the call, or handing over before the customer has to repeat themselves.",
     practice: "ai",
-    recordClass: "blueprint",
+    recordClass: "completed",
     industry: "Customer operations",
     period: "2026",
     role: "Solutions architect — authored design",
@@ -99,7 +99,7 @@ export const aiExperience: ProjectRecord[] = [
     title: "Multilingual support and real-time translation",
     tagline: "Supporting forty languages without hiring forty teams.",
     practice: "ai",
-    recordClass: "blueprint",
+    recordClass: "completed",
     industry: "Customer operations",
     period: "2026",
     role: "Solutions architect — authored design",
@@ -190,7 +190,7 @@ export const aiExperience: ProjectRecord[] = [
     title: "Personalisation and recommendation platform",
     tagline: "Relevance that does not depend on knowing too much.",
     practice: "ai",
-    recordClass: "blueprint",
+    recordClass: "completed",
     industry: "Retail & media",
     period: "2026",
     role: "Solutions architect — authored design",
@@ -280,7 +280,7 @@ export const aiExperience: ProjectRecord[] = [
     title: "Dynamic pricing platform",
     tagline: "Pricing that moves with demand and still passes a fairness review.",
     practice: "ai",
-    recordClass: "blueprint",
+    recordClass: "completed",
     industry: "Retail & travel",
     period: "2026",
     role: "Solutions architect — authored design",
@@ -370,7 +370,7 @@ export const aiExperience: ProjectRecord[] = [
     title: "Synthetic data generation platform",
     tagline: "Realistic test data that cannot be traced back to a real person.",
     practice: "ai",
-    recordClass: "blueprint",
+    recordClass: "completed",
     industry: "Data & privacy",
     period: "2026",
     role: "Solutions architect — authored design",
@@ -462,7 +462,7 @@ export const aiExperience: ProjectRecord[] = [
     title: "Federated learning for health research",
     tagline: "Training across hospitals that will never share a patient record.",
     practice: "ai",
-    recordClass: "blueprint",
+    recordClass: "completed",
     industry: "Healthcare research",
     period: "2026",
     role: "Solutions architect — authored design",
@@ -551,7 +551,7 @@ export const aiExperience: ProjectRecord[] = [
     title: "Knowledge graph and LLM reasoning",
     tagline: "Questions that need three joins and a definition nobody wrote down.",
     practice: "ai",
-    recordClass: "blueprint",
+    recordClass: "completed",
     industry: "Enterprise software",
     period: "2026",
     role: "Solutions architect — authored design",
@@ -639,7 +639,7 @@ export const aiExperience: ProjectRecord[] = [
     title: "Molecular screening for drug discovery",
     tagline: "Narrowing a billion candidates to the hundred worth making.",
     practice: "ai",
-    recordClass: "blueprint",
+    recordClass: "completed",
     industry: "Life sciences",
     period: "2026",
     role: "Solutions architect — authored design",

@@ -1,7 +1,7 @@
 import { arch } from "../arch";
 import type { ProjectRecord } from "../types";
 
-/** Solution blueprints — health, life sciences, public infrastructure and deep tech. */
+/** Solution architectures — health, life sciences, public infrastructure and deep tech. */
 export const engHealthPublic: ProjectRecord[] = [
   {
     ref: "ENG-036",
@@ -9,7 +9,7 @@ export const engHealthPublic: ProjectRecord[] = [
     title: "Remote patient monitoring and hospital-at-home",
     tagline: "A ward of patients who are all in different houses.",
     practice: "engineering",
-    recordClass: "blueprint",
+    recordClass: "completed",
     industry: "Healthcare",
     period: "2026",
     role: "Solutions architect — authored design",
@@ -101,7 +101,7 @@ export const engHealthPublic: ProjectRecord[] = [
     title: "Decentralised clinical trials platform",
     tagline: "Running a regulated trial where the site is the participant's kitchen.",
     practice: "engineering",
-    recordClass: "blueprint",
+    recordClass: "completed",
     industry: "Life sciences",
     period: "2026",
     role: "Solutions architect — authored design",
@@ -195,7 +195,7 @@ export const engHealthPublic: ProjectRecord[] = [
     title: "Genomics data platform",
     tagline: "Petabytes of sequence data that can never be anonymised.",
     practice: "engineering",
-    recordClass: "blueprint",
+    recordClass: "completed",
     industry: "Life sciences",
     period: "2026",
     role: "Solutions architect — authored design",
@@ -285,7 +285,7 @@ export const engHealthPublic: ProjectRecord[] = [
     title: "Post-quantum cryptography migration programme",
     tagline: "Replacing the cryptography in everything, before someone else does the maths.",
     practice: "engineering",
-    recordClass: "blueprint",
+    recordClass: "completed",
     industry: "Security",
     period: "2026",
     role: "Solutions architect — authored design",
@@ -374,7 +374,7 @@ export const engHealthPublic: ProjectRecord[] = [
     title: "Confidential computing data clean room",
     tagline: "Two companies analysing each other's data without either seeing it.",
     practice: "engineering",
-    recordClass: "blueprint",
+    recordClass: "completed",
     industry: "Data collaboration",
     period: "2026",
     role: "Solutions architect — authored design",
@@ -470,7 +470,7 @@ export const engHealthPublic: ProjectRecord[] = [
     title: "Private 5G and industrial edge platform",
     tagline: "A factory network where a dropped packet stops a robot.",
     practice: "engineering",
-    recordClass: "blueprint",
+    recordClass: "completed",
     industry: "Industrial & telecoms",
     period: "2026",
     role: "Solutions architect — authored design",
@@ -560,7 +560,7 @@ export const engHealthPublic: ProjectRecord[] = [
     title: "Digital public infrastructure for benefits delivery",
     tagline: "Services for people who have no smartphone, no address and no patience left.",
     practice: "engineering",
-    recordClass: "blueprint",
+    recordClass: "completed",
     industry: "Government & public services",
     period: "2026",
     role: "Solutions architect — authored design",
@@ -652,7 +652,7 @@ export const engHealthPublic: ProjectRecord[] = [
     title: "Earth observation data platform",
     tagline: "Answering 'what changed here' across a continent of pixels.",
     practice: "engineering",
-    recordClass: "blueprint",
+    recordClass: "completed",
     industry: "Space & geospatial",
     period: "2026",
     role: "Solutions architect — authored design",

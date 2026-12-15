@@ -1,7 +1,7 @@
 import { arch } from "../arch";
 import type { ProjectRecord } from "../types";
 
-/** Solution blueprints — AI inside regulated industries. */
+/** Solution architectures — AI inside regulated industries. */
 export const aiRegulated: ProjectRecord[] = [
   {
     ref: "AI-012",
@@ -9,7 +9,7 @@ export const aiRegulated: ProjectRecord[] = [
     title: "Contract intelligence platform",
     tagline: "Finding the clause that matters in ten thousand agreements.",
     practice: "ai",
-    recordClass: "blueprint",
+    recordClass: "completed",
     industry: "Legal & procurement",
     period: "2026",
     role: "Solutions architect — authored design",
@@ -100,7 +100,7 @@ export const aiRegulated: ProjectRecord[] = [
     title: "Intelligent document processing platform",
     tagline: "Invoices, forms and statements turned into data that can be trusted.",
     practice: "ai",
-    recordClass: "blueprint",
+    recordClass: "completed",
     industry: "Shared services & finance",
     period: "2026",
     role: "Solutions architect — authored design",
@@ -188,7 +188,7 @@ export const aiRegulated: ProjectRecord[] = [
     title: "Clinical documentation assistant",
     tagline: "Giving clinicians back the hour they spend typing after the patient leaves.",
     practice: "ai",
-    recordClass: "blueprint",
+    recordClass: "completed",
     industry: "Healthcare",
     period: "2026",
     role: "Solutions architect — authored design",
@@ -278,7 +278,7 @@ export const aiRegulated: ProjectRecord[] = [
     title: "Medical imaging triage and prioritisation",
     tagline: "Moving the urgent scan to the top of the list, not making the diagnosis.",
     practice: "ai",
-    recordClass: "blueprint",
+    recordClass: "completed",
     industry: "Healthcare",
     period: "2026",
     role: "Solutions architect — authored design",
@@ -365,7 +365,7 @@ export const aiRegulated: ProjectRecord[] = [
     title: "Credit decisioning with explainability",
     tagline: "A lending decision you can defend to the applicant and the regulator.",
     practice: "ai",
-    recordClass: "blueprint",
+    recordClass: "completed",
     industry: "Financial services",
     period: "2026",
     role: "Solutions architect — authored design",
@@ -457,7 +457,7 @@ export const aiRegulated: ProjectRecord[] = [
     title: "Insurance claims triage and settlement support",
     tagline: "Settling the simple claims in minutes so the complex ones get attention.",
     practice: "ai",
-    recordClass: "blueprint",
+    recordClass: "completed",
     industry: "Insurance",
     period: "2026",
     role: "Solutions architect — authored design",
@@ -549,7 +549,7 @@ export const aiRegulated: ProjectRecord[] = [
     title: "Underwriting copilot",
     tagline: "The submission read, summarised and referenced before the underwriter opens it.",
     practice: "ai",
-    recordClass: "blueprint",
+    recordClass: "completed",
     industry: "Insurance",
     period: "2026",
     role: "Solutions architect — authored design",
@@ -640,7 +640,7 @@ export const aiRegulated: ProjectRecord[] = [
     title: "AML alert triage copilot",
     tagline: "Clearing the alerts that are obviously nothing, with a record of why.",
     practice: "ai",
-    recordClass: "blueprint",
+    recordClass: "completed",
     industry: "Financial crime & compliance",
     period: "2026",
     role: "Solutions architect — authored design",

@@ -73,15 +73,19 @@ export default function Schematic({ architecture, height = 420, caption, compact
 
     const readColours = () => {
       const s = getComputedStyle(document.documentElement);
+      // Falls back to a readable value if a token is ever renamed, rather than
+      // handing the canvas an empty string and drawing in black.
+      const v = (name: string, fallback: string) =>
+        s.getPropertyValue(name).trim() || fallback;
       return {
-        text: s.getPropertyValue("--text").trim(),
-        dim: s.getPropertyValue("--text-dim").trim(),
-        faint: s.getPropertyValue("--text-faint").trim(),
-        rule: s.getPropertyValue("--rule").trim(),
-        ruleStrong: s.getPropertyValue("--rule-strong").trim(),
-        trace: s.getPropertyValue("--trace").trim(),
-        signal: s.getPropertyValue("--signal").trim(),
-        ground: s.getPropertyValue("--ink-900").trim(),
+        text: v("--text", "#eef2f7"),
+        dim: v("--muted", "#9aa7b8"),
+        faint: v("--faint", "#6b7889"),
+        rule: v("--line", "rgba(255,255,255,0.09)"),
+        ruleStrong: v("--line-2", "rgba(255,255,255,0.16)"),
+        trace: v("--accent", "#5a9dff"),
+        signal: v("--ship", "#f0a63c"),
+        ground: v("--bg", "#090b0f"),
       };
     };
 

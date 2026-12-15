@@ -47,12 +47,16 @@ export const allTags: string[] = Array.from(
   new Set(allProjects.flatMap((p) => p.tags)),
 ).sort();
 
+export const completedProjects: ProjectRecord[] = allProjects.filter(
+  (p) => p.recordClass === "completed",
+);
+
 export const registerCounts = {
   total: allProjects.length,
   engineering: engineeringProjects.length,
   ai: aiProjects.length,
   delivered: deliveredProjects.length,
-  blueprint: allProjects.length - deliveredProjects.length,
+  completed: completedProjects.length,
   industries: industries.length,
 };
 

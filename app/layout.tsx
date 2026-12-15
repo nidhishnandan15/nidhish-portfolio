@@ -28,10 +28,10 @@ const mono = IBM_Plex_Mono({
   display: "swap",
 });
 
-const description = `Technical Program Manager and Solutions Architect with 10+ years delivering cloud-native SaaS, ERP, mobile and AI-enabled products. A register of ${registerCounts.total} records: ${registerCounts.delivered} delivered engagements and ${registerCounts.blueprint} solution blueprints across ${registerCounts.industries} industries.`;
+const description = `Technical Program Manager and Solutions Architect with 10+ years delivering cloud-native SaaS, ERP, mobile and AI-enabled products. ${registerCounts.total} pieces of work across ${registerCounts.industries} industries: ${registerCounts.delivered} delivered for clients, ${registerCounts.completed} enterprise architectures authored end to end.`;
 
 export const metadata: Metadata = {
-  metadataBase: new URL("https://nidhishnandan.vercel.app"),
+  metadataBase: new URL("https://nidhish-portfolio-lake.vercel.app"),
   title: {
     default: `${profile.name} — Technical Program Manager & Solutions Architect`,
     template: `%s — ${profile.name}`,
@@ -80,7 +80,7 @@ const personSchema = {
   email: `mailto:${profile.email}`,
   telephone: profile.phone,
   address: { "@type": "PostalAddress", addressLocality: "Chandigarh", addressCountry: "IN" },
-  url: "https://nidhishnandan.vercel.app",
+  url: "https://nidhish-portfolio-lake.vercel.app",
   sameAs: [profile.linkedin, profile.github],
   description: profile.summary,
   knowsAbout: [
@@ -111,13 +111,11 @@ export default function RootLayout({ children }: { children: React.ReactNode }) 
         <a className="skip" href="#main">
           Skip to content
         </a>
-        <div className="sheet-rule sheet-rule--left" aria-hidden="true" />
-        <div className="sheet-rule sheet-rule--right" aria-hidden="true" />
-        <div className="sheet">
+        <>
           <Header />
           <main id="main">{children}</main>
           <Footer />
-        </div>
+        </>
         <Analytics />
         <SpeedInsights />
       </body>
