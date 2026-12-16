@@ -1,7 +1,7 @@
 import { arch } from "../arch";
 import type { ProjectRecord } from "../types";
 
-/** Solution blueprints — supply chain, mobility and industrial systems. */
+/** Solution architectures — supply chain, mobility and industrial systems. */
 export const engIndustry: ProjectRecord[] = [
   {
     ref: "ENG-020",
@@ -9,7 +9,7 @@ export const engIndustry: ProjectRecord[] = [
     title: "Pharma cold chain and serialisation platform",
     tagline: "Proving a vaccine stayed cold across four custodians and two borders.",
     practice: "engineering",
-    recordClass: "blueprint",
+    recordClass: "completed",
     industry: "Pharma & life sciences",
     period: "2026",
     role: "Solutions architect — authored design",
@@ -102,7 +102,7 @@ export const engIndustry: ProjectRecord[] = [
     title: "Port call optimisation platform",
     tagline: "Ships burning fuel to arrive early and wait at anchor.",
     practice: "engineering",
-    recordClass: "blueprint",
+    recordClass: "completed",
     industry: "Maritime & logistics",
     period: "2026",
     role: "Solutions architect — authored design",
@@ -194,7 +194,7 @@ export const engIndustry: ProjectRecord[] = [
     title: "Autonomous freight yard orchestration",
     tagline: "Mixing driverless yard tractors with human drivers who do not read protocol specs.",
     practice: "engineering",
-    recordClass: "blueprint",
+    recordClass: "completed",
     industry: "Logistics & automation",
     period: "2026",
     role: "Solutions architect — authored design",
@@ -285,7 +285,7 @@ export const engIndustry: ProjectRecord[] = [
     title: "Digital product passport for circular economy",
     tagline: "Telling a recycler what is inside a product twelve years after it shipped.",
     practice: "engineering",
-    recordClass: "blueprint",
+    recordClass: "completed",
     industry: "Manufacturing & circular economy",
     period: "2026",
     role: "Solutions architect — authored design",
@@ -376,7 +376,7 @@ export const engIndustry: ProjectRecord[] = [
     title: "Semiconductor fab MES integration layer",
     tagline: "Wafer-level genealogy across tools from vendors who disagree about everything.",
     practice: "engineering",
-    recordClass: "blueprint",
+    recordClass: "completed",
     industry: "Semiconductors",
     period: "2026",
     role: "Solutions architect — authored design",
@@ -469,7 +469,7 @@ export const engIndustry: ProjectRecord[] = [
     title: "Warehouse robotics fleet orchestration",
     tagline: "Three robot vendors, one floor, and a peak season that does not negotiate.",
     practice: "engineering",
-    recordClass: "blueprint",
+    recordClass: "completed",
     industry: "Logistics & automation",
     period: "2026",
     role: "Solutions architect — authored design",
@@ -564,7 +564,7 @@ export const engIndustry: ProjectRecord[] = [
     title: "Drone operations and traffic management",
     tagline: "Flying beyond visual line of sight without asking a human to watch every aircraft.",
     practice: "engineering",
-    recordClass: "blueprint",
+    recordClass: "completed",
     industry: "Aviation & inspection",
     period: "2026",
     role: "Solutions architect — authored design",
@@ -658,7 +658,7 @@ export const engIndustry: ProjectRecord[] = [
     title: "Precision agriculture data platform",
     tagline: "Field-level decisions from satellites, soil probes and a tractor with no signal.",
     practice: "engineering",
-    recordClass: "blueprint",
+    recordClass: "completed",
     industry: "AgTech",
     period: "2026",
     role: "Solutions architect — authored design",

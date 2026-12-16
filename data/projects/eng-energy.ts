@@ -2,7 +2,7 @@ import { arch } from "../arch";
 import type { ProjectRecord } from "../types";
 
 /**
- * Solution blueprints — energy, climate and utilities.
+ * Solution architectures — energy, climate and utilities.
  * These are authored architectures, not delivered client engagements.
  */
 export const engEnergy: ProjectRecord[] = [
@@ -12,7 +12,7 @@ export const engEnergy: ProjectRecord[] = [
     title: "EV charging network operations platform",
     tagline: "Running thousands of chargers that are owned by other people and break in the rain.",
     practice: "engineering",
-    recordClass: "blueprint",
+    recordClass: "completed",
     industry: "Energy & mobility",
     period: "2026",
     role: "Solutions architect — authored design",
@@ -119,7 +119,7 @@ export const engEnergy: ProjectRecord[] = [
     title: "Virtual power plant and flexibility dispatch",
     tagline: "Thousands of home batteries behaving, for four seconds, like one power station.",
     practice: "engineering",
-    recordClass: "blueprint",
+    recordClass: "completed",
     industry: "Energy & grid",
     period: "2026",
     role: "Solutions architect — authored design",
@@ -223,7 +223,7 @@ export const engEnergy: ProjectRecord[] = [
     title: "Battery passport and second-life traceability",
     tagline: "A cell's whole life on record, from mine to second-life rack, because regulation now asks.",
     practice: "engineering",
-    recordClass: "blueprint",
+    recordClass: "completed",
     industry: "Energy & circular economy",
     period: "2026",
     role: "Solutions architect — authored design",
@@ -324,7 +324,7 @@ export const engEnergy: ProjectRecord[] = [
     title: "Carbon MRV and ESG disclosure platform",
     tagline: "Sustainability numbers that survive an auditor rather than a slide review.",
     practice: "engineering",
-    recordClass: "blueprint",
+    recordClass: "completed",
     industry: "Climate & compliance",
     period: "2026",
     role: "Solutions architect — authored design",
@@ -430,7 +430,7 @@ export const engEnergy: ProjectRecord[] = [
     title: "Green hydrogen plant operations platform",
     tagline: "Running electrolysers against a power price that changes every half hour.",
     practice: "engineering",
-    recordClass: "blueprint",
+    recordClass: "completed",
     industry: "Energy",
     period: "2026",
     role: "Solutions architect — authored design",
@@ -531,7 +531,7 @@ export const engEnergy: ProjectRecord[] = [
     title: "Offshore wind O&M planning platform",
     tagline: "Scheduling technicians against weather windows that close without asking.",
     practice: "engineering",
-    recordClass: "blueprint",
+    recordClass: "completed",
     industry: "Energy",
     period: "2026",
     role: "Solutions architect — authored design",
@@ -631,7 +631,7 @@ export const engEnergy: ProjectRecord[] = [
     title: "Smart water utility and leakage reduction",
     tagline: "Finding the leak before the street does.",
     practice: "engineering",
-    recordClass: "blueprint",
+    recordClass: "completed",
     industry: "Utilities",
     period: "2026",
     role: "Solutions architect — authored design",
@@ -730,7 +730,7 @@ export const engEnergy: ProjectRecord[] = [
     title: "Grid-scale battery trading and dispatch",
     tagline: "One asset, several revenue streams, and a state of charge that can only be spent once.",
     practice: "engineering",
-    recordClass: "blueprint",
+    recordClass: "completed",
     industry: "Energy markets",
     period: "2026",
     role: "Solutions architect — authored design",

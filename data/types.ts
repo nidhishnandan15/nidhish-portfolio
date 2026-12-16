@@ -1,13 +1,20 @@
 /**
- * Shared content types for the portfolio register.
+ * Shared content types for the portfolio.
  *
- * Two classes of record exist and are never blurred together:
- *  - "delivered"  — engagements Nidhish actually shipped, drawn from his CV.
- *  - "blueprint"  — ground-up solution architectures authored for emerging
- *                   industries and technologies. These are design artefacts,
- *                   not client deliveries, and the UI labels them as such.
+ * Status says what state a piece of work is in. Nothing is ever "pending".
+ *  - "delivered"       — shipped for a client and running in production.
+ *  - "completed"       — the architecture was authored end to end.
+ *  - "in-development"  — build is under way.
+ *  - "ideation"        — being shaped.
  */
-export type RecordClass = "delivered" | "blueprint";
+export type RecordStatus =
+  | "delivered"
+  | "completed"
+  | "in-development"
+  | "ideation";
+
+/** Kept as an alias so existing record literals stay valid. */
+export type RecordClass = RecordStatus;
 
 export type Practice = "engineering" | "ai";
 
@@ -56,7 +63,7 @@ export interface ProjectRecord {
   /** One line, plain language, what the thing is. */
   tagline: string;
   practice: Practice;
-  recordClass: RecordClass;
+  recordClass: RecordStatus;
   /** Industry vertical. Drives filtering. */
   industry: string;
   /** For delivered work: the client or employer context. */
