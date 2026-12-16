@@ -1066,3 +1066,139 @@ select.chip {
     radial-gradient(ellipse 70% 50% at 75% 30%, var(--accent-soft), transparent 70%),
     radial-gradient(ellipse 50% 40% at 20% 80%, var(--accent-soft), transparent 70%);
 }
+
+/* =========================================================================
+   Mobile ergonomics
+   Measured at 375px: no horizontal overflow anywhere and form fields are 16px
+   so iOS does not zoom on focus, but several controls were below the 44px
+   minimum tap size. These raise them without changing the desktop look.
+   ========================================================================= */
+
+/* The stacked facts panel must not pin itself once it is below the content. */
+@media (max-width: 960px) {
+  .facts {
+    position: static;
+  }
+}
+
+@media (pointer: coarse), (max-width: 760px) {
+  .theme-btn,
+  .burger {
+    width: 2.75rem;
+    height: 2.75rem;
+  }
+
+  /* Padding rather than height, so the pill keeps its shape. */
+  .chip {
+    min-height: 44px;
+    padding-block: 0.7rem;
+  }
+
+  .search {
+    min-height: 44px;
+  }
+
+  /* Inline links in the footer and the open menu were 23px tall. */
+  .ftr-links {
+    gap: 0.25rem 1.5rem;
+  }
+
+  .ftr-links a {
+    display: inline-flex;
+    align-items: center;
+    min-height: 44px;
+  }
+
+  .hdr-nav[data-open="true"] a {
+    min-height: 44px;
+    display: flex;
+    align-items: center;
+  }
+
+  .hdr-name {
+    display: inline-flex;
+    align-items: center;
+    min-height: 44px;
+  }
+
+  /* Tag links on a record page are tap targets too. */
+  .tags li {
+    padding: 0.5rem 0.8rem;
+  }
+
+  .btn {
+    min-height: 44px;
+  }
+}
+
+/* ---------- Architecture, read as text ----------------------------------- */
+/* The canvas conveys shape but truncates labels on a narrow screen, and a
+   touch user has no hover to recover them. This is the same content in a form
+   anyone can read, and it doubles as the accessible description. */
+.schem-text {
+  border-top: 1px solid var(--line);
+  font-size: var(--t-sm);
+}
+
+.schem-text > summary {
+  cursor: pointer;
+  padding: 0.75rem 1rem;
+  color: var(--muted);
+  list-style: none;
+  min-height: 44px;
+  display: flex;
+  align-items: center;
+  gap: 0.5rem;
+}
+
+.schem-text > summary::-webkit-details-marker {
+  display: none;
+}
+
+.schem-text > summary::before {
+  content: "+";
+  color: var(--accent);
+  font-variant-numeric: tabular-nums;
+}
+
+.schem-text[open] > summary::before {
+  content: "−";
+}
+
+.schem-text > summary:hover {
+  color: var(--text);
+}
+
+.schem-text-body {
+  padding: 0 1rem 1.25rem;
+}
+
+.schem-text-body h4 {
+  font-size: var(--t-xs);
+  color: var(--accent);
+  font-weight: 500;
+  margin: 0.75rem 0 0.5rem;
+}
+
+.schem-text-body ul {
+  list-style: none;
+  margin: 0;
+  padding: 0;
+  display: grid;
+  gap: 0.4rem;
+}
+
+.schem-text-body li {
+  color: var(--muted);
+  line-height: 1.5;
+}
+
+.schem-text-body b {
+  color: var(--text);
+  font-weight: 550;
+}
+
+.schem-text-body em {
+  color: var(--faint);
+  font-style: normal;
+}
