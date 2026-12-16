@@ -14,10 +14,13 @@
 
   --text: #eef2f7;
   --muted: #9aa7b8;
-  --faint: #6b7889;
+  --faint: #8795a8;
 
   --accent: #5a9dff;
   --accent-soft: rgba(90, 157, 255, 0.13);
+  /* Text on an accent-filled button. White fails AA on this blue, so the dark
+     ground is used instead; light mode flips it back. */
+  --on-accent: #06121f;
   --ship: #f0a63c;
   --ship-soft: rgba(240, 166, 60, 0.13);
 
@@ -51,10 +54,11 @@
 
   --text: #0d1420;
   --muted: #53647a;
-  --faint: #7d8c9e;
+  --faint: #5f6e80;
 
   --accent: #1763d6;
   --accent-soft: rgba(23, 99, 214, 0.09);
+  --on-accent: #ffffff;
   --ship: #9a5a00;
   --ship-soft: rgba(154, 90, 0, 0.09);
 
@@ -129,7 +133,7 @@ a:hover {
 
 ::selection {
   background: var(--accent);
-  color: #fff;
+  color: var(--on-accent);
 }
 
 /* ---------- Layout ------------------------------------------------------- */
@@ -373,7 +377,8 @@ a:hover {
 .btn-primary {
   background: var(--accent);
   border-color: var(--accent);
-  color: #fff;
+  color: var(--on-accent);
+  font-weight: 600;
 }
 
 .btn-primary:hover {
@@ -947,7 +952,7 @@ select.chip {
   position: absolute;
   left: -9999px;
   background: var(--accent);
-  color: #fff;
+  color: var(--on-accent);
   padding: 0.7rem 1.1rem;
   z-index: 200;
   border-radius: 0 0 var(--radius) 0;

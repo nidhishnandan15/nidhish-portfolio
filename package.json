@@ -7,7 +7,11 @@
     "build": "next build",
     "start": "next start",
     "typecheck": "tsc --noEmit",
-    "lint": "next lint"
+    "lint": "next lint",
+    "test": "vitest run",
+    "test:watch": "vitest",
+    "test:coverage": "vitest run --coverage",
+    "verify": "npm run typecheck && npm run test && npm run build"
   },
   "dependencies": {
     "@vercel/analytics": "^2.0.1",
@@ -22,6 +26,18 @@
     "@types/react": "^19.3.3",
     "@types/react-dom": "^19.3.0",
     "@types/three": "^0.187.0",
-    "typescript": "^5.9.3"
+    "@vitest/coverage-v8": "^5.1.2",
+    "typescript": "^5.9.3",
+    "vitest": "^5.1.2"
+  },
+  "description": "Portfolio of Nidhish Nandan \u2014 Technical Program Manager and Solutions Architect.",
+  "license": "MIT",
+  "author": "Nidhish Nandan",
+  "engines": {
+    "node": ">=20.9.0"
+  },
+  "repository": {
+    "type": "git",
+    "url": "git+https://github.com/nidhishnandan15/nidhish-portfolio.git"
   }
 }
