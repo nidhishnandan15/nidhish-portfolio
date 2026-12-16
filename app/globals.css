@@ -1121,9 +1121,30 @@ select.chip {
     min-height: 44px;
   }
 
-  /* Tag links on a record page are tap targets too. */
+  /* Tag links on a record page are tap targets too. The <a> inside the <li>
+     is what gets tapped, so the padding has to live on the anchor — padding
+     the list item leaves a 16px link sitting inside a larger box. */
   .tags li {
+    padding: 0;
+  }
+
+  .tags li a {
+    display: flex;
+    align-items: center;
+    min-height: 44px;
+    padding: 0 0.8rem;
+  }
+
+  /* Tags with no link keep their own padding. */
+  .tags li:not(:has(a)) {
     padding: 0.5rem 0.8rem;
+  }
+
+  /* The back link at the top of a record page. */
+  .detail-head > .eyebrow {
+    min-height: 44px;
+    display: inline-flex;
+    align-items: center;
   }
 
   .btn {
