@@ -4,9 +4,10 @@ import Link from "next/link";
 import { usePathname } from "next/navigation";
 import { useEffect, useRef, useState } from "react";
 import { profile } from "@/data/profile";
+import { registerCounts } from "@/data/projects";
 
-const NAV = [
-  { href: "/work/", label: "Work" },
+const NAV: { href: string; label: string; count?: number }[] = [
+  { href: "/work/", label: "Work", count: registerCounts.total },
   { href: "/about/", label: "About" },
   { href: "/contact/", label: "Contact" },
 ];
@@ -73,6 +74,7 @@ export function Header() {
               data-active={pathname.startsWith(n.href.replace(/\/$/, "")) && n.href !== "/"}
             >
               {n.label}
+              {n.count !== undefined && <sup>({n.count})</sup>}
             </Link>
           ))}
         </nav>
