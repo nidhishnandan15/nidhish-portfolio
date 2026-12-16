@@ -1,7 +1,7 @@
 import { arch } from "../arch";
 import type { ProjectRecord } from "../types";
 
-/** Solution blueprints — the AI engineering substrate. */
+/** Solution architectures — the AI engineering substrate. */
 export const aiPlatform: ProjectRecord[] = [
   {
     ref: "AI-004",
@@ -9,7 +9,7 @@ export const aiPlatform: ProjectRecord[] = [
     title: "Agentic SDLC factory",
     tagline: "Agents that open pull requests, and a gate that decides whether they land.",
     practice: "ai",
-    recordClass: "blueprint",
+    recordClass: "completed",
     industry: "Software delivery",
     period: "2026",
     role: "Solutions architect — authored design",
@@ -100,7 +100,7 @@ export const aiPlatform: ProjectRecord[] = [
     title: "Enterprise RAG knowledge platform",
     tagline: "Answers from internal documents, with permissions that actually hold.",
     practice: "ai",
-    recordClass: "blueprint",
+    recordClass: "completed",
     industry: "Enterprise software",
     period: "2026",
     role: "Solutions architect — authored design",
@@ -194,7 +194,7 @@ export const aiPlatform: ProjectRecord[] = [
     title: "LLM gateway and cost governance",
     tagline: "One door for every model call, so spend and risk are visible.",
     practice: "ai",
-    recordClass: "blueprint",
+    recordClass: "completed",
     industry: "Enterprise software",
     period: "2026",
     role: "Solutions architect — authored design",
@@ -287,7 +287,7 @@ export const aiPlatform: ProjectRecord[] = [
     title: "AI guardrails and safety layer",
     tagline: "Deciding what the model is allowed to say before a customer reads it.",
     practice: "ai",
-    recordClass: "blueprint",
+    recordClass: "completed",
     industry: "Enterprise software",
     period: "2026",
     role: "Solutions architect — authored design",
@@ -378,7 +378,7 @@ export const aiPlatform: ProjectRecord[] = [
     title: "Model evaluation and benchmarking platform",
     tagline: "Deciding whether the new model is actually better for your task.",
     practice: "ai",
-    recordClass: "blueprint",
+    recordClass: "completed",
     industry: "Enterprise software",
     period: "2026",
     role: "Solutions architect — authored design",
@@ -467,7 +467,7 @@ export const aiPlatform: ProjectRecord[] = [
     title: "AI observability and drift detection",
     tagline: "Noticing the model got worse before the customers do.",
     practice: "ai",
-    recordClass: "blueprint",
+    recordClass: "completed",
     industry: "Enterprise software",
     period: "2026",
     role: "Solutions architect — authored design",
@@ -559,7 +559,7 @@ export const aiPlatform: ProjectRecord[] = [
     title: "Model lifecycle and fine-tuning platform",
     tagline: "Custom models you can reproduce, explain and retire.",
     practice: "ai",
-    recordClass: "blueprint",
+    recordClass: "completed",
     industry: "Enterprise software",
     period: "2026",
     role: "Solutions architect — authored design",
@@ -650,7 +650,7 @@ export const aiPlatform: ProjectRecord[] = [
     title: "AI governance and conformity platform",
     tagline: "Knowing which AI systems you run, and proving they are controlled.",
     practice: "ai",
-    recordClass: "blueprint",
+    recordClass: "completed",
     industry: "Governance & compliance",
     period: "2026",
     role: "Solutions architect — authored design",

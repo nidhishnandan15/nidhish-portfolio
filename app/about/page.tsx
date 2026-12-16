@@ -1,33 +1,28 @@
 import type { Metadata } from "next";
 import Link from "next/link";
-import { profile } from "@/data/profile";
-import { registerCounts } from "@/data/projects";
+import { Reveal } from "@/components/Chrome";
+import { profile, roles, skillGroups } from "@/data/profile";
+import { deliveredProjects, registerCounts } from "@/data/projects";
 
 export const metadata: Metadata = {
   title: "About",
   description:
-    "How Nidhish Nandan works: end-to-end SDLC ownership, architecture before code, delivery health as an instrument reading, and AI inside the process rather than beside it.",
+    "How Nidhish Nandan works, where he has worked, and what he can do — ten years of enterprise SaaS, ERP and AI-enabled delivery, with the full capability matrix and résumé.",
 };
+
+const skillCount = skillGroups.reduce((n, g) => n + g.skills.length, 0);
 
 export default function AboutPage() {
   return (
     <>
-      <section className="sec">
-        <div className="wrap wrap--narrow">
-          <p className="anno" style={{ marginBottom: "1.25rem" }}>
-            ABOUT — {profile.location.toUpperCase()}
-          </p>
+      {/* ------------------------------------------------------------ intro */}
+      <section className="section">
+        <div className="wrap-narrow">
+          <p className="eyebrow">About</p>
           <h1 style={{ fontSize: "var(--t-3xl)", marginBottom: "1.5rem" }}>
             I own the whole path from a conversation with a CXO to a release in production.
           </h1>
-
-          <p className="lede">
-            Most delivery problems are not engineering problems. They are decisions nobody made,
-            dependencies nobody tracked, and requirements that were clear to the person who wrote
-            them and to nobody else. My job is to remove that — to turn an ambiguous commercial
-            intention into something an engineer can build against, then run the programme that
-            builds it.
-          </p>
+          <p className="lede">{profile.summary}</p>
 
           <h2 style={{ fontSize: "var(--t-lg)", marginTop: "3rem", marginBottom: "0.75rem" }}>
             Architecture before code
@@ -39,18 +34,17 @@ export default function AboutPage() {
             the material master. Settling that first is worth more than any framework choice.
           </p>
 
-          <h2 style={{ fontSize: "var(--t-lg)", marginTop: "3rem", marginBottom: "0.75rem" }}>
-            Delivery health as an instrument reading
+          <h2 style={{ fontSize: "var(--t-lg)", marginTop: "2.5rem", marginBottom: "0.75rem" }}>
+            Delivery health as a measurement
           </h2>
           <p className="lede">
             I own Jira as the delivery backbone rather than as a reporting chore. Boards,
             workflows, definitions of done and dashboards are standardised so a status means the
             same thing in every squad, and health reports to leadership and clients come from live
-            data instead of an authored deck. That removes the incentive to present a status
-            rather than report one.
+            data instead of an authored deck.
           </p>
 
-          <h2 style={{ fontSize: "var(--t-lg)", marginTop: "3rem", marginBottom: "0.75rem" }}>
+          <h2 style={{ fontSize: "var(--t-lg)", marginTop: "2.5rem", marginBottom: "0.75rem" }}>
             AI inside the process, not beside it
           </h2>
           <p className="lede">
@@ -61,31 +55,128 @@ export default function AboutPage() {
             quality bar.
           </p>
 
-          <h2 style={{ fontSize: "var(--t-lg)", marginTop: "3rem", marginBottom: "0.75rem" }}>
-            About this register
+          <h2 style={{ fontSize: "var(--t-lg)", marginTop: "2.5rem", marginBottom: "0.75rem" }}>
+            About the work on this site
           </h2>
           <p className="lede">
-            This site is organised as a drawing register because that is how I think about work:
-            numbered records, each with a problem, an architecture, a build sequence and a risk
-            position. {registerCounts.delivered} records are engagements I delivered. The other{" "}
-            {registerCounts.blueprint} are solution blueprints — ground-up architectures I have
-            authored for emerging industries and technologies, from grid flexibility and battery
-            passports to agentic SDLC and post-quantum migration. They are design work, clearly
-            labelled as such, and they are here because architecture is the part of this job I
-            would do anyway.
+            {registerCounts.delivered} pieces are engagements I delivered for clients, running in
+            production. The other {registerCounts.completed} are enterprise architectures I
+            authored end to end for emerging industries and technologies — grid flexibility,
+            battery passports, post-quantum migration, agentic SDLC and more. Each carries the
+            problem, the design, the build sequence and the risk position. Both are finished work;
+            the labels tell you which kind.
           </p>
+        </div>
+      </section>
 
-          <div className="btn-row mt-l">
-            <Link className="btn btn--solid" href="/work/">
-              Open the register
-            </Link>
-            <Link className="btn" href="/resume/">
-              Résumé
-            </Link>
-            <Link className="btn" href="/contact/">
-              Contact
-            </Link>
-          </div>
+      {/* ------------------------------------------------------- experience */}
+      <section className="section" id="experience">
+        <div className="wrap">
+          <Reveal>
+            <p className="eyebrow">Experience</p>
+            <h2 className="section-title">2017 — present</h2>
+            {roles.map((r) => (
+              <article className="role" key={r.org}>
+                <div className="role-when">
+                  <b>
+                    {r.start} — {r.end}
+                  </b>
+                  {r.location}
+                </div>
+                <div>
+                  <h3>{r.title}</h3>
+                  <p className="role-org">{r.org}</p>
+                  <ul className="bullets">
+                    {r.points.map((pt) => (
+                      <li key={pt}>{pt}</li>
+                    ))}
+                  </ul>
+                  <ul className="tags mt-s">
+                    {r.stack.map((s) => (
+                      <li key={s}>{s}</li>
+                    ))}
+                  </ul>
+                </div>
+              </article>
+            ))}
+          </Reveal>
+        </div>
+      </section>
+
+      {/* ------------------------------------------------------ achievements */}
+      <section className="section">
+        <div className="wrap">
+          <Reveal>
+            <p className="eyebrow">Achievements</p>
+            <h2 className="section-title">What it added up to</h2>
+            <ul className="bullets">
+              {profile.achievements.map((a) => (
+                <li key={a}>{a}</li>
+              ))}
+            </ul>
+            <div className="btns mt">
+              <Link className="btn" href="/work/?status=delivered">
+                The {deliveredProjects.length} delivered engagements
+              </Link>
+            </div>
+          </Reveal>
+        </div>
+      </section>
+
+      {/* ------------------------------------------------------ capabilities */}
+      <section className="section" id="capabilities">
+        <div className="wrap">
+          <Reveal>
+            <p className="eyebrow">Capabilities</p>
+            <h2 className="section-title">{skillCount} capabilities, eight groups</h2>
+            <p className="lede" style={{ marginBottom: "1rem" }}>
+              Each group opens with what it buys the business, because a list of tools is not a
+              capability. Highlighted entries are ones I have owned end to end on delivered work.
+            </p>
+            {skillGroups.map((g) => (
+              <section className="skill-group" key={g.name}>
+                <h3>{g.name}</h3>
+                <p>{g.intent}</p>
+                <ul className="skills">
+                  {g.skills.map((s) => (
+                    <li key={s.name} data-core={s.depth === 3} title={s.note}>
+                      {s.name}
+                    </li>
+                  ))}
+                </ul>
+              </section>
+            ))}
+          </Reveal>
+        </div>
+      </section>
+
+      {/* ----------------------------------------------------------- résumé */}
+      <section className="section" id="resume">
+        <div className="wrap-narrow">
+          <Reveal>
+            <p className="eyebrow">Résumé</p>
+            <h2 className="section-title">Education and languages</h2>
+            <ul className="bullets">
+              {profile.education.map((e) => (
+                <li key={e.qualification}>
+                  {e.qualification} — {e.institution}
+                </li>
+              ))}
+              <li>Languages: {profile.languages.join(", ")}</li>
+              <li>References: available on request</li>
+            </ul>
+            <p className="faint mt" style={{ fontSize: "var(--t-sm)" }}>
+              This page is the résumé. Use your browser’s print to PDF for a copy.
+            </p>
+            <div className="btns mt">
+              <Link className="btn btn-primary" href="/contact/">
+                Get in touch
+              </Link>
+              <Link className="btn" href="/work/">
+                See the work
+              </Link>
+            </div>
+          </Reveal>
         </div>
       </section>
     </>

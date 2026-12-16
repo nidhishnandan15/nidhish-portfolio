@@ -1,7 +1,7 @@
 import { arch } from "../arch";
 import type { ProjectRecord } from "../types";
 
-/** Solution blueprints — platform engineering, data and modern experience. */
+/** Solution architectures — platform engineering, data and modern experience. */
 export const engPlatform: ProjectRecord[] = [
   {
     ref: "ENG-044",
@@ -9,7 +9,7 @@ export const engPlatform: ProjectRecord[] = [
     title: "Internal developer platform",
     tagline: "Making the compliant path the fastest one.",
     practice: "engineering",
-    recordClass: "blueprint",
+    recordClass: "completed",
     industry: "Platform engineering",
     period: "2026",
     role: "Solutions architect — authored design",
@@ -102,7 +102,7 @@ export const engPlatform: ProjectRecord[] = [
     title: "Data mesh on a streaming lakehouse",
     tagline: "Giving data back to the teams who understand it, without losing the ability to join it.",
     practice: "engineering",
-    recordClass: "blueprint",
+    recordClass: "completed",
     industry: "Data platforms",
     period: "2026",
     role: "Solutions architect — authored design",
@@ -194,7 +194,7 @@ export const engPlatform: ProjectRecord[] = [
     title: "Zero-trust access modernisation",
     tagline: "Retiring the network perimeter without retiring the applications behind it.",
     practice: "engineering",
-    recordClass: "blueprint",
+    recordClass: "completed",
     industry: "Security",
     period: "2026",
     role: "Solutions architect — authored design",
@@ -285,7 +285,7 @@ export const engPlatform: ProjectRecord[] = [
     title: "Event-driven commerce replatform",
     tagline: "Taking a monolith apart while it keeps taking orders.",
     practice: "engineering",
-    recordClass: "blueprint",
+    recordClass: "completed",
     industry: "Retail & commerce",
     period: "2026",
     role: "Solutions architect — authored design",
@@ -380,7 +380,7 @@ export const engPlatform: ProjectRecord[] = [
     title: "Real-time customer data platform",
     tagline: "Knowing what a customer did four seconds ago, not last night.",
     practice: "engineering",
-    recordClass: "blueprint",
+    recordClass: "completed",
     industry: "Customer experience",
     period: "2026",
     role: "Solutions architect — authored design",
@@ -472,7 +472,7 @@ export const engPlatform: ProjectRecord[] = [
     title: "Spatial computing for field service",
     tagline: "Hands-free guidance for an engineer standing inside a switch room.",
     practice: "engineering",
-    recordClass: "blueprint",
+    recordClass: "completed",
     industry: "Field operations",
     period: "2026",
     role: "Solutions architect — authored design",
@@ -563,7 +563,7 @@ export const engPlatform: ProjectRecord[] = [
     title: "eBPF observability and FinOps platform",
     tagline: "Finding out what the cloud bill is actually paying for.",
     practice: "engineering",
-    recordClass: "blueprint",
+    recordClass: "completed",
     industry: "Platform engineering",
     period: "2026",
     role: "Solutions architect — authored design",

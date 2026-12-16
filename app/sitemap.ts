@@ -1,14 +1,12 @@
 import type { MetadataRoute } from "next";
 import { allProjects } from "@/data/projects";
 
-const BASE = "https://nidhishnandan.vercel.app";
+const BASE = "https://nidhish-portfolio-lake.vercel.app";
 
 export default function sitemap(): MetadataRoute.Sitemap {
   const now = new Date();
-  const pages = ["", "/work", "/ai", "/capabilities", "/experience", "/about", "/resume", "/contact"];
-
   return [
-    ...pages.map((p) => ({
+    ...["", "/work", "/about", "/contact"].map((p) => ({
       url: `${BASE}${p}/`,
       lastModified: now,
       changeFrequency: "monthly" as const,

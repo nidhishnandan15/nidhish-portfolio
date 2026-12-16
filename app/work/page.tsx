@@ -1,34 +1,25 @@
 import type { Metadata } from "next";
-import Register from "@/components/Register";
+import WorkList from "@/components/WorkList";
 import { allProjects, registerCounts } from "@/data/projects";
 
 export const metadata: Metadata = {
-  title: "Drawing register",
-  description: `All ${registerCounts.total} records: ${registerCounts.delivered} delivered engagements and ${registerCounts.blueprint} solution blueprints across ${registerCounts.industries} industries, each with full technical breakdown and architecture.`,
+  title: "Work",
+  description: `${registerCounts.total} pieces of work across ${registerCounts.industries} industries — ${registerCounts.delivered} delivered for clients, ${registerCounts.completed} enterprise architectures authored end to end.`,
 };
 
 export default function WorkPage() {
   return (
-    <section className="sec">
+    <section className="section">
       <div className="wrap">
-        <div className="sec-head">
-          <h2>Drawing register</h2>
-          <span className="anno">
-            {registerCounts.total} RECORDS — {registerCounts.engineering} ENGINEERING /{" "}
-            {registerCounts.ai} AI
-          </span>
-        </div>
-
-        <p className="lede" style={{ marginBottom: "2rem" }}>
-          Two classes of record, never mixed. <strong>Delivered</strong> marks engagements I
-          shipped, drawn from my own work history. <strong>Blueprint</strong> marks ground-up
-          solution architectures I have authored for emerging industries and technologies —
-          complete designs, not client deliveries. Each record carries the problem, the approach,
-          the build phases, a live architecture schematic, the technology choices and the risks
-          with their mitigations.
+        <p className="eyebrow">Work</p>
+        <h1 className="section-title">{registerCounts.total} pieces of work</h1>
+        <p className="lede" style={{ marginBottom: "2.5rem" }}>
+          <strong>Delivered</strong> ({registerCounts.delivered}) means shipped for a client and
+          running in production. <strong>Completed</strong> ({registerCounts.completed}) means the
+          enterprise architecture was authored end to end — problem, design, build sequence, risk
+          position. Every entry opens to the full technical breakdown.
         </p>
-
-        <Register projects={allProjects} />
+        <WorkList projects={allProjects} />
       </div>
     </section>
   );

@@ -1,7 +1,7 @@
 import { arch } from "../arch";
 import type { ProjectRecord } from "../types";
 
-/** Solution blueprints — AI in operations and the physical world. */
+/** Solution architectures — AI in operations and the physical world. */
 export const aiOperations: ProjectRecord[] = [
   {
     ref: "AI-020",
@@ -9,7 +9,7 @@ export const aiOperations: ProjectRecord[] = [
     title: "Real-time fraud detection",
     tagline: "A decision in forty milliseconds, defensible for seven years.",
     practice: "ai",
-    recordClass: "blueprint",
+    recordClass: "completed",
     industry: "Payments",
     period: "2026",
     role: "Solutions architect — authored design",
@@ -99,7 +99,7 @@ export const aiOperations: ProjectRecord[] = [
     title: "Supply chain demand forecasting",
     tagline: "Forecasts planners actually use, because they can see why.",
     practice: "ai",
-    recordClass: "blueprint",
+    recordClass: "completed",
     industry: "Retail & supply chain",
     period: "2026",
     role: "Solutions architect — authored design",
@@ -189,7 +189,7 @@ export const aiOperations: ProjectRecord[] = [
     title: "Predictive maintenance platform",
     tagline: "Predicting a failure early enough to do something about it.",
     practice: "ai",
-    recordClass: "blueprint",
+    recordClass: "completed",
     industry: "Industrial",
     period: "2026",
     role: "Solutions architect — authored design",
@@ -281,7 +281,7 @@ export const aiOperations: ProjectRecord[] = [
     title: "Computer vision for manufacturing quality",
     tagline: "Catching the defect on the line, not at the customer.",
     practice: "ai",
-    recordClass: "blueprint",
+    recordClass: "completed",
     industry: "Manufacturing",
     period: "2026",
     role: "Solutions architect — authored design",
@@ -372,7 +372,7 @@ export const aiOperations: ProjectRecord[] = [
     title: "Crop disease detection in the field",
     tagline: "A diagnosis from a phone photo, on a farm with one bar of signal.",
     practice: "ai",
-    recordClass: "blueprint",
+    recordClass: "completed",
     industry: "AgTech",
     period: "2026",
     role: "Solutions architect — authored design",
@@ -461,7 +461,7 @@ export const aiOperations: ProjectRecord[] = [
     title: "AI-assisted incident response",
     tagline: "The first ten minutes of an incident, already done.",
     practice: "ai",
-    recordClass: "blueprint",
+    recordClass: "completed",
     industry: "Platform engineering",
     period: "2026",
     role: "Solutions architect — authored design",
@@ -551,7 +551,7 @@ export const aiOperations: ProjectRecord[] = [
     title: "AI-assisted code migration at scale",
     tagline: "Moving a million lines of legacy code without trusting a model to be right.",
     practice: "ai",
-    recordClass: "blueprint",
+    recordClass: "completed",
     industry: "Software modernisation",
     period: "2026",
     role: "Solutions architect — authored design",
@@ -641,7 +641,7 @@ export const aiOperations: ProjectRecord[] = [
     title: "Edge and on-device inference platform",
     tagline: "Running models where there is no network and no second chance.",
     practice: "ai",
-    recordClass: "blueprint",
+    recordClass: "completed",
     industry: "Embedded & IoT",
     period: "2026",
     role: "Solutions architect — authored design",
