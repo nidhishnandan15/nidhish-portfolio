@@ -99,7 +99,8 @@ export default function Schematic({ architecture, height = 420, caption, compact
 
     const layout = () => {
       W = wrap.clientWidth;
-      H = height;
+      // Keep the drawing in proportion on a narrow screen.
+      H = W < 560 ? Math.round(height * 0.78) : height;
       const dpr = Math.min(window.devicePixelRatio || 1, 2);
       canvas.width = Math.floor(W * dpr);
       canvas.height = Math.floor(H * dpr);
@@ -404,18 +405,37 @@ export default function Schematic({ architecture, height = 420, caption, compact
           {hovered ? `${hovered.label} — ${note ?? KIND_LABEL[hovered.kind]}` : caption ?? "Hover a node to trace its connections"}
         </span>
       </figcaption>
-      <p className="sr">
-        Architecture: {architecture.nodes.map((n) => `${n.label} (${KIND_LABEL[n.kind]})`).join("; ")}.
-        Connections:{" "}
-        {architecture.edges
-          .map((e) => {
-            const from = architecture.nodes.find((n) => n.id === e.from)?.label ?? e.from;
-            const to = architecture.nodes.find((n) => n.id === e.to)?.label ?? e.to;
-            return `${from} to ${to}${e.label ? ` over ${e.label}` : ""}`;
-          })
-          .join("; ")}
-        .
-      </p>
+      {/* The same architecture as text. The canvas truncates labels on a narrow
+          screen and a touch user has no hover to recover them, so this is the
+          readable form — and it serves as the accessible description. */}
+      <details className="schem-text">
+        <summary>Read the architecture as text</summary>
+        <div className="schem-text-body">
+          <h4>Components ({architecture.nodes.length})</h4>
+          <ul>
+            {architecture.nodes.map((n) => (
+              <li key={n.id}>
+                <b>{n.label}</b> <em>— {KIND_LABEL[n.kind]}</em>
+                {n.note ? `. ${n.note}` : ""}
+              </li>
+            ))}
+          </ul>
+          <h4>Connections ({architecture.edges.length})</h4>
+          <ul>
+            {architecture.edges.map((e, i) => {
+              const from = architecture.nodes.find((n) => n.id === e.from)?.label ?? e.from;
+              const to = architecture.nodes.find((n) => n.id === e.to)?.label ?? e.to;
+              return (
+                <li key={`${e.from}-${e.to}-${i}`}>
+                  <b>{from}</b> → <b>{to}</b>
+                  {e.label ? ` over ${e.label}` : ""}
+                  {e.async ? " (asynchronous)" : ""}
+                </li>
+              );
+            })}
+          </ul>
+        </div>
+      </details>
     </figure>
   );
 }
