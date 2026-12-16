@@ -11,8 +11,8 @@ export default function ContactPage() {
   return (
     <section className="section">
       <div className="wrap">
-        <p className="eyebrow">Contact</p>
-        <h1 className="section-title">{profile.availability}</h1>
+        <p className="eyebrow">{profile.availability}</p>
+        <h1 className="section-title">Contact</h1>
 
         <div
           style={{
