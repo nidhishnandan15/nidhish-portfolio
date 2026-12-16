@@ -1315,3 +1315,245 @@ select.chip {
 .faint {
   color: var(--faint);
 }
+
+
+/* =========================================================================
+   Orange hero block
+   A full orange field with white type, as in the reference. The brand orange
+   #ff6a1f gives white only 2.86 and fails AA even for display type, so the
+   block uses a deeper #c94705 where white measures 4.79 and passes for body
+   text. The brighter orange stays as the accent elsewhere.
+   ========================================================================= */
+
+.hero-block {
+  position: relative;
+  background: var(--hero-orange);
+  color: #ffffff;
+  min-height: min(88vh, 860px);
+  display: flex;
+  align-items: flex-end;
+  overflow: hidden;
+  isolation: isolate;
+}
+
+:root {
+  --hero-orange: #c94705; /* white on this = 4.79 */
+}
+
+/* A faint grid, as in the reference, to stop the field reading as flat. */
+.hero-block::before {
+  content: "";
+  position: absolute;
+  inset: 0;
+  z-index: 0;
+  background-image:
+    linear-gradient(rgba(255, 255, 255, 0.07) 1px, transparent 1px),
+    linear-gradient(90deg, rgba(255, 255, 255, 0.07) 1px, transparent 1px);
+  background-size: 11% 16%;
+}
+
+/* The name again, oversized and barely there, sitting behind everything. */
+.hero-ghost {
+  position: absolute;
+  left: 50%;
+  top: 46%;
+  transform: translate(-50%, -50%);
+  z-index: 1;
+  font-family: var(--font-display), sans-serif;
+  font-size: clamp(5rem, 21vw, 19rem);
+  font-weight: 800;
+  letter-spacing: -0.05em;
+  line-height: 0.8;
+  color: rgba(255, 255, 255, 0.11);
+  white-space: nowrap;
+  pointer-events: none;
+  user-select: none;
+}
+
+/* No width declaration here. .wrap sets the width and the auto margins that
+   centre it; a width: 100% on the same element silently cancels both and
+   throws the content against the viewport edge. */
+.hero-block-inner {
+  position: relative;
+  z-index: 3;
+  padding-block: clamp(2.5rem, 6vw, 4rem) clamp(1.5rem, 3vw, 2.5rem);
+  display: grid;
+  grid-template-columns: minmax(0, 1fr);
+  align-items: end;
+  align-self: stretch;
+}
+
+/* The cut-out, bottom-aligned so it stands on the baseline of the block and
+   the name runs across the chest, as in the reference. */
+.hero-cutout {
+  position: absolute;
+  z-index: 2;
+  bottom: 0;
+  left: 50%;
+  transform: translateX(-42%);
+  height: clamp(300px, 62vh, 620px);
+  width: auto;
+  pointer-events: none;
+  filter: drop-shadow(0 30px 60px rgba(0, 0, 0, 0.3));
+}
+
+.hero-statement-top {
+  font-size: var(--t-sm);
+  line-height: 1.6;
+  max-width: 34ch;
+  color: #ffffff;
+  margin: 0 0 auto;
+  text-transform: uppercase;
+  letter-spacing: 0.04em;
+}
+
+.hero-top-row {
+  position: relative;
+  z-index: 3;
+  display: flex;
+  justify-content: space-between;
+  gap: 2rem;
+  align-items: flex-start;
+  margin-bottom: auto;
+}
+
+.hero-year {
+  font-size: var(--t-sm);
+  color: rgba(255, 255, 255, 0.85);
+}
+
+/* The name, across the bottom, in front of the grid and behind nothing. */
+.hero-block-name {
+  position: relative;
+  z-index: 4;
+  font-family: var(--font-display), sans-serif;
+  font-size: clamp(2.6rem, 11.5vw, 10rem);
+  font-weight: 800;
+  letter-spacing: -0.05em;
+  line-height: 0.82;
+  color: #ffffff;
+  text-transform: uppercase;
+  margin: 0;
+  mix-blend-mode: normal;
+}
+
+/* The small dark card, bottom right. */
+.hero-card {
+  position: absolute;
+  right: 1.25rem;
+  bottom: clamp(5rem, 11vw, 8.5rem);
+  z-index: 5;
+  background: #0b0906;
+  color: #f6f1ea;
+  border-radius: 12px;
+  padding: 0.85rem 1rem;
+  display: flex;
+  align-items: center;
+  gap: 1.25rem;
+  min-width: 15rem;
+}
+
+.hero-card small {
+  display: block;
+  font-size: var(--t-xs);
+  color: #b9ada0;
+  margin-bottom: 0.35rem;
+}
+
+.hero-card b {
+  display: block;
+  font-size: var(--t-sm);
+  font-weight: 650;
+}
+
+.hero-card span {
+  font-size: var(--t-xs);
+  color: #b9ada0;
+}
+
+.hero-card a {
+  margin-left: auto;
+  width: 2.25rem;
+  height: 2.25rem;
+  border-radius: 50%;
+  background: var(--accent-surface);
+  color: #0b0906;
+  display: grid;
+  place-items: center;
+  font-size: 1rem;
+  flex: none;
+}
+
+@media (max-width: 900px) {
+  .hero-block {
+    min-height: auto;
+    padding-top: 2rem;
+  }
+  .hero-cutout {
+    position: relative;
+    left: auto;
+    transform: none;
+    height: clamp(240px, 46vh, 380px);
+    margin: 1.5rem auto -0.5rem;
+    display: block;
+  }
+  .hero-card {
+    position: relative;
+    right: auto;
+    bottom: auto;
+    margin-top: 1.5rem;
+    width: 100%;
+  }
+  .hero-ghost {
+    display: none;
+  }
+  .hero-top-row {
+    flex-direction: column;
+    gap: 0.75rem;
+  }
+}
+
+/* Marks and trust row beneath the block, on the light ground. */
+.trust {
+  display: flex;
+  align-items: center;
+  gap: clamp(1.5rem, 4vw, 3.5rem);
+  flex-wrap: wrap;
+  padding-block: 1.75rem;
+}
+
+.trust-label {
+  font-size: var(--t-xs);
+  letter-spacing: 0.12em;
+  text-transform: uppercase;
+  color: var(--faint);
+  max-width: 9rem;
+  line-height: 1.4;
+}
+
+.trust-items {
+  display: flex;
+  gap: clamp(1rem, 3vw, 2.5rem);
+  flex-wrap: wrap;
+  align-items: center;
+}
+
+.trust-items span {
+  font-family: var(--font-display), sans-serif;
+  font-size: clamp(0.95rem, 1.5vw, 1.2rem);
+  font-weight: 700;
+  letter-spacing: -0.02em;
+  color: var(--muted);
+}
+
+/* The sphere now has a section of its own rather than sitting behind the hero. */
+.sphere-holder {
+  position: absolute;
+  inset: 0;
+  z-index: 0;
+}
+
+.sphere-holder .sphere-canvas {
+  -webkit-mask-image: radial-gradient(ellipse 60% 80% at 78% 50%, #000 35%, transparent 78%);
+  mask-image: radial-gradient(ellipse 60% 80% at 78% 50%, #000 35%, transparent 78%);
+}

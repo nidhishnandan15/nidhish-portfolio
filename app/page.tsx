@@ -1,6 +1,5 @@
 import Link from "next/link";
 import WorkSphere from "@/components/WorkSphere";
-import Portrait from "@/components/Portrait";
 import { Reveal } from "@/components/Chrome";
 import { WorkItem } from "@/components/WorkList";
 import { profile, roles } from "@/data/profile";
@@ -14,36 +13,61 @@ export default function Home() {
 
   return (
     <>
-      {/* ------------------------------------------------------------- hero */}
-      <section className="hero">
-        <WorkSphere />
-        <div className="wrap hero-inner">
-          <p className="hero-role">
-            {profile.titles[0]} — {profile.location}
-          </p>
+      {/* ------------------------------------------------------- orange hero */}
+      <section className="hero-block">
+        <span className="hero-ghost" aria-hidden="true">
+          NIDHISH
+        </span>
 
-          <div className="hero-grid">
+        {/* eslint-disable-next-line @next/next/no-img-element */}
+        <img
+          className="hero-cutout"
+          src="/portrait-cutout.webp"
+          alt={`${profile.name}, ${profile.titles[0]}`}
+          width={616}
+          height={810}
+        />
+
+        <div className="wrap hero-block-inner">
+          <div className="hero-top-row">
+            <p className="hero-statement-top">
+              I take enterprise products from requirement to release — owning architecture,
+              delivery and the whole SDLC, not a slice of it.
+            </p>
+            <span className="hero-year">©{new Date().getFullYear()}</span>
+          </div>
+
+          <h1 className="hero-block-name">
+            Nidhish
+            <br />
+            Nandan
+          </h1>
+
+          <div className="hero-card">
             <div>
-              <h1 className="hero-name">
-                Nidhish
-                <br />
-                <em>Nandan</em>
-              </h1>
-              <p className="hero-statement">
-                I take enterprise products from requirement to release — owning architecture,
-                delivery and the whole SDLC, not a slice of it.
-              </p>
-              <div className="btns">
-                <Link className="btn btn-primary" href="/work/">
-                  See the work
-                </Link>
-                <Link className="btn" href="/contact/">
-                  Let’s talk
-                </Link>
-              </div>
+              <small>Let’s talk</small>
+              <b>{profile.name}</b>
+              <span>{profile.titles[0]}</span>
             </div>
+            <Link href="/contact/" aria-label="Go to contact">
+              ↗
+            </Link>
+          </div>
+        </div>
+      </section>
 
-            <Portrait />
+      {/* ------------------------------------------------------------- trust */}
+      <section>
+        <div className="wrap trust">
+          <p className="trust-label">Delivered across</p>
+          <div className="trust-items">
+            <span>SAP</span>
+            <span>NetSuite</span>
+            <span>Salesforce</span>
+            <span>AWS</span>
+            <span>Azure</span>
+            <span>GCP</span>
+            <span>Jira</span>
           </div>
         </div>
       </section>
@@ -63,6 +87,25 @@ export default function Home() {
                 </div>
               ))}
             </div>
+          </Reveal>
+        </div>
+      </section>
+
+      {/* ------------------------------------------------- the work, in 3D */}
+      <section className="section" style={{ position: "relative", overflow: "hidden" }}>
+        <div className="sphere-holder">
+          <WorkSphere />
+        </div>
+        <div className="wrap" style={{ position: "relative", zIndex: 2 }}>
+          <Reveal>
+            <p className="eyebrow">The register</p>
+            <h2 className="section-title" style={{ maxWidth: "18ch" }}>
+              Every system I have designed, in one object.
+            </h2>
+            <p className="lede">
+              Each tile is a real architecture — the same drawing that appears on its record
+              page. {registerCounts.total} in total across {registerCounts.industries} industries.
+            </p>
           </Reveal>
         </div>
       </section>
