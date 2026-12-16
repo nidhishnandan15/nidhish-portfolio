@@ -5,10 +5,13 @@ import { useEffect, useMemo, useState } from "react";
 import { statusOf } from "@/data/status";
 import type { ProjectRecord } from "@/data/types";
 
-export function WorkItem({ p }: { p: ProjectRecord }) {
+export function WorkItem({ p, index }: { p: ProjectRecord; index?: number }) {
   const s = statusOf(p.recordClass);
   return (
     <Link href={`/work/${p.slug}/`} className="work-item">
+      <span className="work-index">
+        {index !== undefined ? String(index).padStart(2, "0") : p.ref}
+      </span>
       <div>
         <h3>{p.title}</h3>
         <p>{p.tagline}</p>
@@ -121,8 +124,8 @@ export default function WorkList({ projects }: { projects: ProjectRecord[] }) {
       </p>
 
       <div className="work-list">
-        {filtered.map((p) => (
-          <WorkItem key={p.ref} p={p} />
+        {filtered.map((p, i) => (
+          <WorkItem key={p.ref} p={p} index={i + 1} />
         ))}
       </div>
 
