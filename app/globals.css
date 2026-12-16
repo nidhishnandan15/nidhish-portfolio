@@ -1113,7 +1113,9 @@ select.chip {
     min-height: 44px;
   }
 
-  .hdr-nav[data-open="true"] a {
+  /* Both the horizontal nav and the collapsed menu. At 1024 in landscape the
+     horizontal nav is still visible and still tapped. */
+  .hdr-nav a {
     min-height: 44px;
     display: flex;
     align-items: center;
