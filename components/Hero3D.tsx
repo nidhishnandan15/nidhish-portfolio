@@ -22,6 +22,14 @@ export default function Hero3D() {
     let disposed = false;
     let cleanup: (() => void) | undefined;
 
+    // three.js is ~146 KB brotli. It buys a background effect, which is not
+    // worth that on a phone over cellular, so the import is gated rather than
+    // merely the render. A CSS wash stands in; see .hero-canvas::after.
+    if (window.innerWidth < 760) {
+      el.dataset.fallback = "true";
+      return;
+    }
+
     (async () => {
       const THREE = await import("three");
       if (disposed || !el) return;

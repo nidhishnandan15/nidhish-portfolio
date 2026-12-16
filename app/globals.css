@@ -1056,3 +1056,13 @@ select.chip {
     mask-composite: intersect;
   }
 }
+
+/* Phones get a quiet wash instead of the WebGL lattice: see Hero3D's gate. */
+.hero-canvas[data-fallback="true"]::after {
+  content: "";
+  position: absolute;
+  inset: 0;
+  background:
+    radial-gradient(ellipse 70% 50% at 75% 30%, var(--accent-soft), transparent 70%),
+    radial-gradient(ellipse 50% 40% at 20% 80%, var(--accent-soft), transparent 70%);
+}
