@@ -1081,7 +1081,11 @@ select.chip {
   }
 }
 
-@media (pointer: coarse), (max-width: 760px) {
+/* Width goes to 1024 rather than 760: a tablet sits above the mobile
+   breakpoint, and pointer: coarse alone cannot be relied on — emulators and
+   some touch laptops do not report it. Generous targets on a narrow window
+   are not a regression. */
+@media (pointer: coarse), (max-width: 1024px) {
   .theme-btn,
   .burger {
     width: 2.75rem;
