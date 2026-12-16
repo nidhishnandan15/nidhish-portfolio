@@ -1,42 +1,46 @@
 /* =========================================================================
    Nidhish Nandan — portfolio
-   Quiet, spacious, enterprise. One accent, few rules, generous type.
-   The motion lives in the hero; everything after it stays still and readable.
+   Orange on a warm near-black. The ground is warm (#0b0906, not a blue-black)
+   because a cool black fights orange. One accent, big type, and a single
+   three-dimensional object built from the work itself.
+
+   Every colour pair below was measured. White on this orange is 2.86 and
+   fails AA, so a filled orange surface always carries dark text.
    ========================================================================= */
 
 :root {
-  --bg: #090b0f;
-  --bg-2: #0e1116;
-  --surface: rgba(255, 255, 255, 0.032);
-  --surface-2: rgba(255, 255, 255, 0.06);
-  --line: rgba(255, 255, 255, 0.09);
-  --line-2: rgba(255, 255, 255, 0.16);
+  --bg: #0b0906;
+  --bg-2: #141009;
+  --surface: rgba(255, 255, 255, 0.035);
+  --line: rgba(246, 241, 234, 0.1);
+  --line-2: rgba(246, 241, 234, 0.2);
 
-  --text: #eef2f7;
-  --muted: #9aa7b8;
-  --faint: #8795a8;
+  --text: #f6f1ea; /* 17.70 on bg */
+  --muted: #b9ada0; /*  9.04 on bg */
+  --faint: #8e8275; /*  5.30 on bg */
 
-  --accent: #5a9dff;
-  --accent-soft: rgba(90, 157, 255, 0.13);
-  /* Text on an accent-filled button. White fails AA on this blue, so the dark
-     ground is used instead; light mode flips it back. */
-  --on-accent: #06121f;
-  --ship: #f0a63c;
-  --ship-soft: rgba(240, 166, 60, 0.13);
+  --accent: #ff6a1f; /*  6.94 on bg — safe as text */
+  --accent-surface: #ff6a1f;
+  --on-accent: #0b0906; /*  6.94 on the surface */
+  --accent-soft: rgba(255, 106, 31, 0.14);
+  --accent-line: rgba(255, 106, 31, 0.32);
 
-  --radius: 10px;
-  --measure: 64ch;
+  --tile-bg: #14100c;
+  --tile-line: rgba(246, 241, 234, 0.26);
+  --tile-node: #f6f1ea;
 
-  /* A quiet type scale. Large where it matters, small nowhere. */
+  --radius: 14px;
+  --radius-lg: 24px;
+  --measure: 62ch;
+
   --t-xs: 0.75rem;
   --t-sm: 0.875rem;
   --t-base: 1rem;
   --t-md: 1.125rem;
   --t-lg: 1.375rem;
-  --t-xl: 1.75rem;
-  --t-2xl: 2.25rem;
-  --t-3xl: clamp(2.25rem, 4.4vw, 3.5rem);
-  --t-hero: clamp(2.6rem, 6.2vw, 5.25rem);
+  --t-2xl: clamp(1.9rem, 3.4vw, 2.75rem);
+  --t-3xl: clamp(2.4rem, 5vw, 4rem);
+  --t-display: clamp(2.9rem, 10vw, 9rem);
 
   --ease: cubic-bezier(0.22, 0.61, 0.36, 1);
   --ease-out: cubic-bezier(0.16, 1, 0.3, 1);
@@ -45,22 +49,25 @@
 }
 
 :root[data-theme="light"] {
-  --bg: #ffffff;
-  --bg-2: #f5f7fa;
-  --surface: rgba(12, 20, 32, 0.028);
-  --surface-2: rgba(12, 20, 32, 0.055);
-  --line: rgba(12, 20, 32, 0.11);
-  --line-2: rgba(12, 20, 32, 0.2);
+  --bg: #fbf8f4;
+  --bg-2: #f3eee7;
+  --surface: rgba(20, 12, 4, 0.03);
+  --line: rgba(20, 12, 4, 0.12);
+  --line-2: rgba(20, 12, 4, 0.22);
 
-  --text: #0d1420;
-  --muted: #53647a;
-  --faint: #5f6e80;
+  --text: #140c04;
+  --muted: #5c5042;
+  --faint: #7a6c5c;
 
-  --accent: #1763d6;
-  --accent-soft: rgba(23, 99, 214, 0.09);
-  --on-accent: #ffffff;
-  --ship: #9a5a00;
-  --ship-soft: rgba(154, 90, 0, 0.09);
+  --accent: #c24108; /* 5.18 on the light ground; the brand orange fails there */
+  --accent-surface: #ff6a1f;
+  --on-accent: #0b0906;
+  --accent-soft: rgba(194, 65, 8, 0.1);
+  --accent-line: rgba(194, 65, 8, 0.28);
+
+  --tile-bg: #ffffff;
+  --tile-line: rgba(20, 12, 4, 0.26);
+  --tile-node: #140c04;
 
   color-scheme: light;
 }
@@ -94,7 +101,7 @@ body {
   color: var(--text);
   font-family: var(--font-text), ui-sans-serif, system-ui, sans-serif;
   font-size: var(--t-base);
-  line-height: 1.65;
+  line-height: 1.6;
   -webkit-font-smoothing: antialiased;
   overflow-x: hidden;
   transition: background 400ms var(--ease), color 400ms var(--ease);
@@ -104,9 +111,9 @@ h1,
 h2,
 h3 {
   font-family: var(--font-display), ui-sans-serif, system-ui, sans-serif;
-  font-weight: 650;
-  letter-spacing: -0.025em;
-  line-height: 1.1;
+  font-weight: 700;
+  letter-spacing: -0.035em;
+  line-height: 1.02;
   margin: 0;
   text-wrap: balance;
 }
@@ -121,34 +128,30 @@ a {
   text-decoration: none;
 }
 
-a:hover {
-  color: var(--accent);
-}
-
 :focus-visible {
   outline: 2px solid var(--accent);
   outline-offset: 3px;
-  border-radius: 3px;
+  border-radius: 4px;
 }
 
 ::selection {
-  background: var(--accent);
+  background: var(--accent-surface);
   color: var(--on-accent);
 }
 
 /* ---------- Layout ------------------------------------------------------- */
 .wrap {
-  width: min(1180px, 100% - 2.5rem);
+  width: min(1240px, 100% - 2.5rem);
   margin-inline: auto;
 }
 
 .wrap-narrow {
-  width: min(760px, 100% - 2.5rem);
+  width: min(780px, 100% - 2.5rem);
   margin-inline: auto;
 }
 
 .section {
-  padding-block: clamp(4.5rem, 10vw, 9rem);
+  padding-block: clamp(4rem, 9vw, 8rem);
 }
 
 .section + .section {
@@ -156,17 +159,30 @@ a:hover {
 }
 
 .eyebrow {
-  font-size: var(--t-sm);
+  font-size: var(--t-xs);
+  letter-spacing: 0.14em;
+  text-transform: uppercase;
   color: var(--accent);
-  margin-bottom: 1rem;
-  font-weight: 500;
+  margin-bottom: 1.25rem;
+  font-weight: 600;
+  display: flex;
+  align-items: center;
+  gap: 0.6rem;
+}
+
+.eyebrow::before {
+  content: "";
+  width: 1.75rem;
+  height: 1px;
+  background: var(--accent);
+  flex: none;
 }
 
 .lede {
   font-size: var(--t-md);
   color: var(--muted);
   max-width: var(--measure);
-  line-height: 1.75;
+  line-height: 1.7;
 }
 
 .section-title {
@@ -178,9 +194,9 @@ a:hover {
 .hdr {
   position: sticky;
   top: 0;
-  z-index: 50;
-  background: color-mix(in srgb, var(--bg) 85%, transparent);
-  backdrop-filter: blur(14px);
+  z-index: 60;
+  background: color-mix(in srgb, var(--bg) 88%, transparent);
+  backdrop-filter: blur(16px);
   border-bottom: 1px solid transparent;
   transition: border-color 300ms var(--ease);
 }
@@ -193,19 +209,21 @@ a:hover {
   display: flex;
   align-items: center;
   gap: 2rem;
-  padding-block: 1.1rem;
+  padding-block: 1rem;
 }
 
 .hdr-name {
   font-family: var(--font-display), sans-serif;
   font-size: var(--t-md);
-  font-weight: 650;
-  letter-spacing: -0.02em;
+  font-weight: 700;
+  letter-spacing: -0.03em;
+  display: inline-flex;
+  align-items: center;
 }
 
 .hdr-nav {
   display: flex;
-  gap: 2rem;
+  gap: 1.9rem;
   margin-left: auto;
   align-items: center;
 }
@@ -214,7 +232,15 @@ a:hover {
   font-size: var(--t-sm);
   color: var(--muted);
   position: relative;
-  padding-block: 0.3rem;
+  display: inline-flex;
+  align-items: center;
+  gap: 0.3rem;
+}
+
+.hdr-nav a sup {
+  font-size: 0.65em;
+  color: var(--accent);
+  font-variant-numeric: tabular-nums;
 }
 
 .hdr-nav a::after {
@@ -222,12 +248,12 @@ a:hover {
   position: absolute;
   left: 0;
   right: 0;
-  bottom: 0;
-  height: 1px;
+  bottom: 0.2rem;
+  height: 1.5px;
   background: var(--accent);
   transform: scaleX(0);
   transform-origin: left;
-  transition: transform 300ms var(--ease-out);
+  transition: transform 320ms var(--ease-out);
 }
 
 .hdr-nav a:hover,
@@ -235,44 +261,45 @@ a:hover {
   color: var(--text);
 }
 
+.hdr-nav a:hover::after,
 .hdr-nav a[data-active="true"]::after {
   transform: scaleX(1);
 }
 
-.theme-btn {
-  width: 2rem;
-  height: 2rem;
+.hdr-tools {
+  display: flex;
+  align-items: center;
+  gap: 0.6rem;
+}
+
+.theme-btn,
+.burger {
+  width: 2.75rem;
+  height: 2.75rem;
   display: grid;
   place-items: center;
-  border: 1px solid var(--line);
+  border: 1px solid var(--line-2);
   border-radius: 50%;
   background: transparent;
   color: var(--muted);
   cursor: pointer;
-  font-size: 0.8rem;
-  transition: all 200ms var(--ease);
+  font-size: 0.85rem;
+  transition: all 220ms var(--ease);
   padding: 0;
 }
 
-.theme-btn:hover {
-  color: var(--text);
-  border-color: var(--line-2);
+.theme-btn:hover,
+.burger:hover {
+  color: var(--on-accent);
+  background: var(--accent-surface);
+  border-color: var(--accent-surface);
 }
 
 .burger {
   display: none;
-  width: 2rem;
-  height: 2rem;
-  place-items: center;
-  border: 1px solid var(--line);
-  border-radius: 50%;
-  background: transparent;
-  color: var(--text);
-  cursor: pointer;
-  padding: 0;
 }
 
-@media (max-width: 760px) {
+@media (max-width: 860px) {
   .hdr-nav {
     display: none;
   }
@@ -283,31 +310,19 @@ a:hover {
     flex-direction: column;
     align-items: flex-start;
     gap: 0;
-    padding: 0.5rem 1.25rem 1.25rem;
+    padding: 0.5rem 1.25rem 1.5rem;
     background: var(--bg-2);
     border-bottom: 1px solid var(--line);
   }
   .hdr-nav[data-open="true"] a {
-    padding-block: 0.8rem;
-    font-size: var(--t-base);
+    padding-block: 0.9rem;
+    font-size: var(--t-md);
     width: 100%;
+    min-height: 48px;
   }
   .burger {
     display: grid;
-    margin-left: auto;
   }
-  .hdr-nav[data-open="true"] + .hdr-tools .burger {
-    margin-left: 0;
-  }
-}
-
-.hdr-tools {
-  display: flex;
-  align-items: center;
-  gap: 0.6rem;
-}
-
-@media (max-width: 760px) {
   .hdr-tools {
     margin-left: auto;
   }
@@ -316,49 +331,147 @@ a:hover {
 /* ---------- Hero --------------------------------------------------------- */
 .hero {
   position: relative;
-  min-height: min(92vh, 860px);
+  min-height: min(96vh, 900px);
   display: flex;
-  align-items: center;
-  padding-block: clamp(3rem, 8vw, 6rem);
+  align-items: flex-end;
+  padding-block: clamp(4rem, 10vw, 7rem) clamp(2.5rem, 5vw, 4rem);
   overflow: hidden;
+  isolation: isolate;
 }
 
-.hero-canvas {
+.sphere-canvas {
   position: absolute;
   inset: 0;
   z-index: 0;
+  -webkit-mask-image: radial-gradient(ellipse 70% 78% at 70% 40%, #000 40%, transparent 80%);
+  mask-image: radial-gradient(ellipse 70% 78% at 70% 40%, #000 40%, transparent 80%);
+}
+
+.sphere-canvas[data-fallback="true"]::after {
+  content: "";
+  position: absolute;
+  inset: 0;
+  background:
+    radial-gradient(ellipse 70% 45% at 78% 22%, var(--accent-soft), transparent 70%),
+    radial-gradient(ellipse 60% 40% at 15% 85%, var(--accent-soft), transparent 70%);
 }
 
 .hero-inner {
   position: relative;
-  z-index: 1;
+  z-index: 2;
+  /* No width here: it would override .wrap's margin and push the content
+     flush to the viewport edge. */
 }
 
-.hero h1 {
-  font-size: var(--t-hero);
-  font-weight: 680;
-  letter-spacing: -0.035em;
-  line-height: 1.02;
-  max-width: 16ch;
-  margin-bottom: 1.5rem;
+.hero-role {
+  font-size: var(--t-xs);
+  letter-spacing: 0.16em;
+  text-transform: uppercase;
+  color: var(--faint);
+  margin-bottom: 1.25rem;
 }
 
-.hero-sub {
-  font-size: clamp(1.05rem, 1.7vw, 1.3rem);
+.hero-name {
+  font-size: var(--t-display);
+  font-weight: 800;
+  letter-spacing: -0.045em;
+  line-height: 0.86;
+  margin: 0 0 1.5rem;
+  text-transform: uppercase;
+}
+
+.hero-name em {
+  font-style: normal;
+  color: var(--accent);
+}
+
+.hero-grid {
+  display: grid;
+  grid-template-columns: minmax(0, 1fr) auto;
+  gap: 2rem 3rem;
+  align-items: end;
+}
+
+@media (max-width: 900px) {
+  .hero-grid {
+    grid-template-columns: 1fr;
+  }
+}
+
+.hero-statement {
+  font-size: clamp(1rem, 1.5vw, 1.2rem);
   color: var(--muted);
-  max-width: 48ch;
+  max-width: 44ch;
   line-height: 1.6;
-  margin-bottom: 2.25rem;
+  margin-bottom: 2rem;
+}
+
+/* ---------- Portrait ----------------------------------------------------- */
+.portrait {
+  position: relative;
+  width: clamp(190px, 21vw, 300px);
+  aspect-ratio: 3 / 4;
+  border-radius: var(--radius-lg);
+  overflow: hidden;
+  background: linear-gradient(165deg, var(--accent-surface), rgba(194, 65, 8, 0.15));
+  display: grid;
+  place-items: center;
+  flex: none;
+}
+
+.portrait img {
+  width: 100%;
+  height: 100%;
+  object-fit: cover;
+  object-position: center top;
+  display: block;
+}
+
+.portrait-placeholder {
+  font-family: var(--font-display), sans-serif;
+  font-size: clamp(3rem, 6vw, 5rem);
+  font-weight: 800;
+  letter-spacing: -0.05em;
+  color: var(--on-accent);
+  opacity: 0.9;
+}
+
+.portrait-tag {
+  position: absolute;
+  left: 0.7rem;
+  right: 0.7rem;
+  bottom: 0.7rem;
+  background: var(--bg);
+  border-radius: 10px;
+  padding: 0.6rem 0.8rem;
+  font-size: var(--t-xs);
+}
+
+.portrait-tag b {
+  display: block;
+  font-weight: 600;
+  color: var(--text);
+}
+
+.portrait-tag span {
+  color: var(--faint);
+}
+
+@media (max-width: 900px) {
+  .portrait {
+    width: clamp(160px, 45vw, 230px);
+  }
 }
 
 /* ---------- Buttons ------------------------------------------------------ */
 .btn {
   display: inline-flex;
   align-items: center;
-  gap: 0.5rem;
-  padding: 0.8rem 1.5rem;
+  gap: 0.6rem;
+  padding: 0.85rem 1.6rem;
+  min-height: 48px;
   font-size: var(--t-sm);
-  font-weight: 550;
+  font-weight: 600;
   border-radius: 999px;
   border: 1px solid var(--line-2);
   background: transparent;
@@ -371,19 +484,18 @@ a:hover {
 .btn:hover {
   border-color: var(--accent);
   color: var(--accent);
-  transform: translateY(-1px);
 }
 
 .btn-primary {
-  background: var(--accent);
-  border-color: var(--accent);
+  background: var(--accent-surface);
+  border-color: var(--accent-surface);
   color: var(--on-accent);
-  font-weight: 600;
 }
 
 .btn-primary:hover {
   background: transparent;
   color: var(--accent);
+  border-color: var(--accent);
 }
 
 .btns {
@@ -395,30 +507,39 @@ a:hover {
 /* ---------- Stats -------------------------------------------------------- */
 .stats {
   display: grid;
-  grid-template-columns: repeat(auto-fit, minmax(160px, 1fr));
-  gap: clamp(1.5rem, 4vw, 3.5rem);
+  grid-template-columns: repeat(auto-fit, minmax(150px, 1fr));
+  gap: 1px;
+  background: var(--line);
+  border: 1px solid var(--line);
+  border-radius: var(--radius);
+  overflow: hidden;
+}
+
+.stat {
+  background: var(--bg);
+  padding: clamp(1.25rem, 2.5vw, 2rem);
 }
 
 .stat b {
   display: block;
   font-family: var(--font-display), sans-serif;
-  font-size: var(--t-2xl);
-  font-weight: 650;
-  letter-spacing: -0.03em;
+  font-size: clamp(1.9rem, 3.4vw, 2.75rem);
+  font-weight: 800;
+  letter-spacing: -0.04em;
   line-height: 1;
   font-variant-numeric: tabular-nums;
 }
 
 .stat b i {
   font-style: normal;
-  font-size: 0.45em;
+  font-size: 0.42em;
   color: var(--accent);
   margin-left: 0.15em;
 }
 
 .stat span {
   display: block;
-  margin-top: 0.6rem;
+  margin-top: 0.7rem;
   font-size: var(--t-sm);
   color: var(--faint);
   line-height: 1.45;
@@ -426,29 +547,53 @@ a:hover {
 
 /* ---------- Work list ---------------------------------------------------- */
 .work-list {
-  display: grid;
-  gap: 0;
+  border-top: 1px solid var(--line);
 }
 
 .work-item {
   display: grid;
-  grid-template-columns: minmax(0, 1fr) auto;
-  gap: 1.5rem 2rem;
-  align-items: start;
-  padding-block: 1.75rem;
+  grid-template-columns: 3.5rem minmax(0, 1fr) auto;
+  gap: 1rem 1.75rem;
+  align-items: baseline;
+  padding-block: 1.6rem;
   border-bottom: 1px solid var(--line);
-  transition: opacity 200ms var(--ease);
+  position: relative;
+  transition: padding-left 320ms var(--ease-out);
 }
 
-.work-item:first-child {
-  border-top: 1px solid var(--line);
+.work-item::before {
+  content: "";
+  position: absolute;
+  left: 0;
+  top: 0;
+  bottom: 0;
+  width: 2px;
+  background: var(--accent);
+  transform: scaleY(0);
+  transition: transform 320ms var(--ease-out);
+}
+
+.work-item:hover::before {
+  transform: scaleY(1);
+}
+
+.work-item:hover {
+  padding-left: 1rem;
+}
+
+.work-index {
+  font-size: var(--t-xs);
+  color: var(--faint);
+  font-variant-numeric: tabular-nums;
+  letter-spacing: 0.05em;
 }
 
 .work-item h3 {
   font-size: var(--t-lg);
-  font-weight: 600;
-  margin-bottom: 0.4rem;
-  transition: color 200ms var(--ease);
+  font-weight: 650;
+  letter-spacing: -0.02em;
+  margin-bottom: 0.35rem;
+  transition: color 220ms var(--ease);
 }
 
 .work-item:hover h3 {
@@ -459,16 +604,15 @@ a:hover {
   margin: 0;
   color: var(--muted);
   font-size: var(--t-sm);
-  line-height: 1.6;
-  max-width: 62ch;
+  line-height: 1.55;
+  max-width: 60ch;
 }
 
 .work-meta {
   display: flex;
-  gap: 1rem;
-  align-items: center;
+  gap: 0.9rem;
   flex-wrap: wrap;
-  margin-top: 0.7rem;
+  margin-top: 0.6rem;
 }
 
 .work-meta span {
@@ -477,29 +621,36 @@ a:hover {
 }
 
 .work-right {
+  justify-self: end;
   display: flex;
   align-items: center;
-  gap: 1rem;
-  justify-self: end;
+  gap: 0.9rem;
 }
 
-@media (max-width: 680px) {
+@media (max-width: 760px) {
   .work-item {
-    grid-template-columns: 1fr;
+    grid-template-columns: 2.5rem minmax(0, 1fr);
   }
   .work-right {
+    grid-column: 2;
     justify-self: start;
+  }
+  .work-item:hover {
+    padding-left: 0;
   }
 }
 
 /* ---------- Status pills ------------------------------------------------- */
+/* Delivered carries the brand orange; completed is quieter. The two must not
+   read as interchangeable at a glance. */
 .pill {
   display: inline-flex;
   align-items: center;
   gap: 0.45rem;
   font-size: var(--t-xs);
-  font-weight: 500;
-  padding: 0.28rem 0.7rem;
+  font-weight: 600;
+  letter-spacing: 0.04em;
+  padding: 0.35rem 0.8rem;
   border-radius: 999px;
   white-space: nowrap;
   border: 1px solid transparent;
@@ -514,17 +665,17 @@ a:hover {
 }
 
 .pill[data-tone="ship"] {
-  color: var(--ship);
-  background: var(--ship-soft);
-  border-color: color-mix(in srgb, var(--ship) 30%, transparent);
+  color: var(--on-accent);
+  background: var(--accent-surface);
+  border-color: var(--accent-surface);
 }
 
 .pill[data-tone="design"],
 .pill[data-tone="build"],
 .pill[data-tone="shape"] {
-  color: var(--accent);
-  background: var(--accent-soft);
-  border-color: color-mix(in srgb, var(--accent) 28%, transparent);
+  color: var(--muted);
+  background: transparent;
+  border-color: var(--line-2);
 }
 
 /* ---------- Filters ------------------------------------------------------ */
@@ -539,7 +690,8 @@ a:hover {
 .search {
   flex: 1 1 260px;
   min-width: 220px;
-  padding: 0.7rem 1.1rem;
+  min-height: 48px;
+  padding: 0.8rem 1.2rem;
   background: var(--surface);
   border: 1px solid var(--line);
   border-radius: 999px;
@@ -559,14 +711,16 @@ a:hover {
 
 .chip {
   font-size: var(--t-sm);
-  padding: 0.55rem 1.05rem;
+  font-weight: 500;
+  min-height: 48px;
+  padding: 0.7rem 1.2rem;
   border-radius: 999px;
   border: 1px solid var(--line);
   background: transparent;
   color: var(--muted);
   cursor: pointer;
   font-family: inherit;
-  transition: all 200ms var(--ease);
+  transition: all 220ms var(--ease);
 }
 
 .chip:hover {
@@ -575,13 +729,13 @@ a:hover {
 }
 
 .chip[data-on="true"] {
-  background: var(--text);
-  border-color: var(--text);
-  color: var(--bg);
+  background: var(--accent-surface);
+  border-color: var(--accent-surface);
+  color: var(--on-accent);
 }
 
 select.chip {
-  padding-right: 2rem;
+  padding-right: 2.2rem;
 }
 
 .count {
@@ -592,18 +746,18 @@ select.chip {
 
 /* ---------- Detail page -------------------------------------------------- */
 .detail-head {
-  padding-block: clamp(3rem, 7vw, 5.5rem) clamp(2rem, 4vw, 3rem);
+  padding-block: clamp(2.5rem, 6vw, 5rem) clamp(1.75rem, 4vw, 3rem);
 }
 
 .detail-head h1 {
   font-size: var(--t-3xl);
-  max-width: 22ch;
+  max-width: 20ch;
   margin-block: 1rem 1rem;
 }
 
 .detail-grid {
   display: grid;
-  grid-template-columns: minmax(0, 1fr) 15rem;
+  grid-template-columns: minmax(0, 1fr) 16rem;
   gap: clamp(2.5rem, 6vw, 5rem);
   align-items: start;
 }
@@ -629,16 +783,24 @@ select.chip {
   display: grid;
   gap: 1.3rem;
   font-size: var(--t-sm);
-  padding: 1.5rem;
+  padding: 1.6rem;
   border: 1px solid var(--line);
   border-radius: var(--radius);
   background: var(--surface);
 }
 
+@media (max-width: 960px) {
+  .facts {
+    position: static;
+  }
+}
+
 .facts dt {
   font-size: var(--t-xs);
+  letter-spacing: 0.1em;
+  text-transform: uppercase;
   color: var(--faint);
-  margin-bottom: 0.25rem;
+  margin-bottom: 0.3rem;
 }
 
 .facts dd {
@@ -646,23 +808,23 @@ select.chip {
   line-height: 1.5;
 }
 
-/* Phases are a real sequence, so they are numbered. */
 .phases {
   counter-reset: phase;
   display: grid;
-  gap: 1.75rem;
+  gap: 1.9rem;
 }
 
 .phase {
   counter-increment: phase;
   display: grid;
-  grid-template-columns: 2rem minmax(0, 1fr);
+  grid-template-columns: 2.25rem minmax(0, 1fr);
   gap: 1.25rem;
 }
 
 .phase::before {
   content: counter(phase, decimal-leading-zero);
   font-size: var(--t-sm);
+  font-weight: 600;
   color: var(--accent);
   font-variant-numeric: tabular-nums;
   padding-top: 0.2rem;
@@ -693,20 +855,22 @@ select.chip {
   color: var(--faint);
   border: 1px solid var(--line);
   border-radius: 999px;
-  padding: 0.2rem 0.6rem;
+  padding: 0.3rem 0.7rem;
 }
 
 .cols {
   display: grid;
-  grid-template-columns: repeat(auto-fit, minmax(210px, 1fr));
+  grid-template-columns: repeat(auto-fit, minmax(200px, 1fr));
   gap: 1.75rem;
 }
 
 .col h4 {
   font-size: var(--t-xs);
+  letter-spacing: 0.1em;
+  text-transform: uppercase;
   color: var(--accent);
-  font-weight: 500;
-  margin: 0 0 0.7rem;
+  font-weight: 600;
+  margin: 0 0 0.75rem;
 }
 
 .col ul {
@@ -743,9 +907,9 @@ select.chip {
   content: "";
   position: absolute;
   left: 0;
-  top: 0.72em;
-  width: 0.7rem;
-  height: 1px;
+  top: 0.7em;
+  width: 0.75rem;
+  height: 2px;
   background: var(--accent);
 }
 
@@ -758,7 +922,7 @@ select.chip {
 }
 
 .risk b {
-  font-weight: 550;
+  font-weight: 600;
   font-size: var(--t-sm);
   line-height: 1.55;
 }
@@ -777,10 +941,129 @@ select.chip {
   }
 }
 
+/* ---------- Schematic ---------------------------------------------------- */
+.schem {
+  position: relative;
+  border: 1px solid var(--line);
+  border-radius: var(--radius);
+  background: var(--surface);
+  overflow: hidden;
+}
+
+.schem canvas {
+  display: block;
+  width: 100%;
+}
+
+.schem-cap {
+  display: flex;
+  justify-content: space-between;
+  gap: 1rem;
+  flex-wrap: wrap;
+  padding: 0.7rem 1rem;
+  border-top: 1px solid var(--line);
+  font-size: var(--t-xs);
+  color: var(--faint);
+}
+
+.schem-legend {
+  display: flex;
+  gap: 1rem;
+  flex-wrap: wrap;
+}
+
+.schem-legend span {
+  display: inline-flex;
+  align-items: center;
+  gap: 0.35rem;
+}
+
+.schem-legend i {
+  width: 8px;
+  height: 8px;
+  border: 1px solid currentColor;
+  display: inline-block;
+}
+
+.anno {
+  font-size: var(--t-xs);
+  color: var(--faint);
+}
+
+.schem-text {
+  border-top: 1px solid var(--line);
+  font-size: var(--t-sm);
+}
+
+.schem-text > summary {
+  cursor: pointer;
+  padding: 0.85rem 1rem;
+  color: var(--muted);
+  list-style: none;
+  min-height: 48px;
+  display: flex;
+  align-items: center;
+  gap: 0.55rem;
+}
+
+.schem-text > summary::-webkit-details-marker {
+  display: none;
+}
+
+.schem-text > summary::before {
+  content: "+";
+  color: var(--accent);
+  font-weight: 700;
+}
+
+.schem-text[open] > summary::before {
+  content: "−";
+}
+
+.schem-text > summary:hover {
+  color: var(--text);
+}
+
+.schem-text-body {
+  padding: 0 1rem 1.4rem;
+}
+
+.schem-text-body h4 {
+  font-size: var(--t-xs);
+  letter-spacing: 0.1em;
+  text-transform: uppercase;
+  color: var(--accent);
+  font-weight: 600;
+  margin: 0.9rem 0 0.6rem;
+}
+
+.schem-text-body ul {
+  list-style: none;
+  margin: 0;
+  padding: 0;
+  display: grid;
+  gap: 0.45rem;
+}
+
+.schem-text-body li {
+  color: var(--muted);
+  line-height: 1.55;
+}
+
+.schem-text-body b {
+  color: var(--text);
+  font-weight: 600;
+}
+
+.schem-text-body em {
+  color: var(--faint);
+  font-style: normal;
+}
+
 /* ---------- Experience --------------------------------------------------- */
 .role {
   display: grid;
-  grid-template-columns: 12rem minmax(0, 1fr);
+  grid-template-columns: 11rem minmax(0, 1fr);
   gap: clamp(1rem, 4vw, 3rem);
   padding-block: 2.25rem;
   border-top: 1px solid var(--line);
@@ -800,18 +1083,18 @@ select.chip {
 
 .role-when b {
   display: block;
-  color: var(--text);
-  font-weight: 550;
+  color: var(--accent);
+  font-weight: 600;
 }
 
 .role h3 {
   font-size: var(--t-md);
-  margin-bottom: 0.2rem;
+  margin-bottom: 0.25rem;
 }
 
 .role-org {
   font-size: var(--t-sm);
-  color: var(--accent);
+  color: var(--muted);
   margin-bottom: 1rem;
 }
 
@@ -846,12 +1129,12 @@ select.chip {
   color: var(--muted);
   border: 1px solid var(--line);
   border-radius: 999px;
-  padding: 0.3rem 0.8rem;
+  padding: 0.35rem 0.85rem;
 }
 
 .skills li[data-core="true"] {
   color: var(--text);
-  border-color: var(--line-2);
+  border-color: var(--accent-line);
 }
 
 /* ---------- Forms -------------------------------------------------------- */
@@ -862,13 +1145,15 @@ select.chip {
 }
 
 .field label {
-  font-size: var(--t-sm);
-  color: var(--muted);
+  font-size: var(--t-xs);
+  letter-spacing: 0.08em;
+  text-transform: uppercase;
+  color: var(--faint);
 }
 
 .field input,
 .field textarea {
-  padding: 0.8rem 1rem;
+  padding: 0.9rem 1.1rem;
   background: var(--surface);
   border: 1px solid var(--line);
   border-radius: var(--radius);
@@ -891,11 +1176,26 @@ select.chip {
 
 .note {
   font-size: var(--t-sm);
-  padding: 0.9rem 1.1rem;
+  padding: 0.95rem 1.15rem;
   border-radius: var(--radius);
   background: var(--accent-soft);
-  border: 1px solid color-mix(in srgb, var(--accent) 25%, transparent);
+  border: 1px solid var(--accent-line);
   margin-bottom: 1.25rem;
+}
+
+/* ---------- Big closing type --------------------------------------------- */
+.shout {
+  font-size: var(--t-display);
+  font-weight: 800;
+  letter-spacing: -0.045em;
+  line-height: 0.88;
+  text-transform: uppercase;
+  margin-bottom: 1.5rem;
+}
+
+.shout em {
+  font-style: normal;
+  color: var(--accent);
 }
 
 /* ---------- Footer ------------------------------------------------------- */
@@ -914,13 +1214,20 @@ select.chip {
 
 .ftr-links {
   display: flex;
-  gap: 2rem;
+  gap: 0.25rem 1.9rem;
   flex-wrap: wrap;
 }
 
 .ftr-links a {
   font-size: var(--t-sm);
   color: var(--muted);
+  display: inline-flex;
+  align-items: center;
+  min-height: 44px;
+}
+
+.ftr-links a:hover {
+  color: var(--accent);
 }
 
 .ftr-base {
@@ -931,7 +1238,7 @@ select.chip {
 /* ---------- Reveal ------------------------------------------------------- */
 [data-reveal] {
   opacity: 0;
-  transform: translateY(16px);
+  transform: translateY(18px);
   transition: opacity 800ms var(--ease-out), transform 800ms var(--ease-out);
 }
 
@@ -947,15 +1254,36 @@ select.chip {
   }
 }
 
+/* ---------- Mobile ergonomics -------------------------------------------- */
+/* Width goes to 1024 rather than the mobile breakpoint: a tablet sits above
+   it, and pointer: coarse alone cannot be relied on. */
+@media (pointer: coarse), (max-width: 1024px) {
+  .tags li {
+    padding: 0;
+  }
+  .tags li a {
+    display: flex;
+    align-items: center;
+    min-height: 44px;
+    padding: 0 0.8rem;
+  }
+  .tags li:not(:has(a)) {
+    padding: 0.5rem 0.8rem;
+  }
+  .detail-head > .eyebrow {
+    min-height: 44px;
+  }
+}
+
 /* ---------- Utilities ---------------------------------------------------- */
 .skip {
   position: absolute;
   left: -9999px;
-  background: var(--accent);
+  background: var(--accent-surface);
   color: var(--on-accent);
-  padding: 0.7rem 1.1rem;
+  padding: 0.8rem 1.2rem;
   z-index: 200;
-  border-radius: 0 0 var(--radius) 0;
+  font-weight: 600;
 }
 
 .skip:focus {
@@ -986,246 +1314,4 @@ select.chip {
 }
 .faint {
   color: var(--faint);
-}
-
-/* ---------- Architecture schematic --------------------------------------- */
-.schem {
-  position: relative;
-  border: 1px solid var(--line);
-  border-radius: var(--radius);
-  background: var(--surface);
-  overflow: hidden;
-}
-
-.schem canvas {
-  display: block;
-  width: 100%;
-}
-
-.schem-cap {
-  display: flex;
-  justify-content: space-between;
-  gap: 1rem;
-  flex-wrap: wrap;
-  padding: 0.65rem 1rem;
-  border-top: 1px solid var(--line);
-  font-size: var(--t-xs);
-  color: var(--faint);
-}
-
-.schem-legend {
-  display: flex;
-  gap: 1rem;
-  flex-wrap: wrap;
-}
-
-.schem-legend span {
-  display: inline-flex;
-  align-items: center;
-  gap: 0.35rem;
-}
-
-.schem-legend i {
-  width: 8px;
-  height: 8px;
-  border: 1px solid currentColor;
-  display: inline-block;
-}
-
-.anno {
-  font-size: var(--t-xs);
-  color: var(--faint);
-}
-
-/* Keep the lattice clear of the headline: fade it out across the text column. */
-.hero-canvas {
-  -webkit-mask-image: radial-gradient(ellipse 80% 85% at 50% 50%, #000 40%, transparent 82%);
-  mask-image: radial-gradient(ellipse 80% 85% at 50% 50%, #000 40%, transparent 82%);
-  opacity: 0.9;
-}
-
-@media (min-width: 901px) {
-  .hero-canvas {
-    -webkit-mask-image:
-      linear-gradient(to right, transparent 0%, transparent 30%, #000 58%),
-      radial-gradient(ellipse 75% 85% at 65% 50%, #000 45%, transparent 85%);
-    mask-image:
-      linear-gradient(to right, transparent 0%, transparent 30%, #000 58%),
-      radial-gradient(ellipse 75% 85% at 65% 50%, #000 45%, transparent 85%);
-    -webkit-mask-composite: source-in;
-    mask-composite: intersect;
-  }
-}
-
-/* Phones get a quiet wash instead of the WebGL lattice: see Hero3D's gate. */
-.hero-canvas[data-fallback="true"]::after {
-  content: "";
-  position: absolute;
-  inset: 0;
-  background:
-    radial-gradient(ellipse 70% 50% at 75% 30%, var(--accent-soft), transparent 70%),
-    radial-gradient(ellipse 50% 40% at 20% 80%, var(--accent-soft), transparent 70%);
-}
-
-/* =========================================================================
-   Mobile ergonomics
-   Measured at 375px: no horizontal overflow anywhere and form fields are 16px
-   so iOS does not zoom on focus, but several controls were below the 44px
-   minimum tap size. These raise them without changing the desktop look.
-   ========================================================================= */
-
-/* The stacked facts panel must not pin itself once it is below the content. */
-@media (max-width: 960px) {
-  .facts {
-    position: static;
-  }
-}
-
-/* Width goes to 1024 rather than 760: a tablet sits above the mobile
-   breakpoint, and pointer: coarse alone cannot be relied on — emulators and
-   some touch laptops do not report it. Generous targets on a narrow window
-   are not a regression. */
-@media (pointer: coarse), (max-width: 1024px) {
-  .theme-btn,
-  .burger {
-    width: 2.75rem;
-    height: 2.75rem;
-  }
-
-  /* Padding rather than height, so the pill keeps its shape. */
-  .chip {
-    min-height: 44px;
-    padding-block: 0.7rem;
-  }
-
-  .search {
-    min-height: 44px;
-  }
-
-  /* Inline links in the footer and the open menu were 23px tall. */
-  .ftr-links {
-    gap: 0.25rem 1.5rem;
-  }
-
-  .ftr-links a {
-    display: inline-flex;
-    align-items: center;
-    min-height: 44px;
-  }
-
-  /* Both the horizontal nav and the collapsed menu. At 1024 in landscape the
-     horizontal nav is still visible and still tapped. */
-  .hdr-nav a {
-    min-height: 44px;
-    display: flex;
-    align-items: center;
-  }
-
-  .hdr-name {
-    display: inline-flex;
-    align-items: center;
-    min-height: 44px;
-  }
-
-  /* Tag links on a record page are tap targets too. The <a> inside the <li>
-     is what gets tapped, so the padding has to live on the anchor — padding
-     the list item leaves a 16px link sitting inside a larger box. */
-  .tags li {
-    padding: 0;
-  }
-
-  .tags li a {
-    display: flex;
-    align-items: center;
-    min-height: 44px;
-    padding: 0 0.8rem;
-  }
-
-  /* Tags with no link keep their own padding. */
-  .tags li:not(:has(a)) {
-    padding: 0.5rem 0.8rem;
-  }
-
-  /* The back link at the top of a record page. */
-  .detail-head > .eyebrow {
-    min-height: 44px;
-    display: inline-flex;
-    align-items: center;
-  }
-
-  .btn {
-    min-height: 44px;
-  }
-}
-
-/* ---------- Architecture, read as text ----------------------------------- */
-/* The canvas conveys shape but truncates labels on a narrow screen, and a
-   touch user has no hover to recover them. This is the same content in a form
-   anyone can read, and it doubles as the accessible description. */
-.schem-text {
-  border-top: 1px solid var(--line);
-  font-size: var(--t-sm);
-}
-
-.schem-text > summary {
-  cursor: pointer;
-  padding: 0.75rem 1rem;
-  color: var(--muted);
-  list-style: none;
-  min-height: 44px;
-  display: flex;
-  align-items: center;
-  gap: 0.5rem;
-}
-
-.schem-text > summary::-webkit-details-marker {
-  display: none;
-}
-
-.schem-text > summary::before {
-  content: "+";
-  color: var(--accent);
-  font-variant-numeric: tabular-nums;
-}
-
-.schem-text[open] > summary::before {
-  content: "−";
-}
-
-.schem-text > summary:hover {
-  color: var(--text);
-}
-
-.schem-text-body {
-  padding: 0 1rem 1.25rem;
-}
-
-.schem-text-body h4 {
-  font-size: var(--t-xs);
-  color: var(--accent);
-  font-weight: 500;
-  margin: 0.75rem 0 0.5rem;
-}
-
-.schem-text-body ul {
-  list-style: none;
-  margin: 0;
-  padding: 0;
-  display: grid;
-  gap: 0.4rem;
-}
-
-.schem-text-body li {
-  color: var(--muted);
-  line-height: 1.5;
-}
-
-.schem-text-body b {
-  color: var(--text);
-  font-weight: 550;
-}
-
-.schem-text-body em {
-  color: var(--faint);
-  font-style: normal;
 }
