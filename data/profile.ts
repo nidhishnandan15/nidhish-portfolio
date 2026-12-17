@@ -4,12 +4,17 @@ export const profile = {
   name: "Nidhish Nandan",
   shortName: "Nidhish",
   titles: [
-    "Technical Program Manager",
-    "Solutions Architect",
-    "Structural Architect",
-    "Product Development & Management",
+    "Development",
+    "Technical Project Management",
+    "Solutions Architecture",
     "AI-Driven SDLC Delivery",
+    "Enterprise & Structural Architecture",
+    "Product Development & Management",
   ],
+  /** One line, wherever a single role label is needed. */
+  role: "Developer, Technical Project Manager and Solutions Architect",
+  /** Short form, for tight spots such as the footer. */
+  roleShort: "Development, delivery and architecture",
   location: "Chandigarh, India",
   email: "nidhishnandan15@gmail.com",
   phone: "+91 98154 04519",
@@ -21,7 +26,7 @@ export const profile = {
   headline:
     "I take enterprise products from requirement to release, and I run the whole SDLC with AI inside it.",
   summary:
-    "Technical Program Manager, Solutions Architect and Product Manager with over ten years delivering cloud-native SaaS, ERP, mobile and AI-enabled products across global markets. I own the end-to-end SDLC — requirement analysis, BRD/FRD and SRS authoring, architecture, Agile delivery, QA and release — and I drove $125,000+ of revenue inside 120 days through SaaS and ERP execution. Early adopter of AI-augmented development with Claude Code and OpenAI Codex, driving every SDLC stage with AI, from requirements through to code, testing and deployment.",
+    "Developer, Technical Project Manager and Solutions Architect with over ten years building and shipping cloud-native SaaS, ERP, mobile and AI-enabled products across global markets. I build across the stack, own the architecture and run the end-to-end SDLC — requirement analysis, BRD/FRD and SRS authoring, Agile delivery, QA and release — and I drove $125,000+ of revenue inside 120 days through SaaS and ERP execution. Early adopter of AI-augmented development with Claude Code and OpenAI Codex, driving every SDLC stage with AI, from requirements through to code, testing and deployment.",
   metrics: [
     { value: "10+", unit: "yrs", label: "Delivery and architecture" },
     { value: "$125", unit: "K+", label: "Revenue driven in 120 days" },
@@ -35,7 +40,8 @@ export const profile = {
       institution: "Panjab University, Chandigarh",
     },
     {
-      qualification: "Bachelor's in Economics, Mathematics & Public Administration",
+      qualification:
+        "Bachelor's in Economics, Mathematics & Public Administration",
       institution: "Panjab University, Chandigarh",
     },
   ],
@@ -65,7 +71,17 @@ export const roles: Role[] = [
       "Authored BRD, FRD, SRS and solution-definition documents for web and mobile ecosystems.",
       "Provided technical oversight on scalable, API-first, microservices and event-driven architecture with enterprise integrations (SAP, NetSuite) across AWS, Azure and GCP.",
     ],
-    stack: ["Jira", "SAP", "NetSuite", "AWS", "Azure", "GCP", "Microservices", "Claude Code", "OpenAI Codex"],
+    stack: [
+      "Jira",
+      "SAP",
+      "NetSuite",
+      "AWS",
+      "Azure",
+      "GCP",
+      "Microservices",
+      "Claude Code",
+      "OpenAI Codex",
+    ],
   },
   {
     title: "Senior Manager — Project Management, Delivery, Expansion & Growth",
@@ -81,7 +97,13 @@ export const roles: Role[] = [
       "Managed Agile delivery (Scrum and Kanban) and cross-functional teams of 16+ across engineering, sales, marketing and operations; drove delivery governance, risk management and stakeholder alignment.",
       "Built enterprise partnerships and client engagement strategies enabling recurring revenue; established SLAs, contracts and governance frameworks for compliance and delivery consistency.",
     ],
-    stack: ["Salesforce", "Jira", "Scrum", "Kanban", "SLA & contract governance"],
+    stack: [
+      "Salesforce",
+      "Jira",
+      "Scrum",
+      "Kanban",
+      "SLA & contract governance",
+    ],
   },
   {
     title: "Project & Operations Analyst",
@@ -101,8 +123,44 @@ export const roles: Role[] = [
 
 export const skillGroups: SkillGroup[] = [
   {
-    name: "Program & project management",
-    intent: "Keeping multi-squad delivery predictable when scope, people and dates all move.",
+    name: "Development & engineering",
+    intent: "Building the thing, not only specifying it.",
+    skills: [
+      {
+        name: "TypeScript",
+        depth: 3,
+        note: "This portfolio is strict TypeScript",
+      },
+      { name: "Node.js", depth: 3 },
+      { name: "React / Next.js", depth: 3 },
+      { name: "MERN stack", depth: 3 },
+      { name: "MEAN stack", depth: 2 },
+      { name: "Python", depth: 2 },
+      { name: "Laravel / PHP", depth: 2, note: "v6.4 → v12 migration owned" },
+      { name: "REST API development", depth: 3 },
+      { name: "PostgreSQL", depth: 3 },
+      { name: "MongoDB", depth: 3 },
+      { name: "Redis", depth: 2 },
+      { name: "iOS (SwiftUI)", depth: 2 },
+      { name: "Android (Kotlin)", depth: 2 },
+      { name: "React Native", depth: 2 },
+      {
+        name: "Git & GitHub workflow",
+        depth: 3,
+        note: "Branch protection, PR-only main",
+      },
+      {
+        name: "Automated testing",
+        depth: 2,
+        note: "Vitest, unit and content suites",
+      },
+      { name: "Code review", depth: 3 },
+    ],
+  },
+  {
+    name: "Technical project management",
+    intent:
+      "Keeping multi-squad delivery predictable when scope, people and dates all move.",
     skills: [
       { name: "Technical program management", depth: 3 },
       { name: "Technical project management", depth: 3 },
@@ -122,26 +180,9 @@ export const skillGroups: SkillGroup[] = [
     ],
   },
   {
-    name: "Agile delivery & Jira",
-    intent: "Running the ceremony and the instrumentation, so delivery health is a number not an opinion.",
-    skills: [
-      { name: "Scrum", depth: 3 },
-      { name: "Kanban", depth: 3 },
-      { name: "Jira boards & workflows", depth: 3, note: "Configured and administered" },
-      { name: "Jira sprint configuration", depth: 3 },
-      { name: "Jira dashboards & reporting", depth: 3 },
-      { name: "Epic / story / backlog management", depth: 3 },
-      { name: "Ceremony facilitation", depth: 3, note: "Stand-ups, reviews, retrospectives" },
-      { name: "Velocity & burndown tracking", depth: 3 },
-      { name: "Scaled delivery across parallel squads", depth: 3 },
-      { name: "ClickUp", depth: 2 },
-      { name: "Confluence", depth: 2 },
-      { name: "Definition of ready / done", depth: 3 },
-    ],
-  },
-  {
-    name: "Architecture & engineering",
-    intent: "Deciding the shape of the system before anybody writes code against it.",
+    name: "Solutions & systems architecture",
+    intent:
+      "Deciding the shape of the system before anybody writes code against it.",
     skills: [
       { name: "Solutions architecture", depth: 3 },
       { name: "Structural architecture", depth: 3 },
@@ -152,7 +193,11 @@ export const skillGroups: SkillGroup[] = [
       { name: "Distributed systems", depth: 3 },
       { name: "System integration", depth: 3 },
       { name: "Middleware", depth: 3 },
-      { name: "WebRTC live streaming", depth: 3, note: "Multi-destination simulcast" },
+      {
+        name: "WebRTC live streaming",
+        depth: 3,
+        note: "Multi-destination simulcast",
+      },
       { name: "Domain-driven design", depth: 2 },
       { name: "Modular monolith patterns", depth: 3 },
       { name: "API gateway & BFF", depth: 3 },
@@ -183,7 +228,8 @@ export const skillGroups: SkillGroup[] = [
   },
   {
     name: "Requirements & delivery",
-    intent: "Turning a conversation with a CXO into something an engineer can build against.",
+    intent:
+      "Turning a conversation with a CXO into something an engineer can build against.",
     skills: [
       { name: "Business Requirements Document (BRD)", depth: 3 },
       { name: "Functional Requirements Document (FRD)", depth: 3 },
@@ -200,27 +246,44 @@ export const skillGroups: SkillGroup[] = [
     ],
   },
   {
-    name: "Platforms & enterprise systems",
-    intent: "Making the systems a business already runs on talk to the one being built.",
+    name: "Agile delivery & Jira",
+    intent:
+      "Running the ceremony and the instrumentation, so delivery health is a number not an opinion.",
+    skills: [
+      { name: "Scrum", depth: 3 },
+      { name: "Kanban", depth: 3 },
+      {
+        name: "Jira boards & workflows",
+        depth: 3,
+        note: "Configured and administered",
+      },
+      { name: "Jira sprint configuration", depth: 3 },
+      { name: "Jira dashboards & reporting", depth: 3 },
+      { name: "Epic / story / backlog management", depth: 3 },
+      {
+        name: "Ceremony facilitation",
+        depth: 3,
+        note: "Stand-ups, reviews, retrospectives",
+      },
+      { name: "Velocity & burndown tracking", depth: 3 },
+      { name: "Scaled delivery across parallel squads", depth: 3 },
+      { name: "ClickUp", depth: 2 },
+      { name: "Confluence", depth: 2 },
+      { name: "Definition of ready / done", depth: 3 },
+    ],
+  },
+  {
+    name: "Enterprise platforms & integrations",
+    intent:
+      "Making the systems a business already runs on talk to the one being built.",
     skills: [
       { name: "SAP", depth: 3, note: "ERP integration, manufacturing" },
       { name: "NetSuite", depth: 3, note: "Real-time sync via middleware" },
       { name: "Salesforce", depth: 3 },
       { name: "HubSpot", depth: 2 },
       { name: "QuickBooks", depth: 2 },
+      { name: "ERP implementation", depth: 3 },
       { name: "SaaS product delivery", depth: 3 },
-      { name: "Python", depth: 2 },
-      { name: "Laravel / PHP", depth: 2, note: "v6.4 → v12 migration owned" },
-      { name: "MERN stack", depth: 3 },
-      { name: "MEAN stack", depth: 2 },
-      { name: "Node.js", depth: 3 },
-      { name: "React / Next.js", depth: 3 },
-      { name: "iOS (SwiftUI)", depth: 2 },
-      { name: "Android (Kotlin)", depth: 2 },
-      { name: "React Native", depth: 2 },
-      { name: "PostgreSQL", depth: 3 },
-      { name: "MongoDB", depth: 3 },
-      { name: "Redis", depth: 2 },
     ],
   },
   {
@@ -240,7 +303,11 @@ export const skillGroups: SkillGroup[] = [
       { name: "Docker & containerisation", depth: 2 },
       { name: "Infrastructure as code", depth: 2 },
       { name: "Observability & alerting", depth: 2 },
-      { name: "Zero-downtime deployment", depth: 3, note: "Laravel v6→v12 in production" },
+      {
+        name: "Zero-downtime deployment",
+        depth: 3,
+        note: "Laravel v6→v12 in production",
+      },
       { name: "Blue-green & phased release", depth: 3 },
     ],
   },

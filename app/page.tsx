@@ -21,7 +21,7 @@ export default function Home() {
           <img
             className="hero-photo-img"
             src="/img/portrait-hero.webp"
-            alt={`${profile.name}, ${profile.titles[0]}`}
+            alt={`${profile.name}, ${profile.role}`}
             width={1600}
             height={900}
             fetchPriority="high"
@@ -36,9 +36,9 @@ export default function Home() {
             Enterprise products, from requirement to <em>release</em>.
           </h1>
           <p className="hero-photo-sub">
-            Technical Program Manager and Solutions Architect. Ten years owning the whole SDLC —
-            architecture, delivery governance, QA and release — across cloud-native SaaS, ERP,
-            mobile and AI-enabled platforms.
+            Developer, Technical Project Manager and Solutions Architect. Ten years building and
+            shipping the whole SDLC — code, architecture, delivery governance, QA and release —
+            across cloud-native SaaS, ERP, mobile and AI-enabled platforms.
           </p>
           <div className="btns">
             <Link className="btn btn-primary" href="/work/">

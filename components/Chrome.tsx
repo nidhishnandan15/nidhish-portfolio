@@ -106,7 +106,7 @@ export function Footer() {
               Nidhish Nandan
             </p>
             <p className="faint" style={{ fontSize: "var(--t-sm)", margin: 0 }}>
-              {profile.titles[0]} · {profile.location}
+              {profile.roleShort} · {profile.location}
             </p>
           </div>
           <div className="ftr-links">
