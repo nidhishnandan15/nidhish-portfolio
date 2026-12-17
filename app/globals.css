@@ -1602,3 +1602,103 @@ select.chip {
   font-style: normal;
   color: #ff6a1f;
 }
+
+/* =========================================================================
+   Page header — the compact photographic band on Work, About and Contact
+   Shorter than the home hero so an inner page never competes with the
+   landing page, and it shares the hero's scrim language so the site reads as
+   one piece.
+   ========================================================================= */
+
+.page-head {
+  position: relative;
+  min-height: min(46vh, 420px);
+  display: flex;
+  align-items: flex-end;
+  overflow: hidden;
+  background: #07070a;
+  isolation: isolate;
+}
+
+.page-head picture,
+.page-head img.page-head-img {
+  position: absolute;
+  inset: 0;
+  width: 100%;
+  height: 100%;
+  object-fit: cover;
+  object-position: 74% center;
+  z-index: 0;
+}
+
+.page-head::before {
+  content: "";
+  position: absolute;
+  inset: 0;
+  z-index: 1;
+  background:
+    linear-gradient(100deg, #07070a 6%, rgba(7, 7, 10, 0.93) 32%, rgba(7, 7, 10, 0.6) 54%, rgba(7, 7, 10, 0.15) 74%),
+    linear-gradient(to top, rgba(7, 7, 10, 0.75) 0%, transparent 45%);
+}
+
+.page-head-inner {
+  position: relative;
+  z-index: 2;
+  padding-block: clamp(3.5rem, 8vw, 5.5rem) clamp(2rem, 4vw, 3rem);
+}
+
+.page-head h1 {
+  font-size: clamp(2rem, 4.6vw, 3.4rem);
+  font-weight: 800;
+  letter-spacing: -0.035em;
+  line-height: 1.02;
+  color: #ffffff;
+  max-width: 18ch;
+  margin-bottom: 0.9rem;
+}
+
+.page-head h1 em {
+  font-style: normal;
+  color: #ff6a1f;
+}
+
+/* Supporting copy sits on the dark band, so it cannot take --muted, which
+   goes near-black in light mode. */
+.page-head p:not(.eyebrow) {
+  color: rgba(255, 255, 255, 0.84);
+  max-width: 56ch;
+  font-size: var(--t-md);
+  line-height: 1.65;
+  margin-bottom: 0;
+}
+
+.page-head p:not(.eyebrow) strong {
+  color: #ffffff;
+  font-weight: 650;
+}
+
+@media (max-width: 860px) {
+  .page-head {
+    min-height: auto;
+  }
+  .page-head picture,
+  .page-head img.page-head-img {
+    object-position: 68% center;
+  }
+  .page-head::before {
+    background: linear-gradient(to top, #07070a 26%, rgba(7, 7, 10, 0.9) 55%, rgba(7, 7, 10, 0.45) 100%);
+  }
+  .page-head-inner {
+    padding-block: clamp(9rem, 32vw, 13rem) 2.5rem;
+  }
+}
+
+/* Links inside the facts panel are tap targets on a phone; the panel's own
+   padding does not make the anchor itself tappable. */
+@media (pointer: coarse), (max-width: 1024px) {
+  .facts dd a {
+    display: inline-flex;
+    align-items: center;
+    min-height: 44px;
+  }
+}
