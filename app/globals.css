@@ -325,19 +325,7 @@ a {
   }
   .hdr-tools {
     margin-left: auto;
-  }
-}
-
-/* ---------- Hero --------------------------------------------------------- */
-.hero {
-  position: relative;
-  min-height: min(96vh, 900px);
-  display: flex;
-  align-items: flex-end;
-  padding-block: clamp(4rem, 10vw, 7rem) clamp(2.5rem, 5vw, 4rem);
-  overflow: hidden;
-  isolation: isolate;
-}
+  }}
 
 .sphere-canvas {
   position: absolute;
@@ -356,111 +344,9 @@ a {
     radial-gradient(ellipse 60% 40% at 15% 85%, var(--accent-soft), transparent 70%);
 }
 
-.hero-inner {
-  position: relative;
-  z-index: 2;
-  /* No width here: it would override .wrap's margin and push the content
-     flush to the viewport edge. */
-}
-
-.hero-role {
-  font-size: var(--t-xs);
-  letter-spacing: 0.16em;
-  text-transform: uppercase;
-  color: var(--faint);
-  margin-bottom: 1.25rem;
-}
-
-.hero-name {
-  font-size: var(--t-display);
-  font-weight: 800;
-  letter-spacing: -0.045em;
-  line-height: 0.86;
-  margin: 0 0 1.5rem;
-  text-transform: uppercase;
-}
-
-.hero-name em {
-  font-style: normal;
-  color: var(--accent);
-}
-
-.hero-grid {
-  display: grid;
-  grid-template-columns: minmax(0, 1fr) auto;
-  gap: 2rem 3rem;
-  align-items: end;
-}
+@media (max-width: 900px) {}
 
 @media (max-width: 900px) {
-  .hero-grid {
-    grid-template-columns: 1fr;
-  }
-}
-
-.hero-statement {
-  font-size: clamp(1rem, 1.5vw, 1.2rem);
-  color: var(--muted);
-  max-width: 44ch;
-  line-height: 1.6;
-  margin-bottom: 2rem;
-}
-
-/* ---------- Portrait ----------------------------------------------------- */
-.portrait {
-  position: relative;
-  width: clamp(190px, 21vw, 300px);
-  aspect-ratio: 3 / 4;
-  border-radius: var(--radius-lg);
-  overflow: hidden;
-  background: linear-gradient(165deg, var(--accent-surface), rgba(194, 65, 8, 0.15));
-  display: grid;
-  place-items: center;
-  flex: none;
-}
-
-.portrait img {
-  width: 100%;
-  height: 100%;
-  object-fit: cover;
-  object-position: center top;
-  display: block;
-}
-
-.portrait-placeholder {
-  font-family: var(--font-display), sans-serif;
-  font-size: clamp(3rem, 6vw, 5rem);
-  font-weight: 800;
-  letter-spacing: -0.05em;
-  color: var(--on-accent);
-  opacity: 0.9;
-}
-
-.portrait-tag {
-  position: absolute;
-  left: 0.7rem;
-  right: 0.7rem;
-  bottom: 0.7rem;
-  background: var(--bg);
-  border-radius: 10px;
-  padding: 0.6rem 0.8rem;
-  font-size: var(--t-xs);
-}
-
-.portrait-tag b {
-  display: block;
-  font-weight: 600;
-  color: var(--text);
-}
-
-.portrait-tag span {
-  color: var(--faint);
-}
-
-@media (max-width: 900px) {
-  .portrait {
-    width: clamp(160px, 45vw, 230px);
-  }
 }
 
 /* ---------- Buttons ------------------------------------------------------ */
@@ -502,47 +388,6 @@ a {
   display: flex;
   gap: 0.75rem;
   flex-wrap: wrap;
-}
-
-/* ---------- Stats -------------------------------------------------------- */
-.stats {
-  display: grid;
-  grid-template-columns: repeat(auto-fit, minmax(150px, 1fr));
-  gap: 1px;
-  background: var(--line);
-  border: 1px solid var(--line);
-  border-radius: var(--radius);
-  overflow: hidden;
-}
-
-.stat {
-  background: var(--bg);
-  padding: clamp(1.25rem, 2.5vw, 2rem);
-}
-
-.stat b {
-  display: block;
-  font-family: var(--font-display), sans-serif;
-  font-size: clamp(1.9rem, 3.4vw, 2.75rem);
-  font-weight: 800;
-  letter-spacing: -0.04em;
-  line-height: 1;
-  font-variant-numeric: tabular-nums;
-}
-
-.stat b i {
-  font-style: normal;
-  font-size: 0.42em;
-  color: var(--accent);
-  margin-left: 0.15em;
-}
-
-.stat span {
-  display: block;
-  margin-top: 0.7rem;
-  font-size: var(--t-sm);
-  color: var(--faint);
-  line-height: 1.45;
 }
 
 /* ---------- Work list ---------------------------------------------------- */
@@ -1174,30 +1019,6 @@ select.chip {
   border-color: var(--accent);
 }
 
-.note {
-  font-size: var(--t-sm);
-  padding: 0.95rem 1.15rem;
-  border-radius: var(--radius);
-  background: var(--accent-soft);
-  border: 1px solid var(--accent-line);
-  margin-bottom: 1.25rem;
-}
-
-/* ---------- Big closing type --------------------------------------------- */
-.shout {
-  font-size: var(--t-display);
-  font-weight: 800;
-  letter-spacing: -0.045em;
-  line-height: 0.88;
-  text-transform: uppercase;
-  margin-bottom: 1.5rem;
-}
-
-.shout em {
-  font-style: normal;
-  color: var(--accent);
-}
-
 /* ---------- Footer ------------------------------------------------------- */
 .ftr {
   border-top: 1px solid var(--line);
@@ -1326,7 +1147,6 @@ select.chip {
 .faint {
   color: var(--faint);
 }
-
 
 /* The sphere now has a section of its own rather than sitting behind the hero. */
 .sphere-holder {
