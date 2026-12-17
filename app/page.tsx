@@ -13,45 +13,54 @@ export default function Home() {
 
   return (
     <>
-      {/* ------------------------------------------------------- orange hero */}
-      <section className="hero-block">
-        <span className="hero-ghost" aria-hidden="true">
-          NIDHISH
-        </span>
+      {/* ------------------------------------------------------------- hero */}
+      <section className="hero-photo">
+        <picture>
+          <source media="(max-width: 860px)" srcSet="/img/portrait-hero-sm.webp" />
+          {/* eslint-disable-next-line @next/next/no-img-element */}
+          <img
+            className="hero-photo-img"
+            src="/img/portrait-hero.webp"
+            alt={`${profile.name}, ${profile.titles[0]}`}
+            width={1600}
+            height={900}
+            fetchPriority="high"
+          />
+        </picture>
 
-        {/* eslint-disable-next-line @next/next/no-img-element */}
-        <img
-          className="hero-cutout"
-          src="/portrait-cutout.webp"
-          alt={`${profile.name}, ${profile.titles[0]}`}
-          width={616}
-          height={810}
-        />
-
-        <div className="wrap hero-block-inner">
-          <div className="hero-top-row">
-            <p className="hero-statement-top">
-              I take enterprise products from requirement to release — owning architecture,
-              delivery and the whole SDLC, not a slice of it.
-            </p>
-            <span className="hero-year">©{new Date().getFullYear()}</span>
-          </div>
-
-          <h1 className="hero-block-name">
-            Nidhish
-            <br />
-            Nandan
+        <div className="wrap hero-photo-inner">
+          <p className="hero-id">
+            <span>{profile.name}</span>
+          </p>
+          <h1>
+            Enterprise products, from requirement to <em>release</em>.
           </h1>
-
-          <div className="hero-card">
-            <div>
-              <small>Let’s talk</small>
-              <b>{profile.name}</b>
-              <span>{profile.titles[0]}</span>
-            </div>
-            <Link href="/contact/" aria-label="Go to contact">
-              ↗
+          <p className="hero-photo-sub">
+            Technical Program Manager and Solutions Architect. Ten years owning the whole SDLC —
+            architecture, delivery governance, QA and release — across cloud-native SaaS, ERP,
+            mobile and AI-enabled platforms.
+          </p>
+          <div className="btns">
+            <Link className="btn btn-primary" href="/work/">
+              See the work
             </Link>
+            <Link className="btn btn-on-dark" href="/contact/">
+              Let’s talk
+            </Link>
+          </div>
+        </div>
+
+        <div className="hero-bar">
+          <div className="wrap hero-bar-in">
+            {profile.metrics.map((m) => (
+              <div className="hero-bar-item" key={m.label}>
+                <b>
+                  {m.value}
+                  <i>{m.unit}</i>
+                </b>
+                <span>{m.label}</span>
+              </div>
+            ))}
           </div>
         </div>
       </section>
@@ -72,76 +81,42 @@ export default function Home() {
         </div>
       </section>
 
-      {/* ------------------------------------------------------------ stats */}
-      <section className="section">
-        <div className="wrap">
-          <Reveal>
-            <div className="stats">
-              {profile.metrics.map((m) => (
-                <div className="stat" key={m.label}>
-                  <b>
-                    {m.value}
-                    <i>{m.unit}</i>
-                  </b>
-                  <span>{m.label}</span>
-                </div>
-              ))}
-            </div>
-          </Reveal>
-        </div>
-      </section>
-
-      {/* ------------------------------------------------- the work, in 3D */}
-      <section className="section" style={{ position: "relative", overflow: "hidden" }}>
-        <div className="sphere-holder">
-          <WorkSphere />
-        </div>
-        <div className="wrap" style={{ position: "relative", zIndex: 2 }}>
-          <Reveal>
-            <p className="eyebrow">The register</p>
-            <h2 className="section-title" style={{ maxWidth: "18ch" }}>
-              Every system I have designed, in one object.
-            </h2>
-            <p className="lede">
-              Each tile is a real architecture — the same drawing that appears on its record
-              page. {registerCounts.total} in total across {registerCounts.industries} industries.
-            </p>
-          </Reveal>
-        </div>
-      </section>
-
       {/* ---------------------------------------------------------- what I do */}
-      <section className="section">
-        <div className="wrap">
-          <Reveal>
-            <p className="eyebrow">What I do</p>
-            <h2 className="section-title" style={{ maxWidth: "22ch" }}>
-              I turn an ambiguous commercial intention into something an engineer can build
-              against — then run the programme that builds it.
-            </h2>
-            <p className="lede">
-              Requirements, architecture, delivery governance, QA and release. Cross-functional
-              teams of up to 40, five metro locations on one operating model, SAP and NetSuite
-              integrations in production, and an AI-augmented SDLC applied to live products.
-            </p>
-            <div className="btns mt">
-              <Link className="btn" href="/about/">
-                How I work
-              </Link>
-            </div>
-          </Reveal>
+      <section className="band">
+        {/* eslint-disable-next-line @next/next/no-img-element */}
+        <picture>
+          <source media="(max-width: 860px)" srcSet="/img/desk-sm.webp" />
+          {/* eslint-disable-next-line @next/next/no-img-element */}
+          <img src="/img/desk.webp" alt="" width={1600} height={820} loading="lazy" />
+        </picture>
+        <div className="wrap band-inner">
+          <p className="eyebrow eyebrow-on-dark">What I do</p>
+          <h2>
+            I turn an ambiguous commercial intention into something an engineer can build
+            against.
+          </h2>
+          <p>
+            Then I run the programme that builds it. Requirements, architecture, delivery
+            governance, QA and release — cross-functional teams of up to 40, five metro locations
+            on one operating model, SAP and NetSuite integrations in production.
+          </p>
+          <div className="btns mt">
+            <Link className="btn btn-on-dark" href="/about/">
+              How I work
+            </Link>
+          </div>
         </div>
       </section>
 
-      {/* -------------------------------------------------------- delivered */}
+      {/* --------------------------------------------------------- delivered */}
       <section className="section">
         <div className="wrap">
           <Reveal>
             <p className="eyebrow">Delivered</p>
             <h2 className="section-title">Shipped for clients, running in production</h2>
             <p className="lede" style={{ marginBottom: "2.5rem" }}>
-              {registerCounts.delivered} engagements I delivered end to end — live streaming,
-              ERP with SAP, hospital systems, NetSuite operations and AI-managed SDLC.
+              {registerCounts.delivered} engagements owned end to end — live streaming, ERP with
+              SAP, hospital systems, NetSuite operations and an AI-managed SDLC.
             </p>
             <div className="work-list">
               {delivered.map((p, i) => (
@@ -157,24 +132,21 @@ export default function Home() {
         </div>
       </section>
 
-      {/* -------------------------------------------------------- completed */}
-      <section className="section">
-        <div className="wrap">
+      {/* -------------------------------------------------- the work, in 3D */}
+      <section className="section" style={{ position: "relative", overflow: "hidden" }}>
+        <div className="sphere-holder">
+          <WorkSphere />
+        </div>
+        <div className="wrap" style={{ position: "relative", zIndex: 2 }}>
           <Reveal>
-            <p className="eyebrow">Completed architectures</p>
-            <h2 className="section-title">
-              {registerCounts.completed} enterprise systems, designed end to end
+            <p className="eyebrow">The register</p>
+            <h2 className="section-title" style={{ maxWidth: "18ch" }}>
+              Every system I have designed, in one object.
             </h2>
-            <p className="lede" style={{ marginBottom: "2.5rem" }}>
-              Ground-up architectures across {registerCounts.industries} industries — grid
-              flexibility, battery passports, post-quantum migration, agentic SDLC. Each with the
-              problem, the design, the build sequence and the risk position.
+            <p className="lede">
+              Each tile is a real architecture — the same drawing that appears on its record page.{" "}
+              {registerCounts.total} in total across {registerCounts.industries} industries.
             </p>
-            <div className="work-list">
-              {otherFeatured.map((p, i) => (
-                <WorkItem key={p.ref} p={p} index={i + 1} />
-              ))}
-            </div>
             <div className="btns mt">
               <Link className="btn" href="/work/?status=completed">
                 Browse all {registerCounts.completed}
@@ -184,7 +156,28 @@ export default function Home() {
         </div>
       </section>
 
-      {/* ------------------------------------------------------- experience */}
+      {/* ----------------------------------------------------- architectures */}
+      <section className="section">
+        <div className="wrap">
+          <Reveal>
+            <p className="eyebrow">Completed architectures</p>
+            <h2 className="section-title">
+              {registerCounts.completed} enterprise systems, designed end to end
+            </h2>
+            <p className="lede" style={{ marginBottom: "2.5rem" }}>
+              Grid flexibility, battery passports, post-quantum migration, agentic SDLC. Each with
+              the problem, the design, the build sequence and the risk position.
+            </p>
+            <div className="work-list">
+              {otherFeatured.map((p, i) => (
+                <WorkItem key={p.ref} p={p} index={i + 1} />
+              ))}
+            </div>
+          </Reveal>
+        </div>
+      </section>
+
+      {/* -------------------------------------------------------- experience */}
       <section className="section">
         <div className="wrap">
           <Reveal>
@@ -216,26 +209,27 @@ export default function Home() {
         </div>
       </section>
 
-      {/* -------------------------------------------------------------- cta */}
-      <section className="section">
-        <div className="wrap">
-          <Reveal>
-            <h2 className="shout">
-              Let’s <em>talk</em>
-            </h2>
-            <p className="lede">
-              Tell me what the programme is, what is stuck, and when it needs to move. I reply
-              within a working day.
-            </p>
-            <div className="btns mt">
-              <Link className="btn btn-primary" href="/contact/">
-                Start a conversation
-              </Link>
-              <a className="btn" href={`mailto:${profile.email}`}>
-                {profile.email}
-              </a>
-            </div>
-          </Reveal>
+      {/* --------------------------------------------------------------- cta */}
+      <section className="band">
+        {/* eslint-disable-next-line @next/next/no-img-element */}
+        <img src="/img/ride.webp" alt="" width={1600} height={900} loading="lazy" />
+        <div className="wrap band-inner">
+          <p className="eyebrow eyebrow-on-dark">Next</p>
+          <h2>
+            Have a programme that needs an <em>owner</em>?
+          </h2>
+          <p>
+            Tell me what it is, what is stuck, and when it needs to move. I reply within a working
+            day.
+          </p>
+          <div className="btns mt">
+            <Link className="btn btn-primary" href="/contact/">
+              Start a conversation
+            </Link>
+            <a className="btn btn-on-dark" href={`mailto:${profile.email}`}>
+              {profile.email}
+            </a>
+          </div>
         </div>
       </section>
     </>
