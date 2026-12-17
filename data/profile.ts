@@ -21,10 +21,10 @@ export const profile = {
   headline:
     "I take enterprise products from requirement to release, and I run the whole SDLC with AI inside it.",
   summary:
-    "Technical Program Manager, Solutions Architect and Product Manager with over ten years delivering cloud-native SaaS, ERP, mobile and AI-enabled products across global markets. I own the end-to-end SDLC — requirement analysis, BRD/FRD and SRS authoring, architecture, Agile delivery, QA and release — and I drove ₹1.25 Cr+ of revenue inside 120 days through SaaS and ERP execution. Early adopter of AI-augmented development with Claude Code and OpenAI Codex, driving every SDLC stage with AI, from requirements through to code, testing and deployment.",
+    "Technical Program Manager, Solutions Architect and Product Manager with over ten years delivering cloud-native SaaS, ERP, mobile and AI-enabled products across global markets. I own the end-to-end SDLC — requirement analysis, BRD/FRD and SRS authoring, architecture, Agile delivery, QA and release — and I drove $125,000+ of revenue inside 120 days through SaaS and ERP execution. Early adopter of AI-augmented development with Claude Code and OpenAI Codex, driving every SDLC stage with AI, from requirements through to code, testing and deployment.",
   metrics: [
     { value: "10+", unit: "yrs", label: "Delivery and architecture" },
-    { value: "1.25", unit: "Cr+", label: "Revenue driven in 120 days" },
+    { value: "$125", unit: "K+", label: "Revenue driven in 120 days" },
     { value: "40", unit: "max", label: "Cross-functional team size" },
     { value: "5", unit: "metros", label: "Multi-city rollout owned" },
   ],
@@ -40,7 +40,7 @@ export const profile = {
     },
   ],
   achievements: [
-    "₹1.25 Cr+ revenue in 120 days delivering enterprise SaaS and ERP implementations within accelerated timelines.",
+    "$125,000+ revenue in 120 days delivering enterprise SaaS and ERP implementations within accelerated timelines.",
     "Delivered a SAP-integrated ERP for an international client, enabling large-scale operational transformation and system standardisation.",
     "Pioneered AI-driven SDLC using Claude Code and OpenAI Codex, building products from scratch and accelerating delivery across multiple live platforms.",
     "Managed cross-functional teams of 30 to 40 across engineering, product and operations with strong delivery predictability and execution quality.",
@@ -58,7 +58,7 @@ export const roles: Role[] = [
     summary:
       "Delivery owner for enterprise SaaS, ERP and AI-enabled platforms sold to start-ups and mid-sized enterprises, carrying full end-to-end SDLC accountability.",
     points: [
-      "Led delivery of enterprise SaaS, ERP and AI-enabled platforms with full end-to-end SDLC ownership; drove ₹1.25 Cr+ revenue within 120 days through ERP and SaaS execution.",
+      "Led delivery of enterprise SaaS, ERP and AI-enabled platforms with full end-to-end SDLC ownership; drove $125,000+ revenue within 120 days through ERP and SaaS execution.",
       "Owned Jira end to end as the delivery backbone: configured and administered boards, workflows, custom dashboards, epics, stories and sprint setups across parallel squads; tracked story and task closure and sprint velocity, and published Jira-based delivery health reports to leadership and clients.",
       "Ran Agile delivery (Scrum and Kanban) with sprint planning, backlog grooming and refinement, estimation, release management and ceremony facilitation; prioritised backlogs with Product against business impact and delivery timelines.",
       "Led cross-functional teams of 18 to 40+ across engineering, QA, design and business as the primary liaison managing communication, expectations, risk and dependencies across globally distributed stakeholders.",
