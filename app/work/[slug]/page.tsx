@@ -4,6 +4,7 @@ import { notFound } from "next/navigation";
 import Schematic from "@/components/Schematic";
 import { allProjects, neighbours, projectBySlug } from "@/data/projects";
 import { statusOf } from "@/data/status";
+import { WorkItem } from "@/components/WorkList";
 
 type Params = { params: Promise<{ slug: string }> };
 
@@ -181,40 +182,8 @@ export default async function WorkDetail({ params }: Params) {
         <div className="wrap">
           <p className="eyebrow">Keep reading</p>
           <div className="work-list">
-            {prev && (
-              <Link href={`/work/${prev.slug}/`} className="work-item">
-                <div>
-                  <h3>{prev.title}</h3>
-                  <p>{prev.tagline}</p>
-                  <div className="work-meta">
-                    <span>{prev.industry}</span>
-                  </div>
-                </div>
-                <div className="work-right">
-                  <span className="pill" data-tone={statusOf(prev.recordClass).tone}>
-                    <i />
-                    {statusOf(prev.recordClass).short}
-                  </span>
-                </div>
-              </Link>
-            )}
-            {next && (
-              <Link href={`/work/${next.slug}/`} className="work-item">
-                <div>
-                  <h3>{next.title}</h3>
-                  <p>{next.tagline}</p>
-                  <div className="work-meta">
-                    <span>{next.industry}</span>
-                  </div>
-                </div>
-                <div className="work-right">
-                  <span className="pill" data-tone={statusOf(next.recordClass).tone}>
-                    <i />
-                    {statusOf(next.recordClass).short}
-                  </span>
-                </div>
-              </Link>
-            )}
+            {prev && <WorkItem p={prev} />}
+            {next && <WorkItem p={next} />}
           </div>
         </div>
       </section>

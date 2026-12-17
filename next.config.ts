@@ -13,6 +13,8 @@ const nextConfig: NextConfig = {
     return [
       { source: "/ai", destination: "/work/?practice=ai", permanent: true },
       { source: "/capabilities", destination: "/about/#capabilities", permanent: true },
+      { source: "/methodology", destination: "/about/#methodology", permanent: true },
+      { source: "/method", destination: "/about/#methodology", permanent: true },
       { source: "/experience", destination: "/about/#experience", permanent: true },
       { source: "/resume", destination: "/about/#resume", permanent: true },
     ];

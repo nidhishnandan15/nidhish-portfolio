@@ -1,6 +1,7 @@
 import Link from "next/link";
 import WorkSphere from "@/components/WorkSphere";
 import { Reveal } from "@/components/Chrome";
+import { methodCounts, stages } from "@/data/methodology";
 import { WorkItem } from "@/components/WorkList";
 import { profile, roles } from "@/data/profile";
 import { deliveredProjects, featuredProjects, registerCounts } from "@/data/projects";
@@ -176,6 +177,34 @@ export default function Home() {
           </Reveal>
         </div>
       </section>
+
+      {/* ------------------------------------------------------- methodology */}
+      <section className="section">
+        <div className="wrap">
+          <Reveal>
+            <p className="eyebrow">Methodology</p>
+            <h2 className="section-title">How the work actually gets done</h2>
+            <p className="lede" style={{ maxWidth: "58ch", marginBottom: "2rem" }}>
+              Five stages that run in order, two threads that run across all of them, and
+              {" "}{methodCounts.practices} named practices behind them. The method is the
+              product as much as the code is.
+            </p>
+            <ol className="method-brief">
+              {stages.map((s) => (
+                <li key={s.step}>
+                  <span className="method-brief-step">{s.step}</span>
+                  <span className="method-brief-name">{s.name}</span>
+                  <span className="method-brief-intent">{s.intent}</span>
+                </li>
+              ))}
+            </ol>
+            <Link className="btn" href="/about/#methodology">
+              Read the full method
+            </Link>
+          </Reveal>
+        </div>
+      </section>
+
 
       {/* -------------------------------------------------------- experience */}
       <section className="section">
