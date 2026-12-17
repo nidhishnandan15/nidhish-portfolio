@@ -142,7 +142,7 @@ export default function ContactForm() {
       </div>
 
       <div className="btn-row">
-        <button className="btn btn--solid" type="submit" disabled={state === "sending"}>
+        <button className="btn btn-primary" type="submit" disabled={state === "sending"}>
           {state === "sending" ? "Sending…" : "Send message"}
         </button>
         <a className="btn" href={mailto}>

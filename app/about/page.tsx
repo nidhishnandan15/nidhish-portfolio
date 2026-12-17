@@ -2,6 +2,7 @@ import type { Metadata } from "next";
 import Link from "next/link";
 import PageHeader from "@/components/PageHeader";
 import { Reveal } from "@/components/Chrome";
+import { methodCounts, stages, threads } from "@/data/methodology";
 import { profile, roles, skillGroups } from "@/data/profile";
 import { deliveredProjects, registerCounts } from "@/data/projects";
 
@@ -126,12 +127,80 @@ export default function AboutPage() {
         </div>
       </section>
 
+      {/* ------------------------------------------------------- methodology */}
+      <section className="section" id="methodology">
+        <div className="wrap">
+          <Reveal>
+            <p className="eyebrow">Methodology</p>
+            <h2 className="section-title">How the work actually gets done</h2>
+            <p className="lede" style={{ marginBottom: "2.5rem" }}>
+              Five stages that run in order, and two threads that run across all of them —
+              {" "}{methodCounts.practices} named practices and {methodCounts.artefacts} artefacts
+              a client can actually review. This is the method I bring on day one, not a framework
+              I quote.
+            </p>
+
+            <ol className="method">
+              {stages.map((st) => (
+                <li className="method-stage" key={st.step}>
+                  <div className="method-step" aria-hidden="true">
+                    {st.step}
+                  </div>
+                  <div className="method-body">
+                    <h3>{st.name}</h3>
+                    <p className="method-intent">{st.intent}</p>
+                    <p>{st.body}</p>
+                    <div className="method-cols">
+                      <div>
+                        <h4>Practice</h4>
+                        <ul className="skills">
+                          {st.practice.map((x) => (
+                            <li key={x}>{x}</li>
+                          ))}
+                        </ul>
+                      </div>
+                      <div>
+                        <h4>Artefacts</h4>
+                        <ul className="skills">
+                          {st.artefacts.map((x) => (
+                            <li key={x} data-core="true">
+                              {x}
+                            </li>
+                          ))}
+                        </ul>
+                      </div>
+                    </div>
+                  </div>
+                </li>
+              ))}
+            </ol>
+
+            <h3 className="method-thread-head">Running across every stage</h3>
+            <div className="method-threads">
+              {threads.map((t) => (
+                <section className="method-thread" key={t.name}>
+                  <h4>{t.name}</h4>
+                  <p className="method-intent">{t.intent}</p>
+                  <p>{t.body}</p>
+                  <ul className="skills">
+                    {t.practice.map((x) => (
+                      <li key={x}>{x}</li>
+                    ))}
+                  </ul>
+                </section>
+              ))}
+            </div>
+          </Reveal>
+        </div>
+      </section>
+
+
       {/* ------------------------------------------------------ capabilities */}
       <section className="section" id="capabilities">
         <div className="wrap">
           <Reveal>
             <p className="eyebrow">Capabilities</p>
-            <h2 className="section-title">{skillCount} capabilities, eight groups</h2>
+            <h2 className="section-title">{skillCount} capabilities, {skillGroups.length} groups</h2>
             <p className="lede" style={{ marginBottom: "1rem" }}>
               Each group opens with what it buys the business, because a list of tools is not a
               capability. Highlighted entries are ones I have owned end to end on delivered work.
