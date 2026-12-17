@@ -28,17 +28,19 @@ const mono = IBM_Plex_Mono({
   display: "swap",
 });
 
-const description = `Technical Program Manager and Solutions Architect with 10+ years delivering cloud-native SaaS, ERP, mobile and AI-enabled products. ${registerCounts.total} pieces of work across ${registerCounts.industries} industries: ${registerCounts.delivered} delivered for clients, ${registerCounts.completed} enterprise architectures authored end to end.`;
+const description = `Developer, Technical Project Manager and Solutions Architect with 10+ years building and delivering cloud-native SaaS, ERP, mobile and AI-enabled products. ${registerCounts.total} pieces of work across ${registerCounts.industries} industries: ${registerCounts.delivered} delivered for clients, ${registerCounts.completed} enterprise architectures authored end to end.`;
 
 export const metadata: Metadata = {
   metadataBase: new URL("https://nidhish-portfolio-lake.vercel.app"),
   title: {
-    default: `${profile.name} — Technical Program Manager & Solutions Architect`,
+    default: `${profile.name} — Developer, Technical Project Manager & Solutions Architect`,
     template: `%s — ${profile.name}`,
   },
   description,
   keywords: [
-    "Technical Program Manager",
+    "Development",
+    "Full-stack development",
+    "Technical Project Manager",
     "Solutions Architect",
     "Enterprise Architecture",
     "AI-driven SDLC",
@@ -54,7 +56,7 @@ export const metadata: Metadata = {
   creator: profile.name,
   openGraph: {
     type: "website",
-    title: `${profile.name} — Technical Program Manager & Solutions Architect`,
+    title: `${profile.name} — Developer, Technical Project Manager & Solutions Architect`,
     description,
     siteName: profile.name,
     locale: "en_IN",

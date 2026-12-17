@@ -37,7 +37,7 @@ export default function Portrait() {
     <figure className="portrait" style={{ margin: 0 }}>
       {src ? (
         /* eslint-disable-next-line @next/next/no-img-element */
-        <img src={src} alt={`${profile.name}, ${profile.titles[0]}`} width={600} height={800} />
+        <img src={src} alt={`${profile.name}, ${profile.role}`} width={600} height={800} />
       ) : (
         <span className="portrait-placeholder" aria-hidden="true">
           {initials}
@@ -45,7 +45,7 @@ export default function Portrait() {
       )}
       <figcaption className="portrait-tag">
         <b>{profile.name}</b>
-        <span>{profile.titles[0]}</span>
+        <span>{profile.role}</span>
       </figcaption>
     </figure>
   );
