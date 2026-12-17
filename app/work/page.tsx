@@ -1,4 +1,5 @@
 import type { Metadata } from "next";
+import PageHeader from "@/components/PageHeader";
 import WorkList from "@/components/WorkList";
 import { allProjects, registerCounts } from "@/data/projects";
 
@@ -9,18 +10,29 @@ export const metadata: Metadata = {
 
 export default function WorkPage() {
   return (
-    <section className="section">
-      <div className="wrap">
-        <p className="eyebrow">Work</p>
-        <h1 className="section-title">{registerCounts.total} pieces of work</h1>
-        <p className="lede" style={{ marginBottom: "2.5rem" }}>
+    <>
+      <PageHeader
+        image="head-work"
+        eyebrow="Work"
+        title={<>{registerCounts.total} systems, <em>documented</em>.</>}
+      >
+        <p>
           <strong>Delivered</strong> ({registerCounts.delivered}) means shipped for a client and
           running in production. <strong>Completed</strong> ({registerCounts.completed}) means the
-          enterprise architecture was authored end to end — problem, design, build sequence, risk
-          position. Every entry opens to the full technical breakdown.
+          enterprise architecture was authored end to end.
         </p>
-        <WorkList projects={allProjects} />
-      </div>
-    </section>
+      </PageHeader>
+
+      <section className="section">
+        <div className="wrap">
+          <p className="lede" style={{ marginBottom: "2.5rem" }}>
+            Every entry opens to the full technical breakdown — the problem, the approach, a
+            phased build sequence, a live architecture diagram, the technology choices, the
+            outcomes and the risks with their mitigations.
+          </p>
+          <WorkList projects={allProjects} />
+        </div>
+      </section>
+    </>
   );
 }

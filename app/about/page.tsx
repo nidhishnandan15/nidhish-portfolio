@@ -1,5 +1,6 @@
 import type { Metadata } from "next";
 import Link from "next/link";
+import PageHeader from "@/components/PageHeader";
 import { Reveal } from "@/components/Chrome";
 import { profile, roles, skillGroups } from "@/data/profile";
 import { deliveredProjects, registerCounts } from "@/data/projects";
@@ -15,13 +16,15 @@ const skillCount = skillGroups.reduce((n, g) => n + g.skills.length, 0);
 export default function AboutPage() {
   return (
     <>
+      <PageHeader
+        image="head-about"
+        eyebrow="About"
+        title={<>I own the whole path from a conversation with a CXO to a <em>release</em>.</>}
+      />
+
       {/* ------------------------------------------------------------ intro */}
       <section className="section">
         <div className="wrap-narrow">
-          <p className="eyebrow">About</p>
-          <h1 style={{ fontSize: "var(--t-3xl)", marginBottom: "1.5rem" }}>
-            I own the whole path from a conversation with a CXO to a release in production.
-          </h1>
           <p className="lede">{profile.summary}</p>
 
           <h2 style={{ fontSize: "var(--t-lg)", marginTop: "3rem", marginBottom: "0.75rem" }}>

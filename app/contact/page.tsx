@@ -1,5 +1,6 @@
 import type { Metadata } from "next";
 import ContactForm from "@/components/ContactForm";
+import PageHeader from "@/components/PageHeader";
 import { profile } from "@/data/profile";
 
 export const metadata: Metadata = {
@@ -9,12 +10,21 @@ export const metadata: Metadata = {
 
 export default function ContactPage() {
   return (
-    <section className="section">
-      <div className="wrap">
-        <p className="eyebrow">{profile.availability}</p>
-        <h1 className="section-title">Contact</h1>
+        <>
+      <PageHeader
+        image="head-contact"
+        eyebrow={profile.availability}
+        title={<>Let’s <em>talk</em>.</>}
+      >
+        <p>
+          Tell me what the programme is, what is stuck, and when it needs to move. I reply within
+          a working day.
+        </p>
+      </PageHeader>
 
-        <div
+      <section className="section">
+      <div className="wrap">
+<div
           style={{
             display: "grid",
             gridTemplateColumns: "repeat(auto-fit, minmax(300px, 1fr))",
@@ -25,9 +35,8 @@ export default function ContactPage() {
         >
           <div>
             <p className="lede">
-              Tell me what the programme is, what is stuck, and when it needs to move. I reply
-              within a working day. If a call is easier, the number is below — I am in{" "}
-              {profile.location} on IST.
+              The form reaches me directly. If a call is easier, the number is below — I am in{" "}
+              {profile.location} on IST, and I work across global time zones.
             </p>
             <dl className="facts" style={{ position: "static", marginTop: "2rem" }}>
               <div>
@@ -62,5 +71,6 @@ export default function ContactPage() {
         </div>
       </div>
     </section>
+    </>
   );
 }
