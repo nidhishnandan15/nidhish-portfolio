@@ -11,7 +11,8 @@
     "test": "vitest run",
     "test:watch": "vitest",
     "test:coverage": "vitest run --coverage",
-    "verify": "npm run typecheck && npm run test && npm run build"
+    "verify": "npm run typecheck && npm run check:styles && npm run test && npm run build",
+    "check:styles": "node scripts/check-styles.mjs"
   },
   "dependencies": {
     "@vercel/analytics": "^2.0.1",
