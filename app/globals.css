@@ -555,6 +555,8 @@ a {
 }
 
 .chip {
+  min-width: 0;
+  max-width: 100%;
   font-size: var(--t-sm);
   font-weight: 500;
   min-height: 48px;
@@ -705,7 +707,7 @@ select.chip {
 
 .cols {
   display: grid;
-  grid-template-columns: repeat(auto-fit, minmax(200px, 1fr));
+  grid-template-columns: repeat(auto-fit, minmax(min(200px, 100%), 1fr));
   gap: 1.75rem;
 }
 
@@ -1567,7 +1569,7 @@ select.chip {
 }
 .method-cols {
   display: grid;
-  grid-template-columns: repeat(auto-fit, minmax(230px, 1fr));
+  grid-template-columns: repeat(auto-fit, minmax(min(230px, 100%), 1fr));
   gap: 1.5rem 2.25rem;
 }
 .method-cols h4,
@@ -1586,7 +1588,7 @@ select.chip {
 }
 .method-threads {
   display: grid;
-  grid-template-columns: repeat(auto-fit, minmax(300px, 1fr));
+  grid-template-columns: repeat(auto-fit, minmax(min(300px, 100%), 1fr));
   gap: 2.25rem;
 }
 .method-thread {
@@ -1706,4 +1708,25 @@ select.chip {
   flex-wrap: wrap;
   gap: 0.85rem;
   margin-top: 1.5rem;
+}
+
+
+/* ------------------------------------------------------- narrow screens
+   At 320px a long technical word such as "implementation" is wider than the
+   column the heading sits in. Hyphenation is the typographic answer; the
+   break-word fallback only applies if the browser has no dictionary. */
+h1, h2, h3, .section-title, .page-head h1, .hero-photo h1 {
+  hyphens: auto;
+  overflow-wrap: break-word;
+}
+
+@media (max-width: 380px) {
+  /* the filter row becomes a single column rather than overflowing */
+  .filters {
+    flex-direction: column;
+    align-items: stretch;
+  }
+  .filters > * {
+    width: 100%;
+  }
 }

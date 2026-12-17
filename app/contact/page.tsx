@@ -27,7 +27,7 @@ export default function ContactPage() {
 <div
           style={{
             display: "grid",
-            gridTemplateColumns: "repeat(auto-fit, minmax(300px, 1fr))",
+            gridTemplateColumns: "repeat(auto-fit, minmax(min(300px, 100%), 1fr))",
             gap: "clamp(2.5rem,6vw,5rem)",
             alignItems: "start",
             marginTop: "2.5rem",
