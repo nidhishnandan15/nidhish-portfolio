@@ -14,7 +14,7 @@ const ROOT = new URL("..", import.meta.url).pathname;
 
 /**
  * Classes applied by something other than this stylesheet. Each needs a
- * reason — an empty excuse here is how the gate stops meaning anything.
+ * reason: an empty excuse here is how the gate stops meaning anything.
  */
 const ALLOW = new Map([
   // (none today; the audit that introduced this script cleared them all)

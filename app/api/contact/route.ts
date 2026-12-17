@@ -31,7 +31,7 @@ function clean(v: unknown, max: number) {
 
 /**
  * Per-instance flood control. A serverless deployment runs several instances, so
- * this bounds abuse rather than eliminating it — it is the cheap half of the job,
+ * this bounds abuse rather than eliminating it: it is the cheap half of the job,
  * and the honeypot plus Resend's own quota cover the rest.
  */
 const WINDOW_MS = 10 * 60 * 1000;

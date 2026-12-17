@@ -1,7 +1,7 @@
 import { arch } from "../arch";
 import type { ProjectRecord } from "../types";
 
-/** Solution architectures — supply chain, mobility and industrial systems. */
+/** Solution architectures: supply chain, mobility and industrial systems. */
 export const engIndustry: ProjectRecord[] = [
   {
     ref: "ENG-020",
@@ -12,11 +12,11 @@ export const engIndustry: ProjectRecord[] = [
     recordClass: "completed",
     industry: "Pharma & life sciences",
     period: "2026",
-    role: "Solutions architect — authored design",
+    role: "Solutions architect, authored design",
     problem:
-      "Temperature-sensitive medicine changes hands several times, and each handover is where both the cold chain and the evidence break. Serialisation law requires unit-level traceability for verification at dispensing, while quality requires a continuous temperature record — and the two systems are usually unrelated, so a product can be serially valid and thermally ruined.",
+      "Temperature-sensitive medicine changes hands several times, and each handover is where both the cold chain and the evidence break. Serialisation law requires unit-level traceability for verification at dispensing, while quality requires a continuous temperature record, and the two systems are usually unrelated, so a product can be serially valid and thermally ruined.",
     approach:
-      "Bind the serial number and the thermal record to the same custody event. Every transfer is a signed handover that carries the sensor excursion history for the period the sender held the goods, so accountability is attributable rather than collective. Stability budget is tracked cumulatively — a shipment is not pass/fail per leg but has a remaining mean-kinetic-temperature allowance that each leg consumes.",
+      "Bind the serial number and the thermal record to the same custody event. Every transfer is a signed handover that carries the sensor excursion history for the period the sender held the goods, so accountability is attributable rather than collective. Stability budget is tracked cumulatively: a shipment is not pass/fail per leg but has a remaining mean-kinetic-temperature allowance that each leg consumes.",
     phases: [
       {
         name: "Serialisation and identity",
@@ -105,16 +105,16 @@ export const engIndustry: ProjectRecord[] = [
     recordClass: "completed",
     industry: "Maritime & logistics",
     period: "2026",
-    role: "Solutions architect — authored design",
+    role: "Solutions architect, authored design",
     problem:
-      "A vessel steams at full speed to make a berth slot that will not be free when it arrives, then sits at anchor burning fuel and emitting for days. The information needed to avoid this — berth availability, pilot and tug schedules, cargo readiness, terminal congestion — exists, but in separate organisations with no shared timeline and no incentive to publish.",
+      "A vessel steams at full speed to make a berth slot that will not be free when it arrives, then sits at anchor burning fuel and emitting for days. The information needed to avoid this (berth availability, pilot and tug schedules, cargo readiness, terminal congestion), exists, but in separate organisations with no shared timeline and no incentive to publish.",
     approach:
       "Build a shared port-call timeline as a neutral data space. Each participant publishes the events they own with a confidence and a revision history; the platform does not ask anyone to surrender their system of record. A just-in-time arrival recommendation is derived from the consolidated timeline and pushed to the vessel as an advisory speed, with the fuel and emissions saving quantified so the commercial case is visible to whoever bears the cost.",
     phases: [
       {
         name: "Shared event model and data space",
         detail:
-          "A standardised port-call event vocabulary — estimated and actual times for arrival, berthing, operations, departure — with per-publisher authority and revision history.",
+          "A standardised port-call event vocabulary (estimated and actual times for arrival, berthing, operations, departure) with per-publisher authority and revision history.",
         artefacts: ["Event vocabulary", "Publisher authority model", "Revision semantics"],
       },
       {
@@ -197,7 +197,7 @@ export const engIndustry: ProjectRecord[] = [
     recordClass: "completed",
     industry: "Logistics & automation",
     period: "2026",
-    role: "Solutions architect — authored design",
+    role: "Solutions architect, authored design",
     problem:
       "Yard automation fails at the mixed-traffic boundary. Autonomous tractors can move trailers reliably in isolation, but a real yard has human-driven trucks, pedestrians, weather and a dock schedule that changes hourly. A system that stops every time a human does something unexpected is slower than the manual process it replaced.",
     approach:
@@ -206,7 +206,7 @@ export const engIndustry: ProjectRecord[] = [
       {
         name: "Yard digital model and zoning",
         detail:
-          "Model the yard as zones with traffic rules — autonomous-only, mixed, human-only — plus dock doors, parking positions and trailer state, so every move has a legal path.",
+          "Model the yard as zones with traffic rules (autonomous-only, mixed, human-only), plus dock doors, parking positions and trailer state, so every move has a legal path.",
         artefacts: ["Yard zone model", "Traffic rule set", "Trailer state machine"],
       },
       {
@@ -288,11 +288,11 @@ export const engIndustry: ProjectRecord[] = [
     recordClass: "completed",
     industry: "Manufacturing & circular economy",
     period: "2026",
-    role: "Solutions architect — authored design",
+    role: "Solutions architect, authored design",
     problem:
       "Circularity regulation requires products to carry a durable record of composition, repairability and end-of-life handling. The manufacturer may not exist when the product is recycled, the bill of materials is commercially sensitive, and a QR code pointing at a company website is not a twelve-year guarantee of anything.",
     approach:
-      "Design for the manufacturer's absence. The passport resolves through a persistent identifier with multiple resolvers, and the content is split into tiers — public repair and disposal information that must survive, and commercially sensitive composition data released under policy to authorised recyclers. Content is archived in a format that does not depend on the original issuer remaining online.",
+      "Design for the manufacturer's absence. The passport resolves through a persistent identifier with multiple resolvers, and the content is split into tiers: public repair and disposal information that must survive, and commercially sensitive composition data released under policy to authorised recyclers. Content is archived in a format that does not depend on the original issuer remaining online.",
     phases: [
       {
         name: "Persistent identity and resolution",
@@ -315,7 +315,7 @@ export const engIndustry: ProjectRecord[] = [
       {
         name: "Long-term archival and recycler access",
         detail:
-          "Archive snapshots in self-describing formats with integrity hashes, plus a recycler interface that answers the practical question — what is in it and how do I take it apart.",
+          "Archive snapshots in self-describing formats with integrity hashes, plus a recycler interface that answers the practical question: what is in it and how do I take it apart.",
         artefacts: ["Archival format", "Integrity verification", "Recycler interface"],
       },
     ],
@@ -379,11 +379,11 @@ export const engIndustry: ProjectRecord[] = [
     recordClass: "completed",
     industry: "Semiconductors",
     period: "2026",
-    role: "Solutions architect — authored design",
+    role: "Solutions architect, authored design",
     problem:
-      "A fab runs hundreds of process tools from different vendors across different equipment-interface generations. When yield drops on a lot, the question is which tool, which chamber, which recipe and which maintenance event — and answering it requires joining data that lives in tool controllers, the MES and a dozen engineering systems that never agreed on a lot identifier.",
+      "A fab runs hundreds of process tools from different vendors across different equipment-interface generations. When yield drops on a lot, the question is which tool, which chamber, which recipe and which maintenance event, and answering it requires joining data that lives in tool controllers, the MES and a dozen engineering systems that never agreed on a lot identifier.",
     approach:
-      "Normalise at the equipment boundary and keep genealogy as a first-class graph. An integration layer terminates SECS/GEM and newer interfaces, mapping every tool into one event vocabulary with chamber-level granularity. Wafer genealogy — which wafer saw which chamber under which recipe version — is recorded as a graph so a yield excursion becomes a traversal rather than an investigation.",
+      "Normalise at the equipment boundary and keep genealogy as a first-class graph. An integration layer terminates SECS/GEM and newer interfaces, mapping every tool into one event vocabulary with chamber-level granularity. Wafer genealogy, which wafer saw which chamber under which recipe version, is recorded as a graph so a yield excursion becomes a traversal rather than an investigation.",
     phases: [
       {
         name: "Equipment interface normalisation",
@@ -456,7 +456,7 @@ export const engIndustry: ProjectRecord[] = [
       "Excursions trigger automatic lot hold before more material is committed.",
     ],
     risks: [
-      { risk: "Trace data volume overwhelms storage and query.", mitigation: "Tiered retention — full resolution hot for the investigation window, summarised thereafter, with raw recall on demand." },
+      { risk: "Trace data volume overwhelms storage and query.", mitigation: "Tiered retention; full resolution hot for the investigation window, summarised thereafter, with raw recall on demand." },
       { risk: "A tool reports chamber data inconsistently after a firmware change.", mitigation: "Per-tool conformance tests run against the adapter before firmware is accepted into production." },
       { risk: "Automated holds stop the line on false positives.", mitigation: "Hold rules are tiered by confidence, with low-confidence signals raising review rather than stopping material." },
     ],
@@ -472,9 +472,9 @@ export const engIndustry: ProjectRecord[] = [
     recordClass: "completed",
     industry: "Logistics & automation",
     period: "2026",
-    role: "Solutions architect — authored design",
+    role: "Solutions architect, authored design",
     problem:
-      "Warehouses buy robots incrementally, so a mature site runs several vendor fleets that each assume they own the floor. Each has its own traffic management and none will yield to another, which means either physically segregating them — wasting space — or accepting deadlocks at peak.",
+      "Warehouses buy robots incrementally, so a mature site runs several vendor fleets that each assume they own the floor. Each has its own traffic management and none will yield to another, which means either physically segregating them, wasting space, or accepting deadlocks at peak.",
     approach:
       "Introduce a vendor-neutral orchestration layer that owns floor allocation and task assignment while leaving motion planning to each vendor. Shared space is leased: a fleet must hold a lease on a zone to enter it, and leases are granted by one authority. Task allocation optimises across all fleets against the order wave, so a vendor's idle robot can serve work its own scheduler never saw.",
     phases: [
@@ -567,7 +567,7 @@ export const engIndustry: ProjectRecord[] = [
     recordClass: "completed",
     industry: "Aviation & inspection",
     period: "2026",
-    role: "Solutions architect — authored design",
+    role: "Solutions architect, authored design",
     problem:
       "Commercial drone operations only become economic beyond visual line of sight, and that is exactly where regulation demands provable airspace deconfliction, geofencing, contingency planning and flight-by-flight evidence. One pilot per aircraft destroys the business case; no pilot requires a system a regulator will accept.",
     approach:
@@ -661,9 +661,9 @@ export const engIndustry: ProjectRecord[] = [
     recordClass: "completed",
     industry: "AgTech",
     period: "2026",
-    role: "Solutions architect — authored design",
+    role: "Solutions architect, authored design",
     problem:
-      "Agronomic decisions need satellite imagery, soil sensors, weather, machinery telemetry and historical yield — data that arrives at wildly different resolutions and cadences, into an environment where connectivity is poor and the person making the decision is in a cab, not an office. Most platforms produce beautiful maps that nobody acts on.",
+      "Agronomic decisions need satellite imagery, soil sensors, weather, machinery telemetry and historical yield: data that arrives at wildly different resolutions and cadences, into an environment where connectivity is poor and the person making the decision is in a cab, not an office. Most platforms produce beautiful maps that nobody acts on.",
     approach:
       "Work backwards from the prescription. The output is a variable-rate application map a machine can execute, so everything upstream is judged by whether it improves that map. Data fuses to a common field grid with explicit resolution and freshness, the agronomic model produces zones with confidence, and the whole prescription path works offline because the field is where it is needed.",
     phases: [

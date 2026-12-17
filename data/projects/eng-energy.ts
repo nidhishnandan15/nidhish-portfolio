@@ -2,7 +2,7 @@ import { arch } from "../arch";
 import type { ProjectRecord } from "../types";
 
 /**
- * Solution architectures — energy, climate and utilities.
+ * Solution architectures: energy, climate and utilities.
  * These are authored architectures, not delivered client engagements.
  */
 export const engEnergy: ProjectRecord[] = [
@@ -15,7 +15,7 @@ export const engEnergy: ProjectRecord[] = [
     recordClass: "completed",
     industry: "Energy & mobility",
     period: "2026",
-    role: "Solutions architect — authored design",
+    role: "Solutions architect, authored design",
     featured: true,
     problem:
       "A charge point operator's reputation is set by the worst charger a driver meets. Hardware comes from a dozen vendors with uneven OCPP support, sites sit behind poor connectivity, and a charger that reports 'available' while refusing to start a session is worse than one that reports a fault. Meanwhile the business needs roaming settlement, demand-charge management and a tariff engine that can change per site, per hour.",
@@ -122,9 +122,9 @@ export const engEnergy: ProjectRecord[] = [
     recordClass: "completed",
     industry: "Energy & grid",
     period: "2026",
-    role: "Solutions architect — authored design",
+    role: "Solutions architect, authored design",
     problem:
-      "Grid flexibility markets pay for a megawatt that arrives within seconds and is provable afterwards. The assets available are domestic batteries, heat pumps and EV chargers owned by consumers who can override them at any moment. The hard part is not control — it is committing a volume to a market you will be penalised for missing, using assets you do not own.",
+      "Grid flexibility markets pay for a megawatt that arrives within seconds and is provable afterwards. The assets available are domestic batteries, heat pumps and EV chargers owned by consumers who can override them at any moment. The hard part is not control: it is committing a volume to a market you will be penalised for missing, using assets you do not own.",
     approach:
       "Separate the promise from the plant. A forecasting layer estimates available flexibility per asset class with confidence bands, a bidding layer commits only the volume that survives those bands with headroom, and a dispatch layer fans the instruction out over heterogeneous vendor APIs while continuously re-measuring delivery. Settlement evidence is captured as it happens, because proving delivery after the fact is the part regulators actually audit.",
     phases: [
@@ -197,7 +197,7 @@ export const engEnergy: ProjectRecord[] = [
     integrations: ["Flexibility and balancing markets", "DSO/TSO dispatch signals", "DER vendor cloud APIs", "Metering data"],
     outcomes: [
       "Committed volume is bounded by measured confidence, so penalty exposure is a chosen number rather than a surprise.",
-      "Consumer override never fights the platform — it is an input to the forecast.",
+      "Consumer override never fights the platform: it is an input to the forecast.",
       "Settlement evidence is captured during delivery rather than reconstructed afterwards.",
     ],
     risks: [
@@ -226,16 +226,16 @@ export const engEnergy: ProjectRecord[] = [
     recordClass: "completed",
     industry: "Energy & circular economy",
     period: "2026",
-    role: "Solutions architect — authored design",
+    role: "Solutions architect, authored design",
     problem:
-      "Digital battery passport rules require a verifiable record of material origin, carbon footprint, state of health and end-of-life handling — across a supply chain where each participant considers their own data commercially sensitive and none of them trusts a shared database owned by another.",
+      "Digital battery passport rules require a verifiable record of material origin, carbon footprint, state of health and end-of-life handling: across a supply chain where each participant considers their own data commercially sensitive and none of them trusts a shared database owned by another.",
     approach:
       "Hold claims, not raw data. Each participant publishes signed, scoped attestations about the batteries they handled; the passport is an assembled view of those attestations, and selective disclosure lets a regulator see what it is entitled to without exposing a supplier's cost structure to a competitor. State of health is a continuously updated attestation from telemetry rather than a certificate issued once at manufacture.",
     phases: [
       {
         name: "Identity and claim model",
         detail:
-          "Define the battery identity hierarchy — cell, module, pack — and the attestation schema per lifecycle stage, so a claim is always attributable to an issuer and a scope.",
+          "Define the battery identity hierarchy (cell, module, pack), and the attestation schema per lifecycle stage, so a claim is always attributable to an issuer and a scope.",
         artefacts: ["Identity hierarchy", "Attestation schemas", "Issuer registry"],
       },
       {
@@ -253,7 +253,7 @@ export const engEnergy: ProjectRecord[] = [
       {
         name: "Selective disclosure and regulatory reporting",
         detail:
-          "Disclosure policies per audience — regulator, recycler, buyer, public — assembled into a passport view, with every disclosure logged.",
+          "Disclosure policies per audience (regulator, recycler, buyer, public), assembled into a passport view, with every disclosure logged.",
         artefacts: ["Disclosure policies", "Passport assembly", "Regulatory report generator"],
       },
     ],
@@ -327,7 +327,7 @@ export const engEnergy: ProjectRecord[] = [
     recordClass: "completed",
     industry: "Climate & compliance",
     period: "2026",
-    role: "Solutions architect — authored design",
+    role: "Solutions architect, authored design",
     featured: true,
     problem:
       "Mandatory sustainability reporting turned ESG from a marketing exercise into an audited financial-grade disclosure. Most organisations assemble it in spreadsheets from systems that were never designed to be queried for emissions, and cannot answer the auditor's actual question: where did this number come from, and what would it be if one assumption changed.",
@@ -349,7 +349,7 @@ export const engEnergy: ProjectRecord[] = [
       {
         name: "Scope 3 supplier data collection",
         detail:
-          "Supplier questionnaires and data exchange with graded fallback — primary supplier data, then sector average, then spend-based — and the grade travels with the number into the report.",
+          "Supplier questionnaires and data exchange with graded fallback (primary supplier data, then sector average, then spend-based), and the grade travels with the number into the report.",
         artefacts: ["Supplier portal", "Fallback hierarchy", "Data quality scoring"],
       },
       {
@@ -433,11 +433,11 @@ export const engEnergy: ProjectRecord[] = [
     recordClass: "completed",
     industry: "Energy",
     period: "2026",
-    role: "Solutions architect — authored design",
+    role: "Solutions architect, authored design",
     problem:
       "A hydrogen plant's margin is the gap between a volatile electricity price and a contracted offtake obligation. Electrolyser stacks degrade faster under aggressive cycling, certification requires proving the electricity was genuinely renewable at the hour of production, and the offtake contract does not care about any of that.",
     approach:
-      "Model the plant as a constrained optimisation that runs continuously, not a control system with a setpoint. Production scheduling weighs power price, stack degradation cost, storage state and offtake obligation across a rolling horizon. Certification evidence — hourly matching of renewable generation to consumption — is captured as the plant runs, because retrospective matching is where certification schemes fail audits.",
+      "Model the plant as a constrained optimisation that runs continuously, not a control system with a setpoint. Production scheduling weighs power price, stack degradation cost, storage state and offtake obligation across a rolling horizon. Certification evidence, hourly matching of renewable generation to consumption, is captured as the plant runs, because retrospective matching is where certification schemes fail audits.",
     phases: [
       {
         name: "Plant model and constraint definition",
@@ -534,11 +534,11 @@ export const engEnergy: ProjectRecord[] = [
     recordClass: "completed",
     industry: "Energy",
     period: "2026",
-    role: "Solutions architect — authored design",
+    role: "Solutions architect, authored design",
     problem:
-      "An offshore turbine fault costs lost generation plus a vessel day, and vessel days are only available when the sea state allows. Planners juggle weather forecasts, vessel availability, technician certifications, spare parts and permit-to-work rules — usually in a spreadsheet, usually the night before, usually wrong by morning.",
+      "An offshore turbine fault costs lost generation plus a vessel day, and vessel days are only available when the sea state allows. Planners juggle weather forecasts, vessel availability, technician certifications, spare parts and permit-to-work rules: usually in a spreadsheet, usually the night before, usually wrong by morning.",
     approach:
-      "Make the schedule a continuously re-solved plan rather than a document. Work orders carry their real constraints — required certifications, parts, access method, weather limits — and a scheduler re-optimises as forecasts update, ranking interventions by lost-generation value. Technician safety constraints such as permit-to-work and certification validity are hard constraints the optimiser cannot trade away.",
+      "Make the schedule a continuously re-solved plan rather than a document. Work orders carry their real constraints (required certifications, parts, access method, weather limits), and a scheduler re-optimises as forecasts update, ranking interventions by lost-generation value. Technician safety constraints such as permit-to-work and certification validity are hard constraints the optimiser cannot trade away.",
     phases: [
       {
         name: "Asset, fault and work-order model",
@@ -634,7 +634,7 @@ export const engEnergy: ProjectRecord[] = [
     recordClass: "completed",
     industry: "Utilities",
     period: "2026",
-    role: "Solutions architect — authored design",
+    role: "Solutions architect, authored design",
     problem:
       "Utilities lose a large share of treated water before it reaches a customer, and most of it leaks quietly from places nobody is looking. Detection relies on pressure anomalies in a network with sparse sensors, old assets and no reliable as-built map, while regulators increasingly set binding leakage targets.",
     approach:
@@ -704,7 +704,7 @@ export const engEnergy: ProjectRecord[] = [
     integrations: ["Field sensors and smart meters", "GIS and as-built records", "SCADA", "Regulatory reporting"],
     outcomes: [
       "Leak localisation produces a ranked segment list with confidence instead of a district-wide alert.",
-      "Every dig — successful or not — improves the next ranking.",
+      "Every dig, successful or not, improves the next ranking.",
       "Discrepancies between the asset map and hydraulic reality are recorded rather than ignored.",
     ],
     risks: [
@@ -733,9 +733,9 @@ export const engEnergy: ProjectRecord[] = [
     recordClass: "completed",
     industry: "Energy markets",
     period: "2026",
-    role: "Solutions architect — authored design",
+    role: "Solutions architect, authored design",
     problem:
-      "A grid battery can earn from frequency response, wholesale arbitrage, capacity obligations and balancing — but each commitment consumes the same finite state of charge, and the markets clear at different times with different penalties. Stacking revenue without over-committing the asset is the entire business.",
+      "A grid battery can earn from frequency response, wholesale arbitrage, capacity obligations and balancing, but each commitment consumes the same finite state of charge, and the markets clear at different times with different penalties. Stacking revenue without over-committing the asset is the entire business.",
     approach:
       "Hold one authoritative state-of-charge plan that every market strategy must reserve against. Commitments are made through a reservation ledger, so a frequency-response obligation physically blocks the energy that an arbitrage trade would otherwise sell. Degradation is priced into every decision, and the dispatch layer enforces the plan against the battery management system with hard limits the trading layer cannot override.",
     phases: [

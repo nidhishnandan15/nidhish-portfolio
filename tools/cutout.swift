@@ -1,4 +1,4 @@
-// Subject cut-out using the Vision framework's foreground instance mask —
+// Subject cut-out using the Vision framework's foreground instance mask:
 // the same segmentation macOS uses for "Remove Background" in Preview.
 //
 // Usage: swift cutout.swift <input> <output.png> [instanceIndex]

@@ -2,10 +2,10 @@
  * Shared content types for the portfolio.
  *
  * Status says what state a piece of work is in. Nothing is ever "pending".
- *  - "delivered"       — shipped for a client and running in production.
- *  - "completed"       — the architecture was authored end to end.
- *  - "in-development"  — build is under way.
- *  - "ideation"        — being shaped.
+ *  - "delivered": shipped for a client and running in production.
+ *  - "completed": the architecture was authored end to end.
+ *  - "in-development": build is under way.
+ *  - "ideation": being shaped.
  */
 export type RecordStatus =
   | "delivered"

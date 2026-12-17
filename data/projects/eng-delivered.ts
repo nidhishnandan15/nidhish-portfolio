@@ -14,14 +14,14 @@ export const engDelivered: ProjectRecord[] = [
     practice: "engineering",
     recordClass: "delivered",
     industry: "Media & streaming",
-    context: "TryCyfer Technologies — client platform",
+    context: "TryCyfer Technologies, client platform",
     period: "2025",
     role: "Partial development ownership and full delivery management",
     featured: true,
     problem:
       "Creators were running the same live show five times, once per network, because no single tool could push one camera feed to Facebook, Instagram, YouTube, TikTok and Twitch together. Every extra destination meant another encoder, another operator and another set of comments nobody was reading.",
     approach:
-      "We separated capture from distribution. The browser captures once over WebRTC into a media server, and a fan-out layer re-publishes that single ingest to each destination over RTMP via Restream, so adding a network costs a configuration row rather than a second broadcast. Around that sit four coordinated applications — viewer web, creator console, Android and iOS — all speaking to the same API surface so a feature ships once and appears everywhere.",
+      "We separated capture from distribution. The browser captures once over WebRTC into a media server, and a fan-out layer re-publishes that single ingest to each destination over RTMP via Restream, so adding a network costs a configuration row rather than a second broadcast. Around that sit four coordinated applications (viewer web, creator console, Android and iOS), all speaking to the same API surface so a feature ships once and appears everywhere.",
     phases: [
       {
         name: "Requirement definition and streaming feasibility",
@@ -115,14 +115,14 @@ export const engDelivered: ProjectRecord[] = [
     practice: "engineering",
     recordClass: "delivered",
     industry: "PropTech",
-    context: "TryCyfer Technologies — client platform",
+    context: "TryCyfer Technologies, client platform",
     period: "2025",
     role: "Product owner, roadmap and delivery governance",
     featured: true,
     problem:
       "Channel sales in real estate runs on referrals between brokers, agents and transaction coordinators who are commercially wary of each other. Shared tooling kept failing on the same point: the moment one party could see another's client contact details, nobody would put real inventory into the system.",
     approach:
-      "Privacy is the product, so the data model enforces it rather than the UI hiding it. Contact identity sits behind a disclosure policy evaluated per role and per deal stage, and the three roles — broker, agent, transaction coordinator — get genuinely different workflows over the same deal record rather than one screen with buttons greyed out. The platform ships web, iOS and Android against one requirement set.",
+      "Privacy is the product, so the data model enforces it rather than the UI hiding it. Contact identity sits behind a disclosure policy evaluated per role and per deal stage, and the three roles (broker, agent, transaction coordinator), get genuinely different workflows over the same deal record rather than one screen with buttons greyed out. The platform ships web, iOS and Android against one requirement set.",
     phases: [
       {
         name: "Requirement definition across three adversarial roles",
@@ -215,11 +215,11 @@ export const engDelivered: ProjectRecord[] = [
     practice: "engineering",
     recordClass: "delivered",
     industry: "Health & fitness",
-    context: "TryCyfer Technologies — client platform",
+    context: "TryCyfer Technologies, client platform",
     period: "2025",
     role: "Delivery management, product strategy and multi-region launch",
     problem:
-      "A fitness product that works in one country rarely survives four. Payments, health-data handling, trainer certification claims and even what you are allowed to call a nutrition plan all change between the UAE, the EU, the UK and the USA — and the business wanted all four live, not sequenced.",
+      "A fitness product that works in one country rarely survives four. Payments, health-data handling, trainer certification claims and even what you are allowed to call a nutrition plan all change between the UAE, the EU, the UK and the USA, and the business wanted all four live, not sequenced.",
     approach:
       "Treated region as a configuration dimension rather than a fork. A single product core carries region-scoped policy for payments, data residency, consent and content claims, so a new market is onboarded through configuration and legal review rather than a code branch. Phase 2 and Phase 3 roadmaps were defined up front so scalability work was budgeted before the first launch, not after it.",
     phases: [
@@ -244,7 +244,7 @@ export const engDelivered: ProjectRecord[] = [
       {
         name: "Phase 2 and Phase 3 roadmap definition",
         detail:
-          "Defined version upgrades and scalability planning as a funded roadmap — wearable ingestion, trainer marketplace and load headroom — so growth work had a sequence before launch pressure arrived.",
+          "Defined version upgrades and scalability planning as a funded roadmap (wearable ingestion, trainer marketplace and load headroom), so growth work had a sequence before launch pressure arrived.",
         artefacts: ["Phase 2/3 roadmap", "Scalability plan", "Version upgrade path"],
       },
     ],
@@ -285,7 +285,7 @@ export const engDelivered: ProjectRecord[] = [
     ],
     integrations: ["Regional payment service providers", "Wearable and activity sources (roadmap)"],
     outcomes: [
-      "Four regions — UAE, EU, UK and USA — served from one product core with region as configuration.",
+      "Four regions (UAE, EU, UK and USA), served from one product core with region as configuration.",
       "Branding, positioning and business-entity registration led alongside the technical build.",
       "Phase 2 and Phase 3 scalability work defined and sequenced before launch rather than retrofitted.",
     ],
@@ -309,17 +309,17 @@ export const engDelivered: ProjectRecord[] = [
   {
     ref: "ENG-004",
     slug: "astrotarra-laravel-modernisation",
-    title: "AstroTarra — Laravel v6.4 → v12 modernisation",
+    title: "AstroTarra: Laravel v6.4 → v12 modernisation",
     tagline: "Six major framework versions crossed without taking the product offline.",
     practice: "engineering",
     recordClass: "delivered",
     industry: "Consumer platforms",
-    context: "TryCyfer Technologies — client platform",
+    context: "TryCyfer Technologies, client platform",
     period: "2025",
     role: "Architecture planning and delivery management",
     featured: true,
     problem:
-      "A live astrology platform was stranded on Laravel 6.4. Security patches had stopped, the dependency tree would no longer resolve against current packages, and hosting was being deprecated underneath it — but the product took revenue daily, so a maintenance window measured in days was never available.",
+      "A live astrology platform was stranded on Laravel 6.4. Security patches had stopped, the dependency tree would no longer resolve against current packages, and hosting was being deprecated underneath it, but the product took revenue daily, so a maintenance window measured in days was never available.",
     approach:
       "Treated it as a migration programme, not an upgrade ticket. Mapped every breaking change across the version path, modernised dependencies in tranches behind the existing public contract, and ran the new stack in parallel with production traffic shifted progressively, so rollback was always one routing change rather than a restore from backup.",
     phases: [
@@ -338,7 +338,7 @@ export const engDelivered: ProjectRecord[] = [
       {
         name: "Regression safety net",
         detail:
-          "Built regression coverage over the revenue-critical journeys first — purchase, consultation booking, content delivery — so the migration had an objective pass condition rather than a visual check.",
+          "Built regression coverage over the revenue-critical journeys first (purchase, consultation booking, content delivery), so the migration had an objective pass condition rather than a visual check.",
         artefacts: ["Regression suite", "Critical journey catalogue", "Pass criteria"],
       },
       {
@@ -389,7 +389,7 @@ export const engDelivered: ProjectRecord[] = [
       },
       {
         risk: "Schema changes break the outgoing version mid-migration.",
-        mitigation: "Expand-then-contract only — add first, migrate readers, remove last — so both versions read the same schema during overlap.",
+        mitigation: "Expand-then-contract only (add first, migrate readers, remove last), so both versions read the same schema during overlap.",
       },
       {
         risk: "Queued jobs written by one version are consumed by the other.",
@@ -414,12 +414,12 @@ export const engDelivered: ProjectRecord[] = [
     problem:
       "Service-plan operations were split between an admin tool, a retailer process and a finance system that disagreed with each other. Activations and cancellations reached NetSuite late or not at all, SKU replacements were handled by hand, and invoicing exceptions were found at month end instead of when they happened.",
     approach:
-      "Built one operations platform that owns the service-plan lifecycle and treats NetSuite as a synchronised system of record rather than a destination for nightly files. A middleware layer carries activations, cancellations and replacements both ways with idempotency and a visible exception queue, and SKU replacement logic — previously tribal knowledge — became codified rules that produce the correct invoice line automatically.",
+      "Built one operations platform that owns the service-plan lifecycle and treats NetSuite as a synchronised system of record rather than a destination for nightly files. A middleware layer carries activations, cancellations and replacements both ways with idempotency and a visible exception queue, and SKU replacement logic, previously tribal knowledge, became codified rules that produce the correct invoice line automatically.",
     phases: [
       {
         name: "Lifecycle and retailer process definition",
         detail:
-          "Modelled the service plan as an explicit lifecycle — quote, activation, amendment, claim, replacement, cancellation — and mapped how each retailer actually works, including where they deviate from the official process.",
+          "Modelled the service plan as an explicit lifecycle (quote, activation, amendment, claim, replacement, cancellation), and mapped how each retailer actually works, including where they deviate from the official process.",
         artefacts: ["Lifecycle state model", "Retailer workflow map", "Exception taxonomy"],
       },
       {
@@ -505,19 +505,19 @@ export const engDelivered: ProjectRecord[] = [
   {
     ref: "ENG-006",
     slug: "avs-industries-sap-erp",
-    title: "ERP implementation with SAP integration — AVS Industries",
+    title: "ERP implementation with SAP integration: AVS Industries",
     tagline: "A manufacturer in Ghana moved from spreadsheets to one governed system, onsite.",
     practice: "engineering",
     recordClass: "delivered",
     industry: "Manufacturing",
-    context: "AVS Industries, Ghana — onsite delivery",
+    context: "AVS Industries, Ghana (onsite delivery)",
     period: "2024",
     role: "End-to-end ERP delivery ownership",
     featured: true,
     problem:
       "Procurement, production, inventory and finance each held their own version of the truth. Stock on paper did not match stock on the floor, production planning ran on last week's numbers, and finance could not close without a manual reconciliation exercise. The business needed one system, implemented onsite, against processes that had never been formally written down.",
     approach:
-      "Started by documenting how the factory actually runs, not how the process diagram says it runs, then translated that into a scalable MERN-based ERP with SAP integration for the financial and master-data backbone. Rolled out module by module in dependency order — master data first, then procurement, production, inventory, finance — so each module went live against real data already proven by the one before it.",
+      "Started by documenting how the factory actually runs, not how the process diagram says it runs, then translated that into a scalable MERN-based ERP with SAP integration for the financial and master-data backbone. Rolled out module by module in dependency order (master data first, then procurement, production, inventory, finance), so each module went live against real data already proven by the one before it.",
     phases: [
       {
         name: "Onsite process discovery",
@@ -528,7 +528,7 @@ export const engDelivered: ProjectRecord[] = [
       {
         name: "Target architecture and SAP integration design",
         detail:
-          "Defined a modular ERP with SAP as the integration point for financial posting and master data, settling the ownership question per entity — which system is authoritative for material master, vendor, cost centre and stock position.",
+          "Defined a modular ERP with SAP as the integration point for financial posting and master data, settling the ownership question per entity, which system is authoritative for material master, vendor, cost centre and stock position.",
         artefacts: ["HLD / LLD", "System-of-record matrix", "SAP interface specification"],
       },
       {
@@ -611,7 +611,7 @@ export const engDelivered: ProjectRecord[] = [
   {
     ref: "ENG-007",
     slug: "grand-river-hospital-management-system",
-    title: "Hospital Management System — Grand River Hospital",
+    title: "Hospital Management System: Grand River Hospital",
     tagline: "EMR, billing, pharmacy and the patient lifecycle on one secure platform.",
     practice: "engineering",
     recordClass: "delivered",
@@ -623,7 +623,7 @@ export const engDelivered: ProjectRecord[] = [
     problem:
       "Clinical records, billing, pharmacy stock and patient movement were handled in separate systems that only met at a reception desk. Clinicians retyped information, billing chased missing charges after discharge, and nobody could answer basic questions about patient flow without assembling a report by hand.",
     approach:
-      "Built the patient as the spine of the system. One patient identity carries the full lifecycle — registration, encounter, order, dispense, discharge, invoice — with EMR/EHR, billing and pharmacy as services over that shared record rather than separate databases. Access is role-scoped and every clinical read and write is audited, because in healthcare the audit trail is part of the product. Analytics and BI run on a reporting projection so clinical performance is never affected by a dashboard query.",
+      "Built the patient as the spine of the system. One patient identity carries the full lifecycle (registration, encounter, order, dispense, discharge, invoice) with EMR/EHR, billing and pharmacy as services over that shared record rather than separate databases. Access is role-scoped and every clinical read and write is audited, because in healthcare the audit trail is part of the product. Analytics and BI run on a reporting projection so clinical performance is never affected by a dashboard query.",
     phases: [
       {
         name: "Clinical and administrative requirement definition",
@@ -634,11 +634,11 @@ export const engDelivered: ProjectRecord[] = [
       {
         name: "Security, privacy and access architecture",
         detail:
-          "Role-scoped access down to record type, consent handling for sensitive categories, encryption in transit and at rest, and an append-only audit of clinical access — designed against healthcare privacy expectations including HIPAA-style controls.",
+          "Role-scoped access down to record type, consent handling for sensitive categories, encryption in transit and at rest, and an append-only audit of clinical access: designed against healthcare privacy expectations including HIPAA-style controls.",
         artefacts: ["Access control matrix", "Audit event catalogue", "Encryption and retention policy"],
       },
       {
-        name: "Platform build — EMR, billing, pharmacy",
+        name: "Platform build: EMR, billing, pharmacy",
         detail:
           "Secure REST services over a scalable backend: electronic medical and health records, charge capture that fires from clinical events rather than post-discharge data entry, and pharmacy with stock, dispensing and interaction checks.",
         artefacts: ["API specification", "Charge capture rules", "Pharmacy stock model"],
@@ -719,7 +719,7 @@ export const engDelivered: ProjectRecord[] = [
   {
     ref: "ENG-008",
     slug: "antilog-salesforce-crm",
-    title: "Salesforce CRM implementation — Antilog",
+    title: "Salesforce CRM implementation: Antilog",
     tagline: "A sales process that existed in people's heads, made visible and measurable.",
     practice: "engineering",
     recordClass: "delivered",
@@ -821,11 +821,11 @@ export const engDelivered: ProjectRecord[] = [
     industry: "Travel & consumer services",
     context: "Antilog Vacations Pvt. Ltd.",
     period: "2019–2024",
-    role: "Senior Manager — delivery, expansion and growth",
+    role: "Senior Manager for delivery, expansion and growth",
     problem:
       "Each new company-owned location was being opened as a one-off project. Systems, SLAs, staffing and reporting were rebuilt locally every time, so the third opening was no faster than the first and head office could not compare performance between cities.",
     approach:
-      "Turned a location launch into a product. Defined one operating model — systems, roles, SLAs, governance and reporting — that a new city instantiates rather than invents, and ran the openings as a programme with a shared backlog in Jira so dependencies between property, hiring, systems and marketing were visible in one place.",
+      "Turned a location launch into a product. Defined one operating model (systems, roles, SLAs, governance and reporting), that a new city instantiates rather than invents, and ran the openings as a programme with a shared backlog in Jira so dependencies between property, hiring, systems and marketing were visible in one place.",
     phases: [
       {
         name: "Operating model definition",
@@ -848,7 +848,7 @@ export const engDelivered: ProjectRecord[] = [
       {
         name: "Launch, stabilise, compare",
         detail:
-          "Each opening ran to the same cutover checklist and stabilisation period, after which performance was compared against the other locations on common metrics — which is only possible because the reporting standard came first.",
+          "Each opening ran to the same cutover checklist and stabilisation period, after which performance was compared against the other locations on common metrics, which is only possible because the reporting standard came first.",
         artefacts: ["Cutover checklist", "Stabilisation review", "Cross-location scorecard"],
       },
     ],
@@ -908,7 +908,7 @@ export const engDelivered: ProjectRecord[] = [
     practice: "engineering",
     recordClass: "delivered",
     industry: "Delivery operations",
-    context: "TryCyfer Technologies — across parallel squads",
+    context: "TryCyfer Technologies, across parallel squads",
     period: "2024–present",
     role: "Owner of Jira as the delivery backbone",
     featured: true,
@@ -920,7 +920,7 @@ export const engDelivered: ProjectRecord[] = [
       {
         name: "Workflow and taxonomy standardisation",
         detail:
-          "Defined one issue taxonomy — epic, story, task, defect, spike — with shared workflows, states and definition-of-ready and definition-of-done, so cross-squad comparison is valid.",
+          "Defined one issue taxonomy (epic, story, task, defect, spike) with shared workflows, states and definition-of-ready and definition-of-done, so cross-squad comparison is valid.",
         artefacts: ["Issue taxonomy", "Standard workflows", "DoR / DoD"],
       },
       {
@@ -932,7 +932,7 @@ export const engDelivered: ProjectRecord[] = [
       {
         name: "Dashboard and reporting layer",
         detail:
-          "Built custom dashboards covering story and task closure, sprint velocity, scope change, defect flow and blocked age — the metrics that predict a missed date early rather than confirm it late.",
+          "Built custom dashboards covering story and task closure, sprint velocity, scope change, defect flow and blocked age: the metrics that predict a missed date early rather than confirm it late.",
         artefacts: ["Dashboard suite", "Metric definitions", "Leading-indicator set"],
       },
       {
@@ -997,7 +997,7 @@ export const engDelivered: ProjectRecord[] = [
   {
     ref: "ENG-011",
     slug: "eclerx-comcast-operations-analytics",
-    title: "Enterprise IT delivery and operations analytics — eClerx (Comcast)",
+    title: "Enterprise IT delivery and operations analytics: eClerx (Comcast)",
     tagline: "Process optimisation for operations measured in hundreds of thousands of transactions.",
     practice: "engineering",
     recordClass: "delivered",
@@ -1013,7 +1013,7 @@ export const engDelivered: ProjectRecord[] = [
       {
         name: "Baseline measurement",
         detail:
-          "Built the data picture of how work actually flows — volumes, handling times, exception rates and rework loops — so improvement claims could be evidenced rather than asserted.",
+          "Built the data picture of how work actually flows (volumes, handling times, exception rates and rework loops), so improvement claims could be evidenced rather than asserted.",
         artefacts: ["Baseline analysis", "Exception taxonomy", "Volume and handling model"],
       },
       {

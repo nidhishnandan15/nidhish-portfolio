@@ -21,7 +21,7 @@ export default function ContactForm() {
   const mailto = `mailto:${profile.email}?subject=${encodeURIComponent(
     draft.subject || "Enquiry from your portfolio",
   )}&body=${encodeURIComponent(
-    `${draft.body}\n\n—\n${draft.name}${draft.org ? `, ${draft.org}` : ""}\n${draft.email}`,
+    `${draft.body}\n\n--\n${draft.name}${draft.org ? `, ${draft.org}` : ""}\n${draft.email}`,
   )}`;
 
   async function submit(e: React.FormEvent<HTMLFormElement>) {

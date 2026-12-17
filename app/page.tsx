@@ -38,7 +38,7 @@ export default function Home() {
           </h1>
           <p className="hero-photo-sub">
             Developer, Technical Project Manager and Solutions Architect. Ten years building and
-            shipping the whole SDLC — code, architecture, delivery governance, QA and release —
+            shipping the whole SDLC: code, architecture, delivery governance, QA and release,
             across cloud-native SaaS, ERP, mobile and AI-enabled platforms.
           </p>
           <div className="btns">
@@ -98,7 +98,7 @@ export default function Home() {
           </h2>
           <p>
             Then I run the programme that builds it. Requirements, architecture, delivery
-            governance, QA and release — cross-functional teams of up to 40, five metro locations
+            governance, QA and release: cross-functional teams of up to 40, five metro locations
             on one operating model, SAP and NetSuite integrations in production.
           </p>
           <div className="btns mt">
@@ -116,7 +116,7 @@ export default function Home() {
             <p className="eyebrow">Delivered</p>
             <h2 className="section-title">Shipped for clients, running in production</h2>
             <p className="lede" style={{ marginBottom: "2.5rem" }}>
-              {registerCounts.delivered} engagements owned end to end — live streaming, ERP with
+              {registerCounts.delivered} engagements owned end to end: live streaming, ERP with
               SAP, hospital systems, NetSuite operations and an AI-managed SDLC.
             </p>
             <div className="work-list">
@@ -145,7 +145,7 @@ export default function Home() {
               Every system I have designed, in one object.
             </h2>
             <p className="lede">
-              Each tile is a real architecture — the same drawing that appears on its record page.{" "}
+              Each tile is a real architecture: the same drawing that appears on its record page.{" "}
               {registerCounts.total} in total across {registerCounts.industries} industries.
             </p>
             <div className="btns mt">
@@ -216,7 +216,7 @@ export default function Home() {
               <article className="role" key={r.org}>
                 <div className="role-when">
                   <b>
-                    {r.start} — {r.end}
+                    {r.start} to {r.end}
                   </b>
                   {r.location}
                 </div>

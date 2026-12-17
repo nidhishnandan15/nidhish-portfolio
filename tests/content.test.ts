@@ -110,7 +110,7 @@ describe("architecture diagrams are internally consistent", () => {
     expect(empty.map((p) => p.ref)).toEqual([]);
   });
 
-  it("never references a node id that does not exist — a typo silently drops a connection", () => {
+  it("never references a node id that does not exist: a typo silently drops a connection", () => {
     const broken: string[] = [];
     for (const p of allProjects) {
       const ids = new Set(p.architecture.nodes.map((n) => n.id));
@@ -168,7 +168,7 @@ describe("status", () => {
     }
   });
 
-  it("only uses statuses that read as finished work — nothing pending", () => {
+  it("only uses statuses that read as finished work: nothing pending", () => {
     const used = new Set(allProjects.map((p) => p.recordClass));
     expect([...used].sort()).toEqual(["completed", "delivered"]);
   });
@@ -208,5 +208,22 @@ describe("lookups and navigation", () => {
     for (const p of featuredProjects) {
       expect(projectBySlug(p.slug)).toBeDefined();
     }
+  });
+});
+
+describe("prose style", () => {
+  it("uses no em dashes anywhere in the content", () => {
+    // Heavy em-dash use is the commonest tell of machine-written copy, and
+    // every one of these had a correct English alternative: a colon for an
+    // elaboration, commas or brackets for an aside, a comma before a
+    // dependent clause.
+    const offenders: string[] = [];
+    for (const p of allProjects) {
+      const fields = [p.title, p.tagline, p.problem, p.approach, p.role, p.context,
+                      p.industry, ...p.outcomes, ...p.phases.flatMap((x) => [x.name, x.detail, ...x.artefacts]),
+                      ...p.risks.flatMap((r) => [r.risk, r.mitigation])];
+      for (const f of fields) if (typeof f === "string" && f.includes("—")) offenders.push(`${p.ref}: ${f.slice(0, 60)}`);
+    }
+    expect(offenders).toEqual([]);
   });
 });
