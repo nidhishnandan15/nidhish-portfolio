@@ -6,24 +6,24 @@ export const aiDelivered: ProjectRecord[] = [
   {
     ref: "AI-001",
     slug: "lead-enrichment-pipeline-ai-sdlc",
-    title: "Lead Enrichment Pipeline — built from scratch with Claude",
+    title: "Lead Enrichment Pipeline: built from scratch with Claude",
     tagline: "A production ERP integration where AI ran every stage of the SDLC.",
     practice: "ai",
     recordClass: "delivered",
     industry: "Enterprise software",
-    context: "TryCyfer Technologies — client ERP",
+    context: "TryCyfer Technologies, client ERP",
     period: "2025",
     role: "Architect and delivery owner; Claude Code drove the SDLC",
     featured: true,
     problem:
-      "A client needed inbound leads enriched from three to four external data APIs and written into their ERP — but 'their ERP' meant a schema that differed per deployment, and the integration had to survive customers whose field names, required attributes and validation rules were all their own.",
+      "A client needed inbound leads enriched from three to four external data APIs and written into their ERP, but 'their ERP' meant a schema that differed per deployment, and the integration had to survive customers whose field names, required attributes and validation rules were all their own.",
     approach:
-      "Built the pipeline source-agnostic and schema-driven: the ERP target is described as configuration and the pipeline adapts, rather than the integration being rewritten per customer. The notable part was the method — Claude Code drove every SDLC stage, from BRD and FRD authoring through HLD/LLD architecture, development, automated testing and deployment, with me architecting, reviewing and owning the delivery decisions.",
+      "Built the pipeline source-agnostic and schema-driven: the ERP target is described as configuration and the pipeline adapts, rather than the integration being rewritten per customer. The notable part was the method: Claude Code drove every SDLC stage, from BRD and FRD authoring through HLD/LLD architecture, development, automated testing and deployment, with me architecting, reviewing and owning the delivery decisions.",
     phases: [
       {
         name: "AI-authored requirements and architecture",
         detail:
-          "Claude Code produced BRD, FRD and the high- and low-level design from discovery input, with each artefact reviewed and corrected against the client's actual constraints before anything was built. The review step is what makes the method work — the AI drafts fast, the architect decides.",
+          "Claude Code produced BRD, FRD and the high- and low-level design from discovery input, with each artefact reviewed and corrected against the client's actual constraints before anything was built. The review step is what makes the method work: the AI drafts fast, the architect decides.",
         artefacts: ["BRD", "FRD", "HLD", "LLD", "Review and correction log"],
       },
       {
@@ -109,7 +109,7 @@ export const aiDelivered: ProjectRecord[] = [
   {
     ref: "AI-002",
     slug: "project-horizon-ai-claims-platform",
-    title: "Project Horizon — AI claims management platform",
+    title: "Project Horizon: AI claims management platform",
     tagline: "Claims from intake to settlement, with AI handling the part that was waiting.",
     practice: "ai",
     recordClass: "delivered",
@@ -119,7 +119,7 @@ export const aiDelivered: ProjectRecord[] = [
     role: "Delivery lead",
     featured: true,
     problem:
-      "Claims turnaround was dominated by queue time rather than work time. Intake arrived in inconsistent formats, adjudication waited on information that was already in the file, dispatch and settlement were manual handoffs — and every delay was visible to the customer.",
+      "Claims turnaround was dominated by queue time rather than work time. Intake arrived in inconsistent formats, adjudication waited on information that was already in the file, dispatch and settlement were manual handoffs, and every delay was visible to the customer.",
     approach:
       "Built an API-first, event-driven claims platform covering intake, adjudication, dispatch and settlement, with NetSuite integrated through middleware. AI-assisted workflows handle the classification and completeness work that created the queues, while adjudication decisions stay with humans supported by assembled evidence rather than replaced by a model.",
     phases: [
@@ -218,19 +218,19 @@ export const aiDelivered: ProjectRecord[] = [
     practice: "ai",
     recordClass: "delivered",
     industry: "Software delivery",
-    context: "TryCyfer Technologies — Barseen, Quotivo, KrylinPro",
+    context: "TryCyfer Technologies (Barseen, Quotivo, KrylinPro)",
     period: "2024–present",
     role: "Delivery owner for the AI-augmented SDLC method",
     featured: true,
     problem:
       "Applying AI tooling to a greenfield project is easy to demonstrate and easy to dismiss. The harder question was whether Claude Code and OpenAI Codex could compress timelines on products already live, with existing codebases, real users and no appetite for experimentation-driven regressions.",
     approach:
-      "Applied AI at the stages where it compounds — requirements, test cases and technical documentation — before applying it to code, because those artefacts constrain everything downstream. Generated code is treated as a draft requiring the same review as any contribution, and the test suite is the gate. Across Barseen, Quotivo and KrylinPro this shortened the path from requirement to tested change without loosening the quality bar.",
+      "Applied AI at the stages where it compounds (requirements, test cases and technical documentation), before applying it to code, because those artefacts constrain everything downstream. Generated code is treated as a draft requiring the same review as any contribution, and the test suite is the gate. Across Barseen, Quotivo and KrylinPro this shortened the path from requirement to tested change without loosening the quality bar.",
     phases: [
       {
         name: "Requirements and documentation first",
         detail:
-          "Used AI to generate BRD, FRD and technical documentation from discovery material, then reviewed and corrected against real constraints — the stage where errors are cheapest to catch.",
+          "Used AI to generate BRD, FRD and technical documentation from discovery material, then reviewed and corrected against real constraints: the stage where errors are cheapest to catch.",
         artefacts: ["AI-generated requirements", "Technical documentation", "Review and correction process"],
       },
       {

@@ -1,7 +1,7 @@
 import { arch } from "../arch";
 import type { ProjectRecord } from "../types";
 
-/** Solution architectures — AI inside regulated industries. */
+/** Solution architectures: AI inside regulated industries. */
 export const aiRegulated: ProjectRecord[] = [
   {
     ref: "AI-012",
@@ -12,9 +12,9 @@ export const aiRegulated: ProjectRecord[] = [
     recordClass: "completed",
     industry: "Legal & procurement",
     period: "2026",
-    role: "Solutions architect — authored design",
+    role: "Solutions architect, authored design",
     problem:
-      "Legal teams cannot answer basic portfolio questions — which contracts have uncapped liability, which auto-renew next quarter, which let a counterparty assign on change of control — because the answers live in thousands of PDFs with inconsistent drafting and no consistent structure.",
+      "Legal teams cannot answer basic portfolio questions (which contracts have uncapped liability, which auto-renew next quarter, which let a counterparty assign on change of control), because the answers live in thousands of PDFs with inconsistent drafting and no consistent structure.",
     approach:
       "Extract to a clause-level model with a span citation for every value, so a lawyer verifies against the actual text rather than trusting a label. Obligations and dates become tracked entities with owners, and deviations are measured against the organisation's own playbook rather than a generic standard, because 'non-standard' only means anything relative to your standard.",
     phases: [
@@ -103,11 +103,11 @@ export const aiRegulated: ProjectRecord[] = [
     recordClass: "completed",
     industry: "Shared services & finance",
     period: "2026",
-    role: "Solutions architect — authored design",
+    role: "Solutions architect, authored design",
     problem:
-      "Document automation stalls at the last mile. A pipeline that is ninety per cent accurate still needs every document checked, because nobody knows which ten per cent is wrong — so the review cost remains and the business sees no benefit.",
+      "Document automation stalls at the last mile. A pipeline that is ninety per cent accurate still needs every document checked, because nobody knows which ten per cent is wrong, so the review cost remains and the business sees no benefit.",
     approach:
-      "Make the system's own confidence trustworthy, so review can be targeted. Calibrated confidence per field combined with business validation — does the arithmetic add up, does the supplier exist, does the total match the purchase order — determines whether a document goes straight through or to review. Straight-through rate becomes a managed number per document type rather than an aspiration.",
+      "Make the system's own confidence trustworthy, so review can be targeted. Calibrated confidence per field combined with business validation (does the arithmetic add up, does the supplier exist, does the total match the purchase order), determines whether a document goes straight through or to review. Straight-through rate becomes a managed number per document type rather than an aspiration.",
     phases: [
       {
         name: "Classification and extraction",
@@ -191,7 +191,7 @@ export const aiRegulated: ProjectRecord[] = [
     recordClass: "completed",
     industry: "Healthcare",
     period: "2026",
-    role: "Solutions architect — authored design",
+    role: "Solutions architect, authored design",
     problem:
       "Clinicians spend a substantial part of every day writing notes, which is both the main driver of burnout and the main source of documentation errors. Automating it touches the most sensitive data there is, in a setting where a wrong note becomes part of the clinical record and influences future care.",
     approach:
@@ -281,7 +281,7 @@ export const aiRegulated: ProjectRecord[] = [
     recordClass: "completed",
     industry: "Healthcare",
     period: "2026",
-    role: "Solutions architect — authored design",
+    role: "Solutions architect, authored design",
     problem:
       "Reporting backlogs mean a scan showing a time-critical finding can sit in a queue behind routine studies for hours. The clinical value is in reordering the queue, but any system touching diagnostic workflow carries regulatory weight and the risk that a missed flag becomes a false reassurance.",
     approach:
@@ -368,9 +368,9 @@ export const aiRegulated: ProjectRecord[] = [
     recordClass: "completed",
     industry: "Financial services",
     period: "2026",
-    role: "Solutions architect — authored design",
+    role: "Solutions architect, authored design",
     problem:
-      "Better models improve credit decisions and simultaneously make them harder to justify. Regulators require adverse action reasons, fairness across protected characteristics, and the ability to reconstruct why a specific person was declined on a specific day — none of which a high-performing model provides by default.",
+      "Better models improve credit decisions and simultaneously make them harder to justify. Regulators require adverse action reasons, fairness across protected characteristics, and the ability to reconstruct why a specific person was declined on a specific day: none of which a high-performing model provides by default.",
     approach:
       "Design the explanation as part of the decision, not as a post-hoc approximation. Features are documented and policy-constrained, reason codes are derived from a method validated against the model's actual behaviour, and every decision is stored with its model version, feature values and reasons. Fairness testing is continuous and the results are part of release approval rather than an annual review.",
     phases: [
@@ -460,7 +460,7 @@ export const aiRegulated: ProjectRecord[] = [
     recordClass: "completed",
     industry: "Insurance",
     period: "2026",
-    role: "Solutions architect — authored design",
+    role: "Solutions architect, authored design",
     problem:
       "Claims teams handle a long tail of straightforward claims and a small number of complex or fraudulent ones with the same process, so everyone waits. Automating the simple end risks paying claims that should have been questioned; automating the complex end is both unwise and unacceptable.",
     approach:
@@ -481,7 +481,7 @@ export const aiRegulated: ProjectRecord[] = [
       {
         name: "Bounded automated settlement",
         detail:
-          "Automatic settlement within a defined envelope — value limits, claim types, clean indicators — with the envelope set against a measured leakage cost.",
+          "Automatic settlement within a defined envelope (value limits, claim types, clean indicators) with the envelope set against a measured leakage cost.",
         artefacts: ["Automation envelope", "Leakage measurement", "Settlement orchestration"],
       },
       {
@@ -552,7 +552,7 @@ export const aiRegulated: ProjectRecord[] = [
     recordClass: "completed",
     industry: "Insurance",
     period: "2026",
-    role: "Solutions architect — authored design",
+    role: "Solutions architect, authored design",
     problem:
       "Commercial underwriters receive submissions as email threads with inconsistent attachments, and much of their day is spent assembling a picture before any judgement happens. Submissions are declined for capacity reasons that could have been identified in seconds, and appetite is applied inconsistently across a team.",
     approach:
@@ -643,7 +643,7 @@ export const aiRegulated: ProjectRecord[] = [
     recordClass: "completed",
     industry: "Financial crime & compliance",
     period: "2026",
-    role: "Solutions architect — authored design",
+    role: "Solutions architect, authored design",
     problem:
       "Most transaction-monitoring alerts are false positives, and investigators spend their time re-gathering the same context to write the same closure narrative. Automating closure is tempting and dangerous: a wrongly auto-closed alert is a regulatory failure that is discovered years later.",
     approach:

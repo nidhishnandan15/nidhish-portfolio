@@ -33,8 +33,8 @@ const description = `Developer, Technical Project Manager and Solutions Architec
 export const metadata: Metadata = {
   metadataBase: new URL("https://nidhish-portfolio-lake.vercel.app"),
   title: {
-    default: `${profile.name} — Developer, Technical Project Manager & Solutions Architect`,
-    template: `%s — ${profile.name}`,
+    default: `${profile.name} | Developer, Technical Project Manager & Solutions Architect`,
+    template: `%s | ${profile.name}`,
   },
   description,
   keywords: [
@@ -63,7 +63,7 @@ export const metadata: Metadata = {
   creator: profile.name,
   openGraph: {
     type: "website",
-    title: `${profile.name} — Developer, Technical Project Manager & Solutions Architect`,
+    title: `${profile.name} | Developer, Technical Project Manager & Solutions Architect`,
     description,
     siteName: profile.name,
     locale: "en_IN",

@@ -1,7 +1,7 @@
 import { arch } from "../arch";
 import type { ProjectRecord } from "../types";
 
-/** Solution architectures — AI in customer experience and frontier research. */
+/** Solution architectures: AI in customer experience and frontier research. */
 export const aiExperience: ProjectRecord[] = [
   {
     ref: "AI-028",
@@ -12,16 +12,16 @@ export const aiExperience: ProjectRecord[] = [
     recordClass: "completed",
     industry: "Customer operations",
     period: "2026",
-    role: "Solutions architect — authored design",
+    role: "Solutions architect, authored design",
     problem:
-      "Voice automation is judged on one thing: whether the customer ends the call better off. Most deployments optimise containment, which produces systems that refuse to transfer, and the hand-off — when it finally comes — drops the customer into a queue where they start again.",
+      "Voice automation is judged on one thing: whether the customer ends the call better off. Most deployments optimise containment, which produces systems that refuse to transfer, and the hand-off, when it finally comes, drops the customer into a queue where they start again.",
     approach:
       "Design the hand-off first and make it excellent, then automate what can safely be automated behind it. The assistant can complete a defined set of verified, reversible tasks; anything outside that set transfers with full context and the customer does not repeat themselves. Barge-in, latency and failure behaviour get as much design attention as the dialogue, because that is what callers actually experience.",
     phases: [
       {
         name: "Task scope and hand-off design",
         detail:
-          "Define which tasks can be completed in voice — verified, reversible, low-consequence — and design the hand-off path that carries transcript, intent and actions taken to the agent.",
+          "Define which tasks can be completed in voice (verified, reversible, low-consequence), and design the hand-off path that carries transcript, intent and actions taken to the agent.",
         artefacts: ["Task scope", "Hand-off payload", "Agent context screen"],
       },
       {
@@ -102,9 +102,9 @@ export const aiExperience: ProjectRecord[] = [
     recordClass: "completed",
     industry: "Customer operations",
     period: "2026",
-    role: "Solutions architect — authored design",
+    role: "Solutions architect, authored design",
     problem:
-      "Serving customers in their own language is commercially obvious and operationally hard. Machine translation handles general text well and fails precisely where it matters — product terminology, legal wording, and the sentence where a mistranslation becomes a commitment the business did not make.",
+      "Serving customers in their own language is commercially obvious and operationally hard. Machine translation handles general text well and fails precisely where it matters: product terminology, legal wording, and the sentence where a mistranslation becomes a commitment the business did not make.",
     approach:
       "Control the vocabulary and protect the sentences that carry risk. A maintained terminology base and translation memory keep product and legal language consistent, while legally significant content is served from human-approved translations rather than generated. Quality is estimated per segment so low-confidence output routes to review rather than reaching a customer.",
     phases: [
@@ -193,16 +193,16 @@ export const aiExperience: ProjectRecord[] = [
     recordClass: "completed",
     industry: "Retail & media",
     period: "2026",
-    role: "Solutions architect — authored design",
+    role: "Solutions architect, authored design",
     problem:
       "Recommendation systems narrow quickly: they learn what a person clicked and show more of it, which looks good on click-through and erodes discovery and long-term value. They also depend on behavioural data that privacy regulation and platform changes increasingly restrict.",
     approach:
-      "Optimise for the outcome the business actually wants and work with less data. Content and context signals carry cold start so a useful experience does not require a behavioural history; exploration is deliberate and budgeted rather than accidental; and business rules — margin, availability, editorial, compliance — are applied as constraints rather than being learned implicitly by the model.",
+      "Optimise for the outcome the business actually wants and work with less data. Content and context signals carry cold start so a useful experience does not require a behavioural history; exploration is deliberate and budgeted rather than accidental; and business rules (margin, availability, editorial, compliance), are applied as constraints rather than being learned implicitly by the model.",
     phases: [
       {
         name: "Objective and constraint definition",
         detail:
-          "Define the optimisation target in business terms — long-term value, retention, margin — and express availability, editorial and compliance rules as explicit constraints.",
+          "Define the optimisation target in business terms (long-term value, retention, margin), and express availability, editorial and compliance rules as explicit constraints.",
         artefacts: ["Objective definition", "Constraint catalogue", "Proxy metric mapping"],
       },
       {
@@ -283,9 +283,9 @@ export const aiExperience: ProjectRecord[] = [
     recordClass: "completed",
     industry: "Retail & travel",
     period: "2026",
-    role: "Solutions architect — authored design",
+    role: "Solutions architect, authored design",
     problem:
-      "Dynamic pricing maximises revenue and generates the headlines that destroy trust. Technically it is an optimisation problem; commercially it is a reputational one, because a price that moves for the wrong reason — or appears to differ by who is asking — is a story before it is a complaint.",
+      "Dynamic pricing maximises revenue and generates the headlines that destroy trust. Technically it is an optimisation problem; commercially it is a reputational one, because a price that moves for the wrong reason, or appears to differ by who is asking, is a story before it is a complaint.",
     approach:
       "Constrain the optimiser with policy that is written before the model runs. Prices respond to demand, inventory and competition within guardrails covering rate of change, floors and ceilings, and protected contexts where prices must not move. Every price carries the factors that produced it, so a customer question or a regulatory enquiry has an answer, and simulation runs before any policy change reaches customers.",
     phases: [
@@ -373,7 +373,7 @@ export const aiExperience: ProjectRecord[] = [
     recordClass: "completed",
     industry: "Data & privacy",
     period: "2026",
-    role: "Solutions architect — authored design",
+    role: "Solutions architect, authored design",
     problem:
       "Teams need realistic data to build and test with, and production data in a development environment is a breach waiting to happen. Naive anonymisation preserves re-identification risk, while poor-quality synthetic data produces systems that work in testing and fail on real inputs.",
     approach:
@@ -465,7 +465,7 @@ export const aiExperience: ProjectRecord[] = [
     recordClass: "completed",
     industry: "Healthcare research",
     period: "2026",
-    role: "Solutions architect — authored design",
+    role: "Solutions architect, authored design",
     problem:
       "Clinical models need data from many institutions to generalise, and no institution will send patient data to another. Federated training solves the movement problem and introduces new ones: updates can leak information, participating sites have very different data distributions, and the resulting model's governance is unclear.",
     approach:
@@ -554,9 +554,9 @@ export const aiExperience: ProjectRecord[] = [
     recordClass: "completed",
     industry: "Enterprise software",
     period: "2026",
-    role: "Solutions architect — authored design",
+    role: "Solutions architect, authored design",
     problem:
-      "Many enterprise questions are relational rather than textual — which suppliers sit behind our top ten products, which systems would a given outage affect, which customers are exposed to a changed regulation. Retrieval over documents cannot answer these, and the underlying facts are scattered across systems that model the same entity differently.",
+      "Many enterprise questions are relational rather than textual, which suppliers sit behind our top ten products, which systems would a given outage affect, which customers are exposed to a changed regulation. Retrieval over documents cannot answer these, and the underlying facts are scattered across systems that model the same entity differently.",
     approach:
       "Build the graph from the systems of record and let the model translate questions into queries rather than invent answers. Entity resolution produces a maintained graph with provenance on every edge; natural language questions compile to graph queries that execute deterministically; and results come back with the path that produced them, so an answer can be inspected rather than believed.",
     phases: [
@@ -642,11 +642,11 @@ export const aiExperience: ProjectRecord[] = [
     recordClass: "completed",
     industry: "Life sciences",
     period: "2026",
-    role: "Solutions architect — authored design",
+    role: "Solutions architect, authored design",
     problem:
-      "Early discovery searches a chemical space far larger than any laboratory can test, so the bottleneck is deciding what to synthesise. Computational screening generates candidate lists quickly and is often wrong in ways that only appear after months of bench work — and the model cannot tell you which predictions it is wrong about.",
+      "Early discovery searches a chemical space far larger than any laboratory can test, so the bottleneck is deciding what to synthesise. Computational screening generates candidate lists quickly and is often wrong in ways that only appear after months of bench work, and the model cannot tell you which predictions it is wrong about.",
     approach:
-      "Design the loop, not just the model. Screening cascades from cheap filters to expensive simulation so compute is spent where it changes a decision, predictions carry calibrated uncertainty, and selection explicitly balances expected value against information gain — because a batch that teaches you something is worth more than one that confirms what you knew. Experimental results feed back into the next round.",
+      "Design the loop, not just the model. Screening cascades from cheap filters to expensive simulation so compute is spent where it changes a decision, predictions carry calibrated uncertainty, and selection explicitly balances expected value against information gain, because a batch that teaches you something is worth more than one that confirms what you knew. Experimental results feed back into the next round.",
     phases: [
       {
         name: "Chemical space and filtering",

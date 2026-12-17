@@ -14,7 +14,7 @@ it. Acknowledgement within 3 working days, assessment within 10.
 
 In scope:
 
-- The `/api/contact` endpoint — header injection, rate-limit bypass, abuse of
+- The `/api/contact` endpoint: header injection, rate-limit bypass, abuse of
   the mail provider quota
 - Anything that exposes the `RESEND_API_KEY` or other server-side configuration
 - Stored or reflected injection anywhere in the site

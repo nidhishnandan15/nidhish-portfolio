@@ -47,7 +47,7 @@ export function definedClasses(css) {
   const found = new Set();
   // Walk the text: whatever sits between a block boundary and the next `{`
   // is a selector list. Scanning rather than matching, because a regex that
-  // consumes the brace cannot then use it as the next match's boundary —
+  // consumes the brace cannot then use it as the next match's boundary,
   // that silently skipped every rule nested inside an at-rule.
   let prelude = "";
   for (const ch of clean) {
@@ -104,7 +104,7 @@ function balanced(text, start) {
 
 /**
  * Pull class names out of markup, including dynamic forms. A bare
- * interpolation such as {styles.x} yields nothing, which is correct — we
+ * interpolation such as {styles.x} yields nothing, which is correct: we
  * cannot know it, so we must not claim it is missing.
  */
 export function usedClasses(sources) {

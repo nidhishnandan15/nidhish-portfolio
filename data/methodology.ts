@@ -52,7 +52,7 @@ export const stages: MethodStage[] = [
     name: "Architecture before code",
     intent: "Decide the shape of the system while changing it is still cheap.",
     body:
-      "Architecture is the set of decisions that are expensive to reverse, so they get made deliberately and written down. I work API-first: the contract between two systems is agreed and versioned before either side is built, which lets teams work in parallel without integrating on faith. Failure is designed for rather than discovered — idempotency on anything that touches money, retry with backoff, dead-letter queues that surface to an operator instead of failing silently. Where a distributed system is not warranted, I say so and build a modular monolith, because unnecessary microservices are a tax paid every sprint.",
+      "Architecture is the set of decisions that are expensive to reverse, so they get made deliberately and written down. I work API-first: the contract between two systems is agreed and versioned before either side is built, which lets teams work in parallel without integrating on faith. Failure is designed for rather than discovered: idempotency on anything that touches money, retry with backoff, dead-letter queues that surface to an operator instead of failing silently. Where a distributed system is not warranted, I say so and build a modular monolith, because unnecessary microservices are a tax paid every sprint.",
     practice: [
       "API-first contract design (REST and SOAP)",
       "Domain boundaries and domain-driven design",
@@ -74,7 +74,7 @@ export const stages: MethodStage[] = [
     name: "Agile delivery, governed",
     intent: "Keep multi-squad delivery predictable when scope, people and dates all move.",
     body:
-      "Scrum or Kanban depending on whether the work arrives in batches or as a stream — the choice is made on the shape of the demand, not on preference. Jira is the delivery backbone rather than a reporting chore: boards, workflows, definitions of ready and done configured so a status means the same thing in every squad. Delivery health reports are generated from live board data, never authored in a slide, because a report that can be edited is a report nobody can rely on. Estimation is revisited against actual velocity rather than defended.",
+      "Scrum or Kanban depending on whether the work arrives in batches or as a stream: the choice is made on the shape of the demand, not on preference. Jira is the delivery backbone rather than a reporting chore: boards, workflows, definitions of ready and done configured so a status means the same thing in every squad. Delivery health reports are generated from live board data, never authored in a slide, because a report that can be edited is a report nobody can rely on. Estimation is revisited against actual velocity rather than defended.",
     practice: [
       "Scrum and Kanban, chosen on demand shape",
       "Sprint planning, backlog refinement and prioritisation by business impact",
@@ -115,7 +115,7 @@ export const stages: MethodStage[] = [
     name: "Release and assurance",
     intent: "Ship without asking the business to hold its breath.",
     body:
-      "Releases are phased by default. A change reaches production behind a flag or a slice of traffic, is observed against named signals, and widens only when those signals hold. Rollback is designed before launch, not improvised during one — if a release cannot be reversed, that is a design defect and gets fixed before the date. User acceptance is planned with the people who will actually sign it, against the acceptance criteria written in discovery, so sign-off is a check rather than a negotiation.",
+      "Releases are phased by default. A change reaches production behind a flag or a slice of traffic, is observed against named signals, and widens only when those signals hold. Rollback is designed before launch, not improvised during one, if a release cannot be reversed, that is a design defect and gets fixed before the date. User acceptance is planned with the people who will actually sign it, against the acceptance criteria written in discovery, so sign-off is a check rather than a negotiation.",
     practice: [
       "UAT planning, execution and formal sign-off",
       "Blue-green and phased release",
@@ -138,7 +138,7 @@ export const threads: MethodThread[] = [
     name: "AI-augmented SDLC",
     intent: "Run the SDLC with AI inside it rather than beside it.",
     body:
-      "I use Claude Code and OpenAI Codex across the whole lifecycle — drafting BRD and FRD content, proposing architecture, writing and refactoring code, generating test cases and technical documentation. The method matters more than the tool: AI drafts, a human decides, and nothing reaches main without review. I am explicit about where it does not belong. It does not set the system of record, it does not sign off acceptance, and it does not get the final word on anything irreversible. Used that way it compresses timelines and raises documentation quality; used without gates it produces confident, plausible, wrong work at speed.",
+      "I use Claude Code and OpenAI Codex across the whole lifecycle: drafting BRD and FRD content, proposing architecture, writing and refactoring code, generating test cases and technical documentation. The method matters more than the tool: AI drafts, a human decides, and nothing reaches main without review. I am explicit about where it does not belong. It does not set the system of record, it does not sign off acceptance, and it does not get the final word on anything irreversible. Used that way it compresses timelines and raises documentation quality; used without gates it produces confident, plausible, wrong work at speed.",
     practice: [
       "AI-assisted BRD, FRD and technical documentation",
       "Prompt-driven development with human review gates",
@@ -152,7 +152,7 @@ export const threads: MethodThread[] = [
     name: "Governance, risk and compliance",
     intent: "Make the programme survive an audit without slowing it down.",
     body:
-      "Risks are registered with an owner, an impact and a mitigation that someone has actually agreed to, and reviewed on a cadence rather than at escalation. Dependencies are tracked across squads and vendors because the critical path usually runs through someone else's backlog. Where the domain is regulated — healthcare, finance, personal data — controls are designed into the system rather than documented around it: audit trails that record who did what against which record, retention and deletion that work, and access decisions evaluated per request.",
+      "Risks are registered with an owner, an impact and a mitigation that someone has actually agreed to, and reviewed on a cadence rather than at escalation. Dependencies are tracked across squads and vendors because the critical path usually runs through someone else's backlog. Where the domain is regulated (healthcare, finance, personal data), controls are designed into the system rather than documented around it: audit trails that record who did what against which record, retention and deletion that work, and access decisions evaluated per request.",
     practice: [
       "RAID: risks, assumptions, issues and dependencies with named owners",
       "Change advisory and release approval",

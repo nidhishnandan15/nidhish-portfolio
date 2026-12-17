@@ -1,7 +1,7 @@
 import { arch } from "../arch";
 import type { ProjectRecord } from "../types";
 
-/** Solution architectures — financial services, regulation and digital identity. */
+/** Solution architectures: financial services, regulation and digital identity. */
 export const engFintech: ProjectRecord[] = [
   {
     ref: "ENG-028",
@@ -12,10 +12,10 @@ export const engFintech: ProjectRecord[] = [
     recordClass: "completed",
     industry: "Financial services",
     period: "2026",
-    role: "Solutions architect — authored design",
+    role: "Solutions architect, authored design",
     featured: true,
     problem:
-      "Platforms want to hold balances, issue cards and pay out to their sellers, but the regulatory obligations — safeguarding, KYC, sanctions screening, transaction monitoring — belong to a licensed entity. Most implementations blur the boundary, which is exactly what a regulator will find first.",
+      "Platforms want to hold balances, issue cards and pay out to their sellers, but the regulatory obligations (safeguarding, KYC, sanctions screening, transaction monitoring), belong to a licensed entity. Most implementations blur the boundary, which is exactly what a regulator will find first.",
     approach:
       "Draw the regulatory perimeter in the architecture and make it visible. A ledger service owns balances with strict double-entry and safeguarding segregation; compliance controls sit on the money path as blocking services rather than asynchronous checks; and the platform-facing API exposes only what a non-licensed partner may initiate. Every money movement carries the compliance decisions that permitted it.",
     phases: [
@@ -88,7 +88,7 @@ export const engFintech: ProjectRecord[] = [
     outcomes: [
       "The regulatory perimeter is visible in the architecture rather than described in a policy document.",
       "Every money movement carries the compliance decisions that permitted it.",
-      "Partners never have to guess a payout's outcome — states are explicit and terminal.",
+      "Partners never have to guess a payout's outcome: states are explicit and terminal.",
     ],
     risks: [
       { risk: "Safeguarded funds mix with platform funds.", mitigation: "Account hierarchy enforces segregation in the ledger, with daily reconciliation against the banking partner as a hard control." },
@@ -107,9 +107,9 @@ export const engFintech: ProjectRecord[] = [
     recordClass: "completed",
     industry: "Banking",
     period: "2026",
-    role: "Solutions architect — authored design",
+    role: "Solutions architect, authored design",
     problem:
-      "Payment schemes have moved to ISO 20022, which carries far more structured data than the legacy formats banks built around. Internal systems truncate what they cannot model, and once data is lost in translation it cannot be recovered downstream — while the migration has to happen on a payment estate that cannot stop.",
+      "Payment schemes have moved to ISO 20022, which carries far more structured data than the legacy formats banks built around. Internal systems truncate what they cannot model, and once data is lost in translation it cannot be recovered downstream, while the migration has to happen on a payment estate that cannot stop.",
     approach:
       "Carry the full message, always. A canonical internal message model is a superset of both the legacy and ISO formats, so translation never truncates; legacy systems receive a downgraded view while the original is retained and travels with the payment. Migration runs component by component behind the canonical model, with dual-format running and reconciliation proving equivalence before anything is switched off.",
     phases: [
@@ -198,9 +198,9 @@ export const engFintech: ProjectRecord[] = [
     recordClass: "completed",
     industry: "Financial services",
     period: "2026",
-    role: "Solutions architect — authored design",
+    role: "Solutions architect, authored design",
     problem:
-      "Account aggregation depends on consent that is legally valid, technically enforced and genuinely revocable. In practice consent is captured once in a flow nobody reads, scope creeps over time, and withdrawal is a support ticket — which is both a regulatory failure and the reason customers disconnect.",
+      "Account aggregation depends on consent that is legally valid, technically enforced and genuinely revocable. In practice consent is captured once in a flow nobody reads, scope creeps over time, and withdrawal is a support ticket, which is both a regulatory failure and the reason customers disconnect.",
     approach:
       "Treat consent as an enforced object, not a checkbox. Every data access evaluates a live consent with explicit scope, purpose and expiry; nothing can read data without naming the consent that permits it. Withdrawal takes effect immediately and propagates to derived data. Provider connections are abstracted so a bank changing its interface is an adapter change, not a platform outage.",
     phases: [
@@ -291,9 +291,9 @@ export const engFintech: ProjectRecord[] = [
     recordClass: "completed",
     industry: "Insurance",
     period: "2026",
-    role: "Solutions architect — authored design",
+    role: "Solutions architect, authored design",
     problem:
-      "Parametric cover pays on a measured trigger rather than an assessed loss, which removes claims handling but moves all the risk into the data. If the index source is disputed, delayed or revised, the insurer has either paid wrongly or refused wrongly — and both are reputational events.",
+      "Parametric cover pays on a measured trigger rather than an assessed loss, which removes claims handling but moves all the risk into the data. If the index source is disputed, delayed or revised, the insurer has either paid wrongly or refused wrongly, and both are reputational events.",
     approach:
       "Treat the index as a contract term with the same rigour as the payout. Each product names its data source, resolution, revision policy and dispute procedure at binding time, and the platform snapshots the index value at evaluation with provenance. Settlement is automatic but reversible under a defined revision window, which is stated in the policy rather than discovered during a dispute.",
     phases: [
@@ -368,7 +368,7 @@ export const engFintech: ProjectRecord[] = [
     risks: [
       { risk: "The index source revises a value after settlement.", mitigation: "Revision policy and a bounded reversal window are named in the product at binding, with mechanics implemented rather than described." },
       { risk: "A single index provider becomes unavailable.", mitigation: "Products declare fallback sources with stated resolution differences; evaluation records which source was used." },
-      { risk: "Basis risk — the trigger fires but no loss occurred, or the reverse.", mitigation: "Basis risk is quantified per product at design and disclosed; it is a pricing input rather than a defect." },
+      { risk: "Basis risk; the trigger fires but no loss occurred, or the reverse.", mitigation: "Basis risk is quantified per product at design and disclosed; it is a pricing input rather than a defect." },
     ],
     tags: ["Parametric insurance", "IoT", "Provenance", "Automation", "Reinsurance"],
   },
@@ -382,11 +382,11 @@ export const engFintech: ProjectRecord[] = [
     recordClass: "completed",
     industry: "Capital markets",
     period: "2026",
-    role: "Solutions architect — authored design",
+    role: "Solutions architect, authored design",
     problem:
-      "Tokenising real assets fails where the on-chain record and the legal reality diverge. A transfer can succeed technically while being void legally, a holder can be sanctioned after issuance, and the asset itself — a building, an invoice, a bond — lives in a registry that has never heard of a blockchain.",
+      "Tokenising real assets fails where the on-chain record and the legal reality diverge. A transfer can succeed technically while being void legally, a holder can be sanctioned after issuance, and the asset itself (a building, an invoice, a bond), lives in a registry that has never heard of a blockchain.",
     approach:
-      "Make the legal register authoritative and the token a synchronised representation. Transfers are pre-validated against eligibility — jurisdiction, accreditation, sanctions, holding limits — before they can settle, so an invalid transfer cannot occur rather than being unwound. Corporate actions and asset servicing originate off-chain and propagate, with reconciliation proving the two records agree continuously.",
+      "Make the legal register authoritative and the token a synchronised representation. Transfers are pre-validated against eligibility (jurisdiction, accreditation, sanctions, holding limits), before they can settle, so an invalid transfer cannot occur rather than being unwound. Corporate actions and asset servicing originate off-chain and propagate, with reconciliation proving the two records agree continuously.",
     phases: [
       {
         name: "Legal register and token binding",
@@ -475,7 +475,7 @@ export const engFintech: ProjectRecord[] = [
     recordClass: "completed",
     industry: "Financial crime & compliance",
     period: "2026",
-    role: "Solutions architect — authored design",
+    role: "Solutions architect, authored design",
     problem:
       "Rule-based monitoring generates alert volumes that no investigation team can clear, so the backlog becomes the control failure. Tuning the rules down risks missing genuine activity, and every change must be explained to a regulator who will ask why the threshold moved.",
     approach:
@@ -502,7 +502,7 @@ export const engFintech: ProjectRecord[] = [
       {
         name: "Tuning governance and regulatory reporting",
         detail:
-          "Back-test every proposed threshold change against historic data, quantify the effect on detection and volume, and record the approval — then generate suspicious activity reporting from the case record.",
+          "Back-test every proposed threshold change against historic data, quantify the effect on detection and volume, and record the approval, then generate suspicious activity reporting from the case record.",
         artefacts: ["Back-test harness", "Tuning approval record", "SAR generation"],
       },
     ],
@@ -570,11 +570,11 @@ export const engFintech: ProjectRecord[] = [
     recordClass: "completed",
     industry: "Digital identity",
     period: "2026",
-    role: "Solutions architect — authored design",
+    role: "Solutions architect, authored design",
     problem:
-      "Identity checks today over-collect by default: to prove one attribute, a person surrenders a whole document, and the verifier then holds data it never wanted and must now protect. Credential systems that fix this fail on the practical edges — revocation, device loss, offline verification and issuer trust.",
+      "Identity checks today over-collect by default: to prove one attribute, a person surrenders a whole document, and the verifier then holds data it never wanted and must now protect. Credential systems that fix this fail on the practical edges: revocation, device loss, offline verification and issuer trust.",
     approach:
-      "Hold credentials on the holder's device and present derived proofs rather than documents. Verification answers a predicate — over 18, resident of, qualified as — without disclosing the underlying attribute. Revocation uses privacy-preserving status lists so checking does not tell the issuer where the credential was used, and recovery is designed up front because people lose phones far more often than they lose passports.",
+      "Hold credentials on the holder's device and present derived proofs rather than documents. Verification answers a predicate (over 18, resident of, qualified as) without disclosing the underlying attribute. Revocation uses privacy-preserving status lists so checking does not tell the issuer where the credential was used, and recovery is designed up front because people lose phones far more often than they lose passports.",
     phases: [
       {
         name: "Trust framework and issuer registry",
@@ -659,7 +659,7 @@ export const engFintech: ProjectRecord[] = [
     recordClass: "completed",
     industry: "Treasury & payments",
     period: "2026",
-    role: "Solutions architect — authored design",
+    role: "Solutions architect, authored design",
     problem:
       "Treasury teams moving value over stablecoin rails gain instant settlement and lose every safety net they relied on. There is no recall, an address typo is final, counterparty screening must happen before signing rather than after, and the accounting treatment has to satisfy an auditor who is new to the instrument.",
     approach:

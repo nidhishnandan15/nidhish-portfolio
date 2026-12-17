@@ -5,7 +5,7 @@ import { profile } from "@/data/profile";
 
 export const metadata: Metadata = {
   title: "Contact",
-  description: `Contact Nidhish Nandan — ${profile.email}, ${profile.phone}, ${profile.location}.`,
+  description: `Contact Nidhish Nandan. ${profile.email}, ${profile.phone}, ${profile.location}.`,
 };
 
 export default function ContactPage() {
@@ -27,7 +27,7 @@ export default function ContactPage() {
 <div
           style={{
             display: "grid",
-            gridTemplateColumns: "repeat(auto-fit, minmax(300px, 1fr))",
+            gridTemplateColumns: "repeat(auto-fit, minmax(min(300px, 100%), 1fr))",
             gap: "clamp(2.5rem,6vw,5rem)",
             alignItems: "start",
             marginTop: "2.5rem",
@@ -35,7 +35,7 @@ export default function ContactPage() {
         >
           <div>
             <p className="lede">
-              The form reaches me directly. If a call is easier, the number is below — I am in{" "}
+              The form reaches me directly. If a call is easier, the number is below. I am in{" "}
               {profile.location} on IST, and I work across global time zones.
             </p>
             <dl className="facts" style={{ position: "static", marginTop: "2rem" }}>

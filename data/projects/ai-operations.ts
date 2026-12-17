@@ -1,7 +1,7 @@
 import { arch } from "../arch";
 import type { ProjectRecord } from "../types";
 
-/** Solution architectures — AI in operations and the physical world. */
+/** Solution architectures: AI in operations and the physical world. */
 export const aiOperations: ProjectRecord[] = [
   {
     ref: "AI-020",
@@ -12,11 +12,11 @@ export const aiOperations: ProjectRecord[] = [
     recordClass: "completed",
     industry: "Payments",
     period: "2026",
-    role: "Solutions architect — authored design",
+    role: "Solutions architect, authored design",
     problem:
       "Fraud decisions must happen inside the authorisation window, which leaves no room for a slow feature lookup or a model that occasionally takes a second. Attack patterns change weekly, so the model must be updated often, and every decline affects a real customer who may simply be travelling.",
     approach:
-      "Precompute everything that can be precomputed and keep the hot path boring. Streaming features are maintained continuously so scoring is a lookup plus an inference, with a hard latency budget and a defined decision when the budget is exceeded. Rules and models work together — rules carry what must be deterministic, the model carries pattern — and every decision is recorded with the feature values that produced it.",
+      "Precompute everything that can be precomputed and keep the hot path boring. Streaming features are maintained continuously so scoring is a lookup plus an inference, with a hard latency budget and a defined decision when the budget is exceeded. Rules and models work together (rules carry what must be deterministic, the model carries pattern), and every decision is recorded with the feature values that produced it.",
     phases: [
       {
         name: "Streaming feature platform",
@@ -102,7 +102,7 @@ export const aiOperations: ProjectRecord[] = [
     recordClass: "completed",
     industry: "Retail & supply chain",
     period: "2026",
-    role: "Solutions architect — authored design",
+    role: "Solutions architect, authored design",
     problem:
       "Statistically better forecasts frequently fail in practice: planners override them because they cannot see the reasoning, promotions and new products break the history the model depends on, and the forecast is evaluated on accuracy while the business is judged on service level and working capital.",
     approach:
@@ -192,7 +192,7 @@ export const aiOperations: ProjectRecord[] = [
     recordClass: "completed",
     industry: "Industrial",
     period: "2026",
-    role: "Solutions architect — authored design",
+    role: "Solutions architect, authored design",
     problem:
       "Predictive maintenance programmes usually fail for practical reasons rather than modelling ones: there are very few labelled failures to learn from, the warning arrives too late to schedule a part and a crew, and maintenance teams stop trusting alerts after the second false alarm.",
     approach:
@@ -201,7 +201,7 @@ export const aiOperations: ProjectRecord[] = [
       {
         name: "Asset criticality and lead time",
         detail:
-          "Establish, per asset class, the failure modes that matter, their consequence, and the lead time maintenance genuinely needs — this sets what a useful prediction is.",
+          "Establish, per asset class, the failure modes that matter, their consequence, and the lead time maintenance genuinely needs: this sets what a useful prediction is.",
         artefacts: ["Criticality model", "Failure mode catalogue", "Required lead time"],
       },
       {
@@ -284,9 +284,9 @@ export const aiOperations: ProjectRecord[] = [
     recordClass: "completed",
     industry: "Manufacturing",
     period: "2026",
-    role: "Solutions architect — authored design",
+    role: "Solutions architect, authored design",
     problem:
-      "Visual inspection is inconsistent between operators and shifts, and the defects that matter most are often the rarest — which means almost no training examples. Line speed leaves milliseconds per part, and a false reject is scrap while a false accept is a customer complaint.",
+      "Visual inspection is inconsistent between operators and shifts, and the defects that matter most are often the rarest, which means almost no training examples. Line speed leaves milliseconds per part, and a false reject is scrap while a false accept is a customer complaint.",
     approach:
       "Run inference at the edge within the line's cycle time, and design around defect scarcity from the start. Normal appearance is learned from abundant good parts, with supervised detection added for known defect classes as examples accumulate. Every decision keeps its image so a dispute is resolved by looking, and the threshold between reject and review is set by the relative cost of scrap and escape.",
     phases: [
@@ -305,7 +305,7 @@ export const aiOperations: ProjectRecord[] = [
       {
         name: "Edge deployment and decision policy",
         detail:
-          "Edge inference within cycle time, with a three-way decision — accept, reject, route to human review — tuned against the relative cost of scrap and escape.",
+          "Edge inference within cycle time, with a three-way decision (accept, reject, route to human review), tuned against the relative cost of scrap and escape.",
         artefacts: ["Edge deployment", "Decision thresholds", "Cost model"],
       },
       {
@@ -375,7 +375,7 @@ export const aiOperations: ProjectRecord[] = [
     recordClass: "completed",
     industry: "AgTech",
     period: "2026",
-    role: "Solutions architect — authored design",
+    role: "Solutions architect, authored design",
     problem:
       "Early disease detection saves a crop, but the person standing in the field has a phone with poor connectivity, variable light and a plant that may have two problems at once. A wrong diagnosis leads to the wrong spray, which costs money, wastes chemistry and can make the problem worse.",
     approach:
@@ -384,7 +384,7 @@ export const aiOperations: ProjectRecord[] = [
       {
         name: "Field-condition dataset and model",
         detail:
-          "Train on images taken in real field conditions — variable light, partial occlusion, multiple symptoms — rather than curated laboratory photography.",
+          "Train on images taken in real field conditions (variable light, partial occlusion, multiple symptoms), rather than curated laboratory photography.",
         artefacts: ["Field dataset strategy", "Augmentation for conditions", "Multi-symptom handling"],
       },
       {
@@ -464,9 +464,9 @@ export const aiOperations: ProjectRecord[] = [
     recordClass: "completed",
     industry: "Platform engineering",
     period: "2026",
-    role: "Solutions architect — authored design",
+    role: "Solutions architect, authored design",
     problem:
-      "The opening phase of an incident is spent establishing what changed, what is affected and who else is involved — the same work every time, performed under pressure at three in the morning by whoever is on call and least likely to know the system.",
+      "The opening phase of an incident is spent establishing what changed, what is affected and who else is involved: the same work every time, performed under pressure at three in the morning by whoever is on call and least likely to know the system.",
     approach:
       "Automate the gathering and the correlation; leave remediation to people. On alert, the assistant correlates recent deployments, configuration changes and dependency health, assembles the relevant runbook sections and similar past incidents, and posts a situation summary with everything sourced. Remediation actions are proposed with their blast radius, and only a defined set of reversible actions may be executed, with approval.",
     phases: [
@@ -554,12 +554,12 @@ export const aiOperations: ProjectRecord[] = [
     recordClass: "completed",
     industry: "Software modernisation",
     period: "2026",
-    role: "Solutions architect — authored design",
+    role: "Solutions architect, authored design",
     featured: true,
     problem:
-      "Large migrations — a framework version, a language, a cloud platform — are mechanical, enormous and risky. AI can transform code quickly but cannot be trusted at scale, and a migration that introduces subtle behaviour changes across thousands of files is worse than one that never started.",
+      "Large migrations (a framework version, a language, a cloud platform), are mechanical, enormous and risky. AI can transform code quickly but cannot be trusted at scale, and a migration that introduces subtle behaviour changes across thousands of files is worse than one that never started.",
     approach:
-      "Make equivalence the gate, not the model's confidence. Characterisation tests capture current behaviour before any change, transformation runs in small reviewable batches, and every batch must demonstrate behavioural equivalence before merging. Deterministic tooling handles what it can — AI is reserved for the cases that genuinely need judgement, which keeps the risk surface small.",
+      "Make equivalence the gate, not the model's confidence. Characterisation tests capture current behaviour before any change, transformation runs in small reviewable batches, and every batch must demonstrate behavioural equivalence before merging. Deterministic tooling handles what it can: AI is reserved for the cases that genuinely need judgement, which keeps the risk surface small.",
     phases: [
       {
         name: "Inventory and characterisation",
@@ -644,11 +644,11 @@ export const aiOperations: ProjectRecord[] = [
     recordClass: "completed",
     industry: "Embedded & IoT",
     period: "2026",
-    role: "Solutions architect — authored design",
+    role: "Solutions architect, authored design",
     problem:
-      "Many useful models must run where connectivity, power and compute are all constrained — a camera on a pole, a handheld in a warehouse, a sensor in a vehicle. Updating thousands of such devices safely is harder than training the model, and a bad model update can brick a fleet.",
+      "Many useful models must run where connectivity, power and compute are all constrained: a camera on a pole, a handheld in a warehouse, a sensor in a vehicle. Updating thousands of such devices safely is harder than training the model, and a bad model update can brick a fleet.",
     approach:
-      "Treat model deployment with the discipline of firmware. Models are optimised per device class and validated on real hardware, not emulators; rollout is staged with automatic rollback on health signals; and devices verify signatures before loading. Monitoring works within the bandwidth available — devices report aggregate signals and upload samples only when something looks wrong.",
+      "Treat model deployment with the discipline of firmware. Models are optimised per device class and validated on real hardware, not emulators; rollout is staged with automatic rollback on health signals; and devices verify signatures before loading. Monitoring works within the bandwidth available: devices report aggregate signals and upload samples only when something looks wrong.",
     phases: [
       {
         name: "Device class and optimisation",

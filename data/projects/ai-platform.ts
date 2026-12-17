@@ -1,7 +1,7 @@
 import { arch } from "../arch";
 import type { ProjectRecord } from "../types";
 
-/** Solution architectures — the AI engineering substrate. */
+/** Solution architectures: the AI engineering substrate. */
 export const aiPlatform: ProjectRecord[] = [
   {
     ref: "AI-004",
@@ -12,12 +12,12 @@ export const aiPlatform: ProjectRecord[] = [
     recordClass: "completed",
     industry: "Software delivery",
     period: "2026",
-    role: "Solutions architect — authored design",
+    role: "Solutions architect, authored design",
     featured: true,
     problem:
       "Coding agents can produce a change in minutes, which moves the bottleneck to review and shifts the risk to whatever the tests do not cover. Run unsupervised across a real codebase they generate volume no team can absorb; run with a human watching every step they save nothing.",
     approach:
-      "Treat agents as contributors with restricted rights and raise the floor of the gate they must pass. Every agent works from a specification artefact, in an isolated workspace, against a defined scope, and its output enters the same pipeline as any other change — with additional checks that target the ways generated code fails specifically. Throughput is governed: the factory limits concurrent work to what review capacity can actually absorb.",
+      "Treat agents as contributors with restricted rights and raise the floor of the gate they must pass. Every agent works from a specification artefact, in an isolated workspace, against a defined scope, and its output enters the same pipeline as any other change: with additional checks that target the ways generated code fails specifically. Throughput is governed: the factory limits concurrent work to what review capacity can actually absorb.",
     phases: [
       {
         name: "Specification-first task intake",
@@ -103,12 +103,12 @@ export const aiPlatform: ProjectRecord[] = [
     recordClass: "completed",
     industry: "Enterprise software",
     period: "2026",
-    role: "Solutions architect — authored design",
+    role: "Solutions architect, authored design",
     featured: true,
     problem:
       "Retrieval over internal knowledge fails in two specific ways: it answers confidently from documents the asker is not entitled to see, and it answers from a version that was superseded two years ago. Both are worse than not answering, and neither is visible in a demo.",
     approach:
-      "Enforce permissions at retrieval using the asker's own entitlements, so the index can never become a privilege-escalation path. Freshness and authority are first-class — superseded documents are marked, and answers cite the version they used. The system is designed to decline: when retrieval confidence or entitlement coverage is insufficient, it says so rather than generating from whatever it found.",
+      "Enforce permissions at retrieval using the asker's own entitlements, so the index can never become a privilege-escalation path. Freshness and authority are first-class: superseded documents are marked, and answers cite the version they used. The system is designed to decline: when retrieval confidence or entitlement coverage is insufficient, it says so rather than generating from whatever it found.",
     phases: [
       {
         name: "Permission-aware ingestion and indexing",
@@ -197,7 +197,7 @@ export const aiPlatform: ProjectRecord[] = [
     recordClass: "completed",
     industry: "Enterprise software",
     period: "2026",
-    role: "Solutions architect — authored design",
+    role: "Solutions architect, authored design",
     problem:
       "Once several teams start calling models directly, an organisation loses sight of what it is spending, what data is leaving, which models are in use and what happens when a provider has an outage. The first visible symptom is usually an invoice, and the second is an incident.",
     approach:
@@ -290,7 +290,7 @@ export const aiPlatform: ProjectRecord[] = [
     recordClass: "completed",
     industry: "Enterprise software",
     period: "2026",
-    role: "Solutions architect — authored design",
+    role: "Solutions architect, authored design",
     problem:
       "A model in front of customers can be induced to disclose internal information, make commitments the business will not honour, or produce content that is simply unacceptable. Prompt instructions alone do not hold, and a single blunt content filter blocks legitimate use while missing the failures that matter commercially.",
     approach:
@@ -299,7 +299,7 @@ export const aiPlatform: ProjectRecord[] = [
       {
         name: "Threat and policy definition",
         detail:
-          "Enumerate what must not happen — data disclosure, unauthorised commitments, prohibited content, scope escape — and express each as a testable policy with an agreed severity.",
+          "Enumerate what must not happen (data disclosure, unauthorised commitments, prohibited content, scope escape), and express each as a testable policy with an agreed severity.",
         artefacts: ["Threat model", "Policy catalogue", "Severity model"],
       },
       {
@@ -381,9 +381,9 @@ export const aiPlatform: ProjectRecord[] = [
     recordClass: "completed",
     industry: "Enterprise software",
     period: "2026",
-    role: "Solutions architect — authored design",
+    role: "Solutions architect, authored design",
     problem:
-      "Models change constantly and public benchmarks say nothing about a specific business task. Without task-specific evaluation, teams upgrade on vendor announcements and discover regressions through customer complaints — and nobody can say whether a prompt change helped or hurt.",
+      "Models change constantly and public benchmarks say nothing about a specific business task. Without task-specific evaluation, teams upgrade on vendor announcements and discover regressions through customer complaints, and nobody can say whether a prompt change helped or hurt.",
     approach:
       "Make evaluation infrastructure, not a project. Task-specific datasets with graded references, deterministic scoring where possible and model-assisted grading where not, versioned together so a result from six months ago remains comparable. Every prompt, model or parameter change runs the suite, and a release requires the comparison rather than an opinion.",
     phases: [
@@ -456,7 +456,7 @@ export const aiPlatform: ProjectRecord[] = [
     risks: [
       { risk: "Datasets drift from production reality.", mitigation: "Datasets are refreshed from sampled production traffic on a schedule, with coverage reviewed against observed failures." },
       { risk: "Model-assisted grading is itself unreliable.", mitigation: "Graders are calibrated against human judgement and recalibrated when the grading model changes." },
-      { risk: "Evaluation becomes too slow to run on every change.", mitigation: "Tiered suites — a fast subset on every change, the full suite before release." },
+      { risk: "Evaluation becomes too slow to run on every change.", mitigation: "Tiered suites; a fast subset on every change, the full suite before release." },
     ],
     tags: ["Evaluation", "Benchmarking", "MLOps", "Quality gates", "Model selection"],
   },
@@ -470,11 +470,11 @@ export const aiPlatform: ProjectRecord[] = [
     recordClass: "completed",
     industry: "Enterprise software",
     period: "2026",
-    role: "Solutions architect — authored design",
+    role: "Solutions architect, authored design",
     problem:
-      "A deployed model degrades quietly. Inputs shift, an upstream feature changes meaning, a provider updates a model behind a stable alias — and nothing errors. Conventional monitoring reports a healthy service while the output quality falls, because latency and error rate say nothing about correctness.",
+      "A deployed model degrades quietly. Inputs shift, an upstream feature changes meaning, a provider updates a model behind a stable alias, and nothing errors. Conventional monitoring reports a healthy service while the output quality falls, because latency and error rate say nothing about correctness.",
     approach:
-      "Monitor the distribution, not just the service. Track input and output distributions against a reference window, detect drift with statistical tests, and use proxy signals — user corrections, abandonment, escalation rate — where ground truth arrives late or never. Every inference is traceable to its model version, prompt version and retrieved context, so an investigation starts with the actual inputs.",
+      "Monitor the distribution, not just the service. Track input and output distributions against a reference window, detect drift with statistical tests, and use proxy signals (user corrections, abandonment, escalation rate), where ground truth arrives late or never. Every inference is traceable to its model version, prompt version and retrieved context, so an investigation starts with the actual inputs.",
     phases: [
       {
         name: "Inference tracing",
@@ -562,7 +562,7 @@ export const aiPlatform: ProjectRecord[] = [
     recordClass: "completed",
     industry: "Enterprise software",
     period: "2026",
-    role: "Solutions architect — authored design",
+    role: "Solutions architect, authored design",
     problem:
       "Fine-tuned models accumulate as artefacts nobody can account for: trained on a dataset that no longer exists, by someone who has left, with no record of what data went in. When a customer exercises a deletion right, or a regulator asks what the model was trained on, there is no answer.",
     approach:
@@ -653,12 +653,12 @@ export const aiPlatform: ProjectRecord[] = [
     recordClass: "completed",
     industry: "Governance & compliance",
     period: "2026",
-    role: "Solutions architect — authored design",
+    role: "Solutions architect, authored design",
     featured: true,
     problem:
       "AI regulation attaches obligations to risk classification, so an organisation first has to know what AI systems it operates, what each does, and what data and decisions it touches. Most cannot produce that list, and the systems that would be classified highest risk are often the ones nobody registered.",
     approach:
-      "Build the inventory from the infrastructure, not from a survey. Model gateway traffic, deployment metadata and procurement records surface AI systems automatically, and each is classified against the applicable risk framework. Obligations flow from the classification into required evidence — documentation, evaluation, human oversight design, logging — and the platform tracks which obligations are met and which are open.",
+      "Build the inventory from the infrastructure, not from a survey. Model gateway traffic, deployment metadata and procurement records surface AI systems automatically, and each is classified against the applicable risk framework. Obligations flow from the classification into required evidence (documentation, evaluation, human oversight design, logging), and the platform tracks which obligations are met and which are open.",
     phases: [
       {
         name: "Automated system discovery",
@@ -675,7 +675,7 @@ export const aiPlatform: ProjectRecord[] = [
       {
         name: "Obligation mapping and evidence",
         detail:
-          "Derive obligations from the classification and link each to concrete evidence — technical documentation, evaluation results, human oversight design, logging configuration.",
+          "Derive obligations from the classification and link each to concrete evidence: technical documentation, evaluation results, human oversight design, logging configuration.",
         artefacts: ["Obligation catalogue", "Evidence linkage", "Gap register"],
       },
       {

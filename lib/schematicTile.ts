@@ -88,8 +88,8 @@ export function drawSchematicTile(
     ctx.stroke();
   });
 
-  // Blocks. The accent marks the layer that carries the system's intent —
-  // models and operations — so each tile has a point of colour.
+  // Blocks. The accent marks the layer that carries the system's intent,
+  // models and operations, so each tile has a point of colour.
   architecture.nodes.forEach((n) => {
     const p = placed.get(n.id);
     if (!p) return;

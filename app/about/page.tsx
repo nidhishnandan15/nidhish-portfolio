@@ -9,7 +9,7 @@ import { deliveredProjects, registerCounts } from "@/data/projects";
 export const metadata: Metadata = {
   title: "About",
   description:
-    "How Nidhish Nandan works, where he has worked, and what he can do — ten years of enterprise SaaS, ERP and AI-enabled delivery, with the full capability matrix and résumé.",
+    "How Nidhish Nandan works, where he has worked, and what he can do: ten years of enterprise SaaS, ERP and AI-enabled delivery, with the full capability matrix and résumé.",
 };
 
 const skillCount = skillGroups.reduce((n, g) => n + g.skills.length, 0);
@@ -34,7 +34,7 @@ export default function AboutPage() {
           <p className="lede">
             I decide the shape of a system before anyone writes against it: the integration
             contracts, where the system of record sits, what happens when a dependency fails. On
-            an ERP programme the hardest question is rarely technical — it is which system owns
+            an ERP programme the hardest question is rarely technical: it is which system owns
             the material master. Settling that first is worth more than any framework choice.
           </p>
 
@@ -52,7 +52,7 @@ export default function AboutPage() {
             AI inside the process, not beside it
           </h2>
           <p className="lede">
-            I use Claude Code and OpenAI Codex across the SDLC — requirements, design, test cases,
+            I use Claude Code and OpenAI Codex across the SDLC: requirements, design, test cases,
             documentation and code. The discipline is simple: AI drafts, the architect decides,
             and the test suite is the gate. I have shipped a production ERP integration built
             ground-up this way, and applied the method to live products without loosening the
@@ -65,7 +65,7 @@ export default function AboutPage() {
           <p className="lede">
             {registerCounts.delivered} pieces are engagements I delivered for clients, running in
             production. The other {registerCounts.completed} are enterprise architectures I
-            authored end to end for emerging industries and technologies — grid flexibility,
+            authored end to end for emerging industries and technologies: grid flexibility,
             battery passports, post-quantum migration, agentic SDLC and more. Each carries the
             problem, the design, the build sequence and the risk position. Both are finished work;
             the labels tell you which kind.
@@ -78,12 +78,12 @@ export default function AboutPage() {
         <div className="wrap">
           <Reveal>
             <p className="eyebrow">Experience</p>
-            <h2 className="section-title">2017 — present</h2>
+            <h2 className="section-title">2017 to today</h2>
             {roles.map((r) => (
               <article className="role" key={r.org}>
                 <div className="role-when">
                   <b>
-                    {r.start} — {r.end}
+                    {r.start} to {r.end}
                   </b>
                   {r.location}
                 </div>
@@ -134,7 +134,7 @@ export default function AboutPage() {
             <p className="eyebrow">Methodology</p>
             <h2 className="section-title">How the work actually gets done</h2>
             <p className="lede" style={{ marginBottom: "2.5rem" }}>
-              Five stages that run in order, and two threads that run across all of them —
+              Five stages that run in order, and two threads that run across all of them,
               {" "}{methodCounts.practices} named practices and {methodCounts.artefacts} artefacts
               a client can actually review. This is the method I bring on day one, not a framework
               I quote.
@@ -231,7 +231,7 @@ export default function AboutPage() {
             <ul className="bullets">
               {profile.education.map((e) => (
                 <li key={e.qualification}>
-                  {e.qualification} — {e.institution}
+                  {e.qualification}, {e.institution}
                 </li>
               ))}
               <li>Languages: {profile.languages.join(", ")}</li>

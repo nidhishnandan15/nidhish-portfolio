@@ -17,7 +17,7 @@ export const STATUS: Record<
   completed: {
     label: "Completed",
     short: "Completed",
-    meaning: "Architecture authored end to end — problem, design, build sequence and risk position.",
+    meaning: "Architecture authored end to end; problem, design, build sequence and risk position.",
     tone: "design",
   },
   "in-development": {

@@ -3,7 +3,7 @@ import { audit, definedClasses, structure, usedClasses } from "../scripts/style-
 
 const src = (text: string, file = "x.tsx") => [{ file, text }];
 
-describe("style audit — catches the faults that shipped", () => {
+describe("style audit: catches the faults that shipped", () => {
   it("fails a class used in markup that no rule defines", () => {
     const r = audit({
       css: ".btn { color: red }",
@@ -31,7 +31,7 @@ describe("style audit — catches the faults that shipped", () => {
   });
 });
 
-describe("style audit — does not cry wolf", () => {
+describe("style audit: does not cry wolf", () => {
   it("reads both arms of a conditional className", () => {
     const used = usedClasses(src('<i className={on ? "a" : "b"} />'));
     expect([...used.keys()].sort()).toEqual(["a", "b"]);
@@ -81,7 +81,7 @@ describe("style audit — does not cry wolf", () => {
   });
 });
 
-describe("style audit — structural validity", () => {
+describe("style audit: structural validity", () => {
   it("accepts a balanced stylesheet", () => {
     expect(structure(".a { color: red } @media (min-width: 1px) { .b { color: red } }")).toEqual([]);
   });

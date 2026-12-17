@@ -27,7 +27,7 @@ export default function PageHeader({
     <header className="page-head">
       <picture>
         <source media="(max-width: 860px)" srcSet={`/img/${image}-sm.webp`} />
-        {/* The photograph is decorative here — the heading carries the meaning,
+        {/* The photograph is decorative here: the heading carries the meaning,
             so an empty alt avoids announcing it twice.
             eslint-disable-next-line @next/next/no-img-element */}
         <img

@@ -1,7 +1,7 @@
 import { arch } from "../arch";
 import type { ProjectRecord } from "../types";
 
-/** Solution architectures — platform engineering, data and modern experience. */
+/** Solution architectures: platform engineering, data and modern experience. */
 export const engPlatform: ProjectRecord[] = [
   {
     ref: "ENG-044",
@@ -12,10 +12,10 @@ export const engPlatform: ProjectRecord[] = [
     recordClass: "completed",
     industry: "Platform engineering",
     period: "2026",
-    role: "Solutions architect — authored design",
+    role: "Solutions architect, authored design",
     featured: true,
     problem:
-      "As an organisation grows, every team rebuilds the same pipeline, infrastructure and observability setup slightly differently. Security and compliance respond with review gates, which slows everyone down without making anything safer — because the controls live in a checklist rather than in the path to production.",
+      "As an organisation grows, every team rebuilds the same pipeline, infrastructure and observability setup slightly differently. Security and compliance respond with review gates, which slows everyone down without making anything safer, because the controls live in a checklist rather than in the path to production.",
     approach:
       "Build golden paths that are genuinely faster than doing it yourself, and put the controls inside them. A service template provisions pipeline, infrastructure, secrets, observability and security scanning from one declaration; policy-as-code enforces the standards at build and deploy rather than at a meeting. Teams can leave the path, but then they own the obligations explicitly rather than invisibly.",
     phases: [
@@ -105,11 +105,11 @@ export const engPlatform: ProjectRecord[] = [
     recordClass: "completed",
     industry: "Data platforms",
     period: "2026",
-    role: "Solutions architect — authored design",
+    role: "Solutions architect, authored design",
     problem:
-      "Central data teams become a queue: they do not know the domains well enough to model them, and the domains cannot self-serve. Decentralising without standards produces the opposite failure — hundreds of incompatible datasets that cannot be joined and nobody is accountable for.",
+      "Central data teams become a queue: they do not know the domains well enough to model them, and the domains cannot self-serve. Decentralising without standards produces the opposite failure: hundreds of incompatible datasets that cannot be joined and nobody is accountable for.",
     approach:
-      "Domains own data products with contracts. A data product publishes a versioned schema, declared quality guarantees and an owner, and the platform enforces those guarantees rather than trusting them. Streaming and batch share one storage and table format so a product is consumable either way, and global governance covers interoperability — identifiers, privacy classification, lineage — rather than modelling decisions.",
+      "Domains own data products with contracts. A data product publishes a versioned schema, declared quality guarantees and an owner, and the platform enforces those guarantees rather than trusting them. Streaming and batch share one storage and table format so a product is consumable either way, and global governance covers interoperability (identifiers, privacy classification, lineage), rather than modelling decisions.",
     phases: [
       {
         name: "Data product contract and ownership",
@@ -197,9 +197,9 @@ export const engPlatform: ProjectRecord[] = [
     recordClass: "completed",
     industry: "Security",
     period: "2026",
-    role: "Solutions architect — authored design",
+    role: "Solutions architect, authored design",
     problem:
-      "The corporate network still grants implicit trust: being inside it means reaching almost everything. Replacing that with per-request authorisation is straightforward for modern applications and extremely difficult for the legacy estate that cannot be changed — which is usually where the most sensitive data lives.",
+      "The corporate network still grants implicit trust: being inside it means reaching almost everything. Replacing that with per-request authorisation is straightforward for modern applications and extremely difficult for the legacy estate that cannot be changed, which is usually where the most sensitive data lives.",
     approach:
       "Move the trust decision to an enforcement point in front of every application, so legacy systems gain identity-aware access without modification. Decisions combine identity, device posture, context and sensitivity, and they are continuous rather than at login. Migration runs application by application with the network perimeter shrinking behind it, not removed in advance.",
     phases: [
@@ -288,9 +288,9 @@ export const engPlatform: ProjectRecord[] = [
     recordClass: "completed",
     industry: "Retail & commerce",
     period: "2026",
-    role: "Solutions architect — authored design",
+    role: "Solutions architect, authored design",
     problem:
-      "A commerce monolith becomes the constraint on everything: a pricing change requires a full release, peak scaling means scaling the whole thing, and new channels — marketplaces, agents acting on a customer's behalf — cannot be served without touching checkout. A rewrite is too risky; the business cannot pause for two years.",
+      "A commerce monolith becomes the constraint on everything: a pricing change requires a full release, peak scaling means scaling the whole thing, and new channels (marketplaces, agents acting on a customer's behalf), cannot be served without touching checkout. A rewrite is too risky; the business cannot pause for two years.",
     approach:
       "Strangle it, order by order. New capability is built as event-driven services behind a routing facade, with the monolith remaining authoritative until a capability has proven itself in production. Order state becomes an explicit event-sourced saga so partial failures across inventory, payment and fulfilment resolve deterministically instead of leaving stuck orders for support to fix by hand.",
     phases: [
@@ -309,7 +309,7 @@ export const engPlatform: ProjectRecord[] = [
       {
         name: "Capability extraction",
         detail:
-          "Extract capabilities in dependency order — catalogue, pricing, inventory, then checkout — running dual-write with reconciliation before switching the source of truth.",
+          "Extract capabilities in dependency order (catalogue, pricing, inventory, then checkout), running dual-write with reconciliation before switching the source of truth.",
         artefacts: ["Extraction sequence", "Dual-write and reconciliation", "Cutover criteria"],
       },
       {
@@ -383,11 +383,11 @@ export const engPlatform: ProjectRecord[] = [
     recordClass: "completed",
     industry: "Customer experience",
     period: "2026",
-    role: "Solutions architect — authored design",
+    role: "Solutions architect, authored design",
     problem:
       "Customer data platforms promise a unified profile and deliver a nightly batch, which means decisions are made against a customer who no longer exists. Identity resolution is probabilistic and frequently wrong, consent is applied inconsistently across channels, and the business cannot explain why a particular person received a particular message.",
     approach:
-      "Build the profile as a streaming projection with consent evaluated at activation, not at ingestion. Identity resolution keeps deterministic and probabilistic links separate so a confident match is distinguishable from a guess, and every activation records which profile version and which consent state produced it — which is what makes the system explainable when a customer asks.",
+      "Build the profile as a streaming projection with consent evaluated at activation, not at ingestion. Identity resolution keeps deterministic and probabilistic links separate so a confident match is distinguishable from a guess, and every activation records which profile version and which consent state produced it, which is what makes the system explainable when a customer asks.",
     phases: [
       {
         name: "Identity resolution with confidence",
@@ -475,7 +475,7 @@ export const engPlatform: ProjectRecord[] = [
     recordClass: "completed",
     industry: "Field operations",
     period: "2026",
-    role: "Solutions architect — authored design",
+    role: "Solutions architect, authored design",
     problem:
       "Complex field maintenance depends on expertise that is retiring. A less experienced engineer at an unfamiliar site has a manual, a phone with no signal and equipment where the wrong action is dangerous. Remote expert support works only when connectivity does, which at a substation or in a plant room it usually does not.",
     approach:
@@ -566,7 +566,7 @@ export const engPlatform: ProjectRecord[] = [
     recordClass: "completed",
     industry: "Platform engineering",
     period: "2026",
-    role: "Solutions architect — authored design",
+    role: "Solutions architect, authored design",
     problem:
       "Cloud spend grows faster than traffic and nobody can attribute it. Shared clusters mix many teams' workloads under one invoice line, instrumentation is inconsistent because it depends on each team adding it, and the performance data that would explain the cost lives in a different tool from the cost data.",
     approach:

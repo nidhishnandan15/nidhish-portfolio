@@ -26,7 +26,7 @@ export const profile = {
   headline:
     "I take enterprise products from requirement to release, and I run the whole SDLC with AI inside it.",
   summary:
-    "Developer, Technical Project Manager and Solutions Architect with over ten years building and shipping cloud-native SaaS, ERP, mobile and AI-enabled products across global markets. I build across the stack, own the architecture and run the end-to-end SDLC — requirement analysis, BRD/FRD and SRS authoring, Agile delivery, QA and release — and I drove $125,000+ of revenue inside 120 days through SaaS and ERP execution. Early adopter of AI-augmented development with Claude Code and OpenAI Codex, driving every SDLC stage with AI, from requirements through to code, testing and deployment.",
+    "Developer, Technical Project Manager and Solutions Architect with over ten years building and shipping cloud-native SaaS, ERP, mobile and AI-enabled products across global markets. I build across the stack, own the architecture and run the end-to-end SDLC (requirement analysis, BRD/FRD and SRS authoring, Agile delivery, QA and release), and I drove $125,000+ of revenue inside 120 days through SaaS and ERP execution. Early adopter of AI-augmented development with Claude Code and OpenAI Codex, driving every SDLC stage with AI, from requirements through to code, testing and deployment.",
   metrics: [
     { value: "10+", unit: "yrs", label: "Delivery and architecture" },
     { value: "$125", unit: "K+", label: "Revenue driven in 120 days" },
@@ -84,7 +84,7 @@ export const roles: Role[] = [
     ],
   },
   {
-    title: "Senior Manager — Project Management, Delivery, Expansion & Growth",
+    title: "Senior Manager, Project Management, Delivery, Expansion and Growth",
     org: "Antilog Vacations Pvt. Ltd.",
     location: "India",
     start: "Jan 2019",
@@ -93,7 +93,7 @@ export const roles: Role[] = [
       "Owned project delivery and multi-city physical expansion in parallel, including the Salesforce CRM programme that became the commercial backbone.",
     points: [
       "Led end-to-end project delivery and multi-city expansion across 5 metro locations on a COCO model; owned SDLC execution for digital initiatives including a Salesforce CRM implementation that improved sales process efficiency.",
-      "Administered Jira boards and product backlogs for digital initiatives — epic and story breakdown, sprint planning, burndown and progress tracking — establishing Jira dashboards and reports as the delivery governance standard across engineering and operations.",
+      "Administered Jira boards and product backlogs for digital initiatives (epic and story breakdown, sprint planning, burndown and progress tracking), establishing Jira dashboards and reports as the delivery governance standard across engineering and operations.",
       "Managed Agile delivery (Scrum and Kanban) and cross-functional teams of 16+ across engineering, sales, marketing and operations; drove delivery governance, risk management and stakeholder alignment.",
       "Built enterprise partnerships and client engagement strategies enabling recurring revenue; established SLAs, contracts and governance frameworks for compliance and delivery consistency.",
     ],
@@ -107,7 +107,7 @@ export const roles: Role[] = [
   },
   {
     title: "Project & Operations Analyst",
-    org: "Creed Infotech — client: eClerx (Comcast)",
+    org: "Creed Infotech (client: eClerx, Comcast)",
     location: "India",
     start: "Jun 2017",
     end: "Jan 2019",

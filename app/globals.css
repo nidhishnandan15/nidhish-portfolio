@@ -1,5 +1,5 @@
 /* =========================================================================
-   Nidhish Nandan — portfolio
+   Nidhish Nandan: portfolio
    Orange on a warm near-black. The ground is warm (#0b0906, not a blue-black)
    because a cool black fights orange. One accent, big type, and a single
    three-dimensional object built from the work itself.
@@ -19,7 +19,7 @@
   --muted: #b9ada0; /*  9.04 on bg */
   --faint: #8e8275; /*  5.30 on bg */
 
-  --accent: #ff6a1f; /*  6.94 on bg — safe as text */
+  --accent: #ff6a1f; /*  6.94 on bg; safe as text */
   --accent-surface: #ff6a1f;
   --on-accent: #0b0906; /*  6.94 on the surface */
   --accent-soft: rgba(255, 106, 31, 0.14);
@@ -555,6 +555,8 @@ a {
 }
 
 .chip {
+  min-width: 0;
+  max-width: 100%;
   font-size: var(--t-sm);
   font-weight: 500;
   min-height: 48px;
@@ -705,7 +707,7 @@ select.chip {
 
 .cols {
   display: grid;
-  grid-template-columns: repeat(auto-fit, minmax(200px, 1fr));
+  grid-template-columns: repeat(auto-fit, minmax(min(200px, 100%), 1fr));
   gap: 1.75rem;
 }
 
@@ -1163,11 +1165,11 @@ select.chip {
 /* =========================================================================
    Photographic hero
    The previous hero put a cut-out on a flat orange field. That spends the
-   accent colour on the background, which leaves nothing to accent with — when
+   accent colour on the background, which leaves nothing to accent with, when
    everything is orange, nothing is.
 
    So: black is the ground, the photograph carries the warmth, white carries
-   the type, and orange is reserved for exactly three jobs — the eyebrow rule,
+   the type, and orange is reserved for exactly three jobs: the eyebrow rule,
    one word in the headline, and the primary action. Nothing else gets it.
    ========================================================================= */
 
@@ -1331,7 +1333,7 @@ select.chip {
 }
 
 /* =========================================================================
-   Photographic band — a full-bleed image with copy beside it
+   Photographic band: a full-bleed image with copy beside it
    ========================================================================= */
 .band {
   position: relative;
@@ -1424,7 +1426,7 @@ select.chip {
 }
 
 /* =========================================================================
-   Page header — the compact photographic band on Work, About and Contact
+   Page header: the compact photographic band on Work, About and Contact
    Shorter than the home hero so an inner page never competes with the
    landing page, and it shares the hero's scrim language so the site reads as
    one piece.
@@ -1567,7 +1569,7 @@ select.chip {
 }
 .method-cols {
   display: grid;
-  grid-template-columns: repeat(auto-fit, minmax(230px, 1fr));
+  grid-template-columns: repeat(auto-fit, minmax(min(230px, 100%), 1fr));
   gap: 1.5rem 2.25rem;
 }
 .method-cols h4,
@@ -1586,7 +1588,7 @@ select.chip {
 }
 .method-threads {
   display: grid;
-  grid-template-columns: repeat(auto-fit, minmax(300px, 1fr));
+  grid-template-columns: repeat(auto-fit, minmax(min(300px, 100%), 1fr));
   gap: 2.25rem;
 }
 .method-thread {
@@ -1687,7 +1689,7 @@ select.chip {
 
 /* ------------------------------------------------------------- form states
    Success and failure messages. Unstyled, these were indistinguishable from
-   body copy — the one moment on the page where feedback has to be obvious. */
+   body copy: the one moment on the page where feedback has to be obvious. */
 .form-note {
   padding: 0.9rem 1.1rem;
   margin-bottom: 1.5rem;
@@ -1706,4 +1708,25 @@ select.chip {
   flex-wrap: wrap;
   gap: 0.85rem;
   margin-top: 1.5rem;
+}
+
+
+/* ------------------------------------------------------- narrow screens
+   At 320px a long technical word such as "implementation" is wider than the
+   column the heading sits in. Hyphenation is the typographic answer; the
+   break-word fallback only applies if the browser has no dictionary. */
+h1, h2, h3, .section-title, .page-head h1, .hero-photo h1 {
+  hyphens: auto;
+  overflow-wrap: break-word;
+}
+
+@media (max-width: 380px) {
+  /* the filter row becomes a single column rather than overflowing */
+  .filters {
+    flex-direction: column;
+    align-items: stretch;
+  }
+  .filters > * {
+    width: 100%;
+  }
 }

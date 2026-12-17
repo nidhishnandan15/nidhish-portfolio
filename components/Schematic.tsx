@@ -402,12 +402,12 @@ export default function Schematic({ architecture, height = 420, caption, compact
           </div>
         )}
         <span className="anno">
-          {hovered ? `${hovered.label} — ${note ?? KIND_LABEL[hovered.kind]}` : caption ?? "Hover a node to trace its connections"}
+          {hovered ? `${hovered.label}: ${note ?? KIND_LABEL[hovered.kind]}` : caption ?? "Hover a node to trace its connections"}
         </span>
       </figcaption>
       {/* The same architecture as text. The canvas truncates labels on a narrow
           screen and a touch user has no hover to recover them, so this is the
-          readable form — and it serves as the accessible description. */}
+          readable form, and it serves as the accessible description. */}
       <details className="schem-text">
         <summary>Read the architecture as text</summary>
         <div className="schem-text-body">
@@ -415,7 +415,7 @@ export default function Schematic({ architecture, height = 420, caption, compact
           <ul>
             {architecture.nodes.map((n) => (
               <li key={n.id}>
-                <b>{n.label}</b> <em>— {KIND_LABEL[n.kind]}</em>
+                <b>{n.label}</b> <em>{KIND_LABEL[n.kind]}</em>
                 {n.note ? `. ${n.note}` : ""}
               </li>
             ))}

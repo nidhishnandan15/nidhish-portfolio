@@ -5,7 +5,7 @@ import { allProjects, registerCounts } from "@/data/projects";
 
 export const metadata: Metadata = {
   title: "Work",
-  description: `${registerCounts.total} pieces of work across ${registerCounts.industries} industries — ${registerCounts.delivered} delivered for clients, ${registerCounts.completed} enterprise architectures authored end to end.`,
+  description: `${registerCounts.total} pieces of work across ${registerCounts.industries} industries: ${registerCounts.delivered} delivered for clients, ${registerCounts.completed} enterprise architectures authored end to end.`,
 };
 
 export default function WorkPage() {
@@ -26,7 +26,7 @@ export default function WorkPage() {
       <section className="section">
         <div className="wrap">
           <p className="lede" style={{ marginBottom: "2.5rem" }}>
-            Every entry opens to the full technical breakdown — the problem, the approach, a
+            Every entry opens to the full technical breakdown: the problem, the approach, a
             phased build sequence, a live architecture diagram, the technology choices, the
             outcomes and the risks with their mitigations.
           </p>

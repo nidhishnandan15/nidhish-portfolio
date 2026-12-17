@@ -1,7 +1,7 @@
 import { arch } from "../arch";
 import type { ProjectRecord } from "../types";
 
-/** Solution architectures — health, life sciences, public infrastructure and deep tech. */
+/** Solution architectures: health, life sciences, public infrastructure and deep tech. */
 export const engHealthPublic: ProjectRecord[] = [
   {
     ref: "ENG-036",
@@ -12,9 +12,9 @@ export const engHealthPublic: ProjectRecord[] = [
     recordClass: "completed",
     industry: "Healthcare",
     period: "2026",
-    role: "Solutions architect — authored design",
+    role: "Solutions architect, authored design",
     problem:
-      "Moving acute care into the home shifts the clinical risk onto a data path. A device battery dies, a patient does not wear the sensor, broadband drops — and the clinical team must know the difference between a patient who is stable and a patient they simply cannot see. Alarm fatigue then kills the programme from the other direction.",
+      "Moving acute care into the home shifts the clinical risk onto a data path. A device battery dies, a patient does not wear the sensor, broadband drops, and the clinical team must know the difference between a patient who is stable and a patient they simply cannot see. Alarm fatigue then kills the programme from the other direction.",
     approach:
       "Treat absence of data as a clinical signal in its own right. Every patient carries an expected observation schedule, and a missed observation escalates on its own path, separate from physiological alerts. Alerting is tiered against the patient's own baseline rather than population thresholds, and the clinical team works a prioritised cohort view instead of an alarm list.",
     phases: [
@@ -104,16 +104,16 @@ export const engHealthPublic: ProjectRecord[] = [
     recordClass: "completed",
     industry: "Life sciences",
     period: "2026",
-    role: "Solutions architect — authored design",
+    role: "Solutions architect, authored design",
     problem:
-      "Decentralised trials widen participation but move data capture away from controlled sites. Regulators still require attributable, legible, contemporaneous, original and accurate records, plus validated systems and a complete audit trail — standards built for a clinic, now applied to a participant's phone.",
+      "Decentralised trials widen participation but move data capture away from controlled sites. Regulators still require attributable, legible, contemporaneous, original and accurate records, plus validated systems and a complete audit trail: standards built for a clinic, now applied to a participant's phone.",
     approach:
-      "Design for inspection from the start. Every data point carries who entered it, when, from what, and whether it was modified — enforced in the platform, not in a procedure. Consent is versioned and re-consent is a controlled event when the protocol amends. The system is built to be validated, with change control and traceability from requirement to test evidence as a product feature rather than a documentation exercise.",
+      "Design for inspection from the start. Every data point carries who entered it, when, from what, and whether it was modified: enforced in the platform, not in a procedure. Consent is versioned and re-consent is a controlled event when the protocol amends. The system is built to be validated, with change control and traceability from requirement to test evidence as a product feature rather than a documentation exercise.",
     phases: [
       {
         name: "Protocol model and validated configuration",
         detail:
-          "Represent the protocol as configuration — visits, assessments, eligibility, randomisation — with versioning and change control so an amendment is a traceable, validated change.",
+          "Represent the protocol as configuration (visits, assessments, eligibility, randomisation) with versioning and change control so an amendment is a traceable, validated change.",
         artefacts: ["Protocol configuration model", "Change control process", "Traceability matrix"],
       },
       {
@@ -198,9 +198,9 @@ export const engHealthPublic: ProjectRecord[] = [
     recordClass: "completed",
     industry: "Life sciences",
     period: "2026",
-    role: "Solutions architect — authored design",
+    role: "Solutions architect, authored design",
     problem:
-      "Genomic data is enormous, expensive to move, and uniquely identifying by nature — you cannot anonymise a genome, only control access to it. Research needs cohort-scale analysis across institutions whose governance will not permit the data to leave their jurisdiction.",
+      "Genomic data is enormous, expensive to move, and uniquely identifying by nature: you cannot anonymise a genome, only control access to it. Research needs cohort-scale analysis across institutions whose governance will not permit the data to leave their jurisdiction.",
     approach:
       "Move the analysis, not the data. Workloads run where the data sits under a federated access model, with approved analysis pipelines and results returned at an aggregation level governed by policy. Consent and data-access-committee decisions are machine-enforced, and every analysis run is reproducible by reference to a pinned pipeline version and dataset snapshot.",
     phases: [
@@ -288,12 +288,12 @@ export const engHealthPublic: ProjectRecord[] = [
     recordClass: "completed",
     industry: "Security",
     period: "2026",
-    role: "Solutions architect — authored design",
+    role: "Solutions architect, authored design",
     featured: true,
     problem:
       "Data captured today can be decrypted later once quantum-capable attacks arrive, so long-lived confidential data is already exposed. Migrating an enterprise's cryptography is harder than it sounds: most organisations cannot list where their cryptography actually is, let alone which algorithms, key sizes and certificate chains are in use.",
     approach:
-      "Inventory first, then make cryptography replaceable. A discovery programme builds a cryptographic bill of materials across code, infrastructure, certificates and third parties. Systems are refactored so algorithms are a configuration decision behind an abstraction, then migrated in risk order — long-lived confidential data first — using hybrid schemes so a failure in a new algorithm does not reduce current security.",
+      "Inventory first, then make cryptography replaceable. A discovery programme builds a cryptographic bill of materials across code, infrastructure, certificates and third parties. Systems are refactored so algorithms are a configuration decision behind an abstraction, then migrated in risk order, long-lived confidential data first, using hybrid schemes so a failure in a new algorithm does not reduce current security.",
     phases: [
       {
         name: "Cryptographic discovery and inventory",
@@ -377,9 +377,9 @@ export const engHealthPublic: ProjectRecord[] = [
     recordClass: "completed",
     industry: "Data collaboration",
     period: "2026",
-    role: "Solutions architect — authored design",
+    role: "Solutions architect, authored design",
     problem:
-      "Organisations want joint analysis — overlap measurement, joint modelling, fraud signals — but neither will hand over raw records, and contractual assurance is not enough when the data is customer personal data. Most clean rooms rely on trusting the operator, which simply moves the problem.",
+      "Organisations want joint analysis (overlap measurement, joint modelling, fraud signals), but neither will hand over raw records, and contractual assurance is not enough when the data is customer personal data. Most clean rooms rely on trusting the operator, which simply moves the problem.",
     approach:
       "Remove the operator from the trust boundary. Analysis runs inside hardware-attested enclaves where each party verifies, before releasing its key, exactly which code will process its data. Permitted queries are pre-agreed and compiled; outputs pass differential privacy and aggregation controls, with a shared budget so repeated querying cannot reconstruct the inputs.",
     phases: [
@@ -473,9 +473,9 @@ export const engHealthPublic: ProjectRecord[] = [
     recordClass: "completed",
     industry: "Industrial & telecoms",
     period: "2026",
-    role: "Solutions architect — authored design",
+    role: "Solutions architect, authored design",
     problem:
-      "Industrial automation needs deterministic latency and guaranteed bandwidth that shared wireless cannot promise, while the applications that consume it — vision inspection, AGV control, AR maintenance — have very different tolerance for delay. Running them all on one private network means a video upload must never be able to delay a safety-relevant control message.",
+      "Industrial automation needs deterministic latency and guaranteed bandwidth that shared wireless cannot promise, while the applications that consume it (vision inspection, AGV control, AR maintenance), have very different tolerance for delay. Running them all on one private network means a video upload must never be able to delay a safety-relevant control message.",
     approach:
       "Treat the network as a contracted resource. Applications declare their requirements and are placed onto network slices with enforced quality of service, and workload placement on edge compute is decided against those same latency budgets. Operations gets one view spanning radio, network and application so a performance problem is diagnosed as a system rather than argued between vendors.",
     phases: [
@@ -563,11 +563,11 @@ export const engHealthPublic: ProjectRecord[] = [
     recordClass: "completed",
     industry: "Government & public services",
     period: "2026",
-    role: "Solutions architect — authored design",
+    role: "Solutions architect, authored design",
     problem:
-      "Public benefit delivery is judged by the people it fails. Digital-first services exclude those without devices, connectivity or documents — frequently the people most entitled to help — while eligibility rules spread across departments mean a citizen tells the same story repeatedly and still gets the wrong answer.",
+      "Public benefit delivery is judged by the people it fails. Digital-first services exclude those without devices, connectivity or documents, frequently the people most entitled to help, while eligibility rules spread across departments mean a citizen tells the same story repeatedly and still gets the wrong answer.",
     approach:
-      "Build the eligibility and payment rails once, and make every channel a client of them — including assisted and paper channels, which are first-class rather than fallbacks. Eligibility rules are versioned and explainable, so a decision can be justified to the citizen and to an appeal. Consent-based data sharing between departments removes the repeated story without creating a surveillance database.",
+      "Build the eligibility and payment rails once, and make every channel a client of them: including assisted and paper channels, which are first-class rather than fallbacks. Eligibility rules are versioned and explainable, so a decision can be justified to the citizen and to an appeal. Consent-based data sharing between departments removes the repeated story without creating a surveillance database.",
     phases: [
       {
         name: "Channel-agnostic service design",
@@ -655,9 +655,9 @@ export const engHealthPublic: ProjectRecord[] = [
     recordClass: "completed",
     industry: "Space & geospatial",
     period: "2026",
-    role: "Solutions architect — authored design",
+    role: "Solutions architect, authored design",
     problem:
-      "Satellite imagery is abundant and almost unusable at scale. Scenes arrive in different projections, resolutions and sensor characteristics; cloud obscures a third of them; and the questions customers actually ask — has this site changed, how much vegetation was lost, is that vessel where it claims — require analysis across time, not a single picture.",
+      "Satellite imagery is abundant and almost unusable at scale. Scenes arrive in different projections, resolutions and sensor characteristics; cloud obscures a third of them; and the questions customers actually ask (has this site changed, how much vegetation was lost, is that vessel where it claims), require analysis across time, not a single picture.",
     approach:
       "Build an analysis-ready data cube rather than an image archive. Scenes are harmonised onto a common grid with cloud masking and sensor normalisation at ingestion, so a time series query is cheap. Change detection runs as pipelines over the cube with results carrying confidence and the evidence scenes, and compute is scoped by area of interest so cost tracks the question rather than the archive.",
     phases: [
