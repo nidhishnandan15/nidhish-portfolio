@@ -14,3 +14,7 @@ coverage/
 /test-results/
 /playwright-report/
 /blob-report/
+
+# Local editor and agent tooling: not part of the project
+AGENTS.md
+.claude/
