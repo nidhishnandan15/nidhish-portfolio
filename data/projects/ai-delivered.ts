@@ -18,7 +18,7 @@ export const aiDelivered: ProjectRecord[] = [
     problem:
       "A client needed inbound leads enriched from three to four external data APIs and written into their ERP, but 'their ERP' meant a schema that differed per deployment, and the integration had to survive customers whose field names, required attributes and validation rules were all their own.",
     approach:
-      "Built the pipeline source-agnostic and schema-driven: the ERP target is described as configuration and the pipeline adapts, rather than the integration being rewritten per customer. The notable part was the method: Claude Code drove every SDLC stage, from BRD and FRD authoring through HLD/LLD architecture, development, automated testing and deployment, with me architecting, reviewing and owning the delivery decisions.",
+      "Built the pipeline source-agnostic and schema-driven: the ERP target is described as configuration and the pipeline adapts, not the integration being rewritten per customer. The notable part was the method: Claude Code drove every SDLC stage, from BRD and FRD authoring through HLD/LLD architecture, development, automated testing and deployment, with me architecting, reviewing and owning the delivery decisions.",
     phases: [
       {
         name: "AI-authored requirements and architecture",
@@ -29,7 +29,7 @@ export const aiDelivered: ProjectRecord[] = [
       {
         name: "Schema-driven integration design",
         detail:
-          "The ERP target is a schema definition, not hard-coded fields. Mapping, validation and required-field rules come from configuration so a new deployment is onboarded by description rather than by code change.",
+          "The ERP target is a schema definition, not hard-coded fields. Mapping, validation and required-field rules come from configuration so a new deployment is onboarded by description, not by code change.",
         artefacts: ["Schema definition format", "Mapping configuration", "Validation rules"],
       },
       {
@@ -87,7 +87,7 @@ export const aiDelivered: ProjectRecord[] = [
     outcomes: [
       "Shipped a live, source-agnostic, schema-driven ERP integration built ground-up with Claude Code managing every SDLC stage.",
       "A new ERP deployment is onboarded through schema configuration rather than code changes.",
-      "One slow or failing data provider degrades enrichment quality rather than stopping the pipeline.",
+      "One slow or failing data provider degrades enrichment quality instead of stopping the pipeline.",
     ],
     risks: [
       {
@@ -96,7 +96,7 @@ export const aiDelivered: ProjectRecord[] = [
       },
       {
         risk: "A client schema change silently breaks writes.",
-        mitigation: "Schema definitions are versioned and validated before use; a mismatch fails loudly at configuration time rather than at write time.",
+        mitigation: "Schema definitions are versioned and validated before use; a mismatch fails loudly at configuration time, not at write time.",
       },
       {
         risk: "External API rate limits stall the pipeline.",
@@ -121,12 +121,12 @@ export const aiDelivered: ProjectRecord[] = [
     problem:
       "Claims turnaround was dominated by queue time rather than work time. Intake arrived in inconsistent formats, adjudication waited on information that was already in the file, dispatch and settlement were manual handoffs, and every delay was visible to the customer.",
     approach:
-      "Built an API-first, event-driven claims platform covering intake, adjudication, dispatch and settlement, with NetSuite integrated through middleware. AI-assisted workflows handle the classification and completeness work that created the queues, while adjudication decisions stay with humans supported by assembled evidence rather than replaced by a model.",
+      "Built an API-first, event-driven claims platform covering intake, adjudication, dispatch and settlement, with NetSuite integrated through middleware. AI-assisted workflows handle the classification and completeness work that created the queues, while adjudication decisions stay with humans supported by assembled evidence, not replaced by a model.",
     phases: [
       {
         name: "Claims lifecycle on an event-driven core",
         detail:
-          "Modelled intake, adjudication, dispatch and settlement as explicit states on an API-first, event-driven architecture, so each stage progresses on events rather than on someone noticing.",
+          "Modelled intake, adjudication, dispatch and settlement as explicit states on an API-first, event-driven architecture, so each stage progresses on events, not on someone noticing.",
         artefacts: ["Claims state model", "Event contracts", "API specification"],
       },
       {
@@ -190,13 +190,13 @@ export const aiDelivered: ProjectRecord[] = [
     integrations: ["NetSuite", "Service dispatch", "Customer communication channels"],
     outcomes: [
       "Claims intake, adjudication, dispatch and settlement delivered on one API-first, event-driven platform.",
-      "AI-assisted workflows cut turnaround by removing the waiting rather than the deciding.",
+      "AI-assisted workflows cut turnaround by removing the waiting instead of the deciding.",
       "NetSuite integrated via middleware so financial state follows the claim automatically.",
     ],
     risks: [
       {
         risk: "AI misclassification sends a claim down the wrong path.",
-        mitigation: "Classification carries confidence; low confidence routes to human triage rather than proceeding, and reclassification is a tracked event.",
+        mitigation: "Classification carries confidence; low confidence routes to human triage instead of proceeding, and reclassification is a tracked event.",
       },
       {
         risk: "Adjudicators over-trust an AI summary.",
@@ -248,7 +248,7 @@ export const aiDelivered: ProjectRecord[] = [
       {
         name: "Delivery governance of the method",
         detail:
-          "Tracked the method in Jira alongside everything else, so its effect on velocity and defect flow was visible rather than anecdotal.",
+          "Tracked the method in Jira alongside everything else, so its effect on velocity and defect flow was visible, not anecdotal.",
         artefacts: ["Jira tracking", "Velocity and defect comparison", "Method guidance for squads"],
       },
     ],
@@ -287,7 +287,7 @@ export const aiDelivered: ProjectRecord[] = [
     outcomes: [
       "Applied Claude Code and OpenAI Codex to accelerate partial development and full delivery management across Barseen, Quotivo and KrylinPro.",
       "Generated requirements, code, test cases and technical documentation to compress timelines and raise quality.",
-      "AI-assisted work tracked in Jira like any other, so the method's effect was measured rather than claimed.",
+      "AI-assisted work tracked in Jira like any other, so the method's effect was measured, not claimed.",
     ],
     risks: [
       {

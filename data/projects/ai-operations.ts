@@ -82,7 +82,7 @@ export const aiOperations: ProjectRecord[] = [
     integrations: ["Authorisation systems", "Transaction event streams", "Customer contact channels", "Case management"],
     outcomes: [
       "Scoring stays inside the authorisation window because the work happens before the transaction arrives.",
-      "Exceeding the latency budget produces a defined decision rather than a timeout.",
+      "Exceeding the latency budget produces a defined decision instead of a timeout.",
       "False-positive impact is monitored per customer segment, not just in aggregate.",
     ],
     risks: [
@@ -106,7 +106,7 @@ export const aiOperations: ProjectRecord[] = [
     problem:
       "Statistically better forecasts frequently fail in practice: planners override them because they cannot see the reasoning, promotions and new products break the history the model depends on, and the forecast is evaluated on accuracy while the business is judged on service level and working capital.",
     approach:
-      "Forecast at the level decisions are made, explain the drivers, and measure what the business measures. Hierarchical forecasting reconciles across product and location so plans add up; promotions and new products are handled explicitly rather than as anomalies; and override tracking shows which overrides improve outcomes, turning planner judgement into a measured input rather than a nuisance.",
+      "Forecast at the level decisions are made, explain the drivers, and measure what the business measures. Hierarchical forecasting reconciles across product and location so plans add up; promotions and new products are handled explicitly, not as anomalies; and override tracking shows which overrides improve outcomes, turning planner judgement into a measured input rather than a nuisance.",
     phases: [
       {
         name: "Hierarchy and reconciliation",
@@ -117,13 +117,13 @@ export const aiOperations: ProjectRecord[] = [
       {
         name: "Driver modelling",
         detail:
-          "Incorporate promotions, pricing, weather, seasonality and events as explicit drivers, with new product forecasting based on attribute similarity rather than absent history.",
+          "Incorporate promotions, pricing, weather, seasonality and events as explicit drivers, with new product forecasting based on attribute similarity, not absent history.",
         artefacts: ["Driver features", "Promotion modelling", "New product cold start"],
       },
       {
         name: "Explanation and override tracking",
         detail:
-          "Show driver contributions per forecast and capture planner overrides with reasons, measuring override value so judgement is evaluated rather than resisted.",
+          "Show driver contributions per forecast and capture planner overrides with reasons, measuring override value so judgement is evaluated, not resisted.",
         artefacts: ["Driver attribution", "Override capture", "Override value measurement"],
       },
       {
@@ -173,10 +173,10 @@ export const aiOperations: ProjectRecord[] = [
     outcomes: [
       "Plans are coherent from SKU to category because reconciliation is part of the method.",
       "Planner overrides are measured, so judgement becomes an evaluated input.",
-      "Safety stock derives from forecast uncertainty rather than a fixed rule.",
+      "Safety stock derives from forecast uncertainty instead of a fixed rule.",
     ],
     risks: [
-      { risk: "Planners override everything and the model adds nothing.", mitigation: "Override value is measured per planner and category, making the conversation evidence-based rather than positional." },
+      { risk: "Planners override everything and the model adds nothing.", mitigation: "Override value is measured per planner and category, making the conversation evidence-based, not positional." },
       { risk: "Promotions break the model.", mitigation: "Promotions are explicit drivers with their own modelling, not treated as outliers to be smoothed." },
       { risk: "Accuracy improves while service level does not.", mitigation: "Business outcomes are the headline metrics; accuracy is reported as a contributing measure." },
     ],
@@ -264,7 +264,7 @@ export const aiOperations: ProjectRecord[] = [
     integrations: ["Sensors and SCADA", "CMMS and ERP", "Parts inventory", "Scheduling systems"],
     outcomes: [
       "Predictions arrive with the lead time maintenance actually needs, or they are not useful and are not sent.",
-      "A prediction becomes a planned work order with parts and crew rather than a notification.",
+      "A prediction becomes a planned work order with parts and crew instead of a notification.",
       "Precision per asset class is published to the teams who act on it.",
     ],
     risks: [
@@ -355,7 +355,7 @@ export const aiOperations: ProjectRecord[] = [
     integrations: ["Line controllers and PLCs", "MES", "Quality management systems"],
     outcomes: [
       "Inference completes within the line's cycle time at the edge.",
-      "Every decision keeps its image, so disputes are settled by looking rather than arguing.",
+      "Every decision keeps its image, so disputes are settled by looking instead of arguing.",
       "Thresholds are set by the relative cost of scrap and escape rather than a default.",
     ],
     risks: [
@@ -379,12 +379,12 @@ export const aiOperations: ProjectRecord[] = [
     problem:
       "Early disease detection saves a crop, but the person standing in the field has a phone with poor connectivity, variable light and a plant that may have two problems at once. A wrong diagnosis leads to the wrong spray, which costs money, wastes chemistry and can make the problem worse.",
     approach:
-      "Run on device, be clear about uncertainty, and connect the answer to an action that is legal where the farmer is. The model handles field conditions rather than laboratory images, returns ranked possibilities with confidence instead of a single verdict, and routes genuinely uncertain cases to an agronomist. Treatment guidance respects regional approval, because the right chemistry in one country is prohibited in another.",
+      "Run on device, be clear about uncertainty, and connect the answer to an action that is legal where the farmer is. The model handles field conditions, not laboratory images, returns ranked possibilities with confidence instead of a single verdict, and routes genuinely uncertain cases to an agronomist. Treatment guidance respects regional approval, because the right chemistry in one country is prohibited in another.",
     phases: [
       {
         name: "Field-condition dataset and model",
         detail:
-          "Train on images taken in real field conditions (variable light, partial occlusion, multiple symptoms), rather than curated laboratory photography.",
+          "Train on images taken in real field conditions (variable light, partial occlusion, multiple symptoms), not curated laboratory photography.",
         artefacts: ["Field dataset strategy", "Augmentation for conditions", "Multi-symptom handling"],
       },
       {
@@ -491,7 +491,7 @@ export const aiOperations: ProjectRecord[] = [
       {
         name: "Timeline and post-incident",
         detail:
-          "Maintain the incident timeline automatically and draft the post-incident review from it, so the record is accurate rather than reconstructed from memory.",
+          "Maintain the incident timeline automatically and draft the post-incident review from it, so the record is accurate, not reconstructed from memory.",
         artefacts: ["Automatic timeline", "Draft post-incident review", "Action tracking"],
       },
     ],
@@ -535,7 +535,7 @@ export const aiOperations: ProjectRecord[] = [
     outcomes: [
       "The situation summary exists before the second responder joins.",
       "Only reversible actions can be executed, and only with approval.",
-      "The post-incident review is drafted from an accurate timeline rather than memory.",
+      "The post-incident review is drafted from an accurate timeline, not memory.",
     ],
     risks: [
       { risk: "An automated action makes the incident worse.", mitigation: "Execution is limited to a reviewed catalogue of reversible actions, each requiring explicit approval with blast radius shown." },

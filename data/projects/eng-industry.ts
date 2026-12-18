@@ -16,7 +16,7 @@ export const engIndustry: ProjectRecord[] = [
     problem:
       "Temperature-sensitive medicine changes hands several times, and each handover is where both the cold chain and the evidence break. Serialisation law requires unit-level traceability for verification at dispensing, while quality requires a continuous temperature record, and the two systems are usually unrelated, so a product can be serially valid and thermally ruined.",
     approach:
-      "Bind the serial number and the thermal record to the same custody event. Every transfer is a signed handover that carries the sensor excursion history for the period the sender held the goods, so accountability is attributable rather than collective. Stability budget is tracked cumulatively: a shipment is not pass/fail per leg but has a remaining mean-kinetic-temperature allowance that each leg consumes.",
+      "Bind the serial number and the thermal record to the same custody event. Every transfer is a signed handover that carries the sensor excursion history for the period the sender held the goods, so accountability is attributable, not collective. Stability budget is tracked cumulatively: a shipment is not pass/fail per leg but has a remaining mean-kinetic-temperature allowance that each leg consumes.",
     phases: [
       {
         name: "Serialisation and identity",
@@ -27,7 +27,7 @@ export const engIndustry: ProjectRecord[] = [
       {
         name: "Custody handover protocol",
         detail:
-          "Signed handover events between custodians carrying the excursion record for that custody period, so disputes resolve against evidence rather than assertion.",
+          "Signed handover events between custodians carrying the excursion record for that custody period, so disputes resolve against evidence, not assertion.",
         artefacts: ["Handover event schema", "Custodian registry", "Dispute procedure"],
       },
       {
@@ -85,11 +85,11 @@ export const engIndustry: ProjectRecord[] = [
     integrations: ["Cold-chain data loggers", "Regulatory verification systems", "Manufacturer and distributor ERP", "Dispenser systems"],
     outcomes: [
       "Thermal accountability is attributable to the custodian who held the goods, not shared across the chain.",
-      "Stability is tracked as a consumed budget rather than independent per-leg pass marks.",
+      "Stability is tracked as a consumed budget, not independent per-leg pass marks.",
       "Serial verification and thermal disposition answer from the same record.",
     ],
     risks: [
-      { risk: "A custodian declines to sign a handover.", mitigation: "Unsigned handovers create an explicit chain gap attributed to that party rather than passing silently." },
+      { risk: "A custodian declines to sign a handover.", mitigation: "Unsigned handovers create an explicit chain gap attributed to that party instead of passing silently." },
       { risk: "Logger data arrives late or incomplete.", mitigation: "The budget engine treats missing data as a worst-case excursion until evidence replaces it." },
       { risk: "Serialisation and quality systems diverge.", mitigation: "One identity spine; disposition and verification read the same record." },
     ],
@@ -177,7 +177,7 @@ export const engIndustry: ProjectRecord[] = [
     integrations: ["AIS providers", "Terminal operating systems", "Pilotage and towage scheduling", "Port authority systems"],
     outcomes: [
       "A consolidated timeline exists without any participant giving up their own system of record.",
-      "Disagreement between participants is visible rather than averaged into a false consensus.",
+      "Disagreement between participants is visible, not averaged into a false consensus.",
       "Fuel and emissions savings are quantified per advisory and attributed to the party that bears the cost.",
     ],
     risks: [
@@ -201,7 +201,7 @@ export const engIndustry: ProjectRecord[] = [
     problem:
       "Yard automation fails at the mixed-traffic boundary. Autonomous tractors can move trailers reliably in isolation, but a real yard has human-driven trucks, pedestrians, weather and a dock schedule that changes hourly. A system that stops every time a human does something unexpected is slower than the manual process it replaced.",
     approach:
-      "Separate task allocation from motion safety. A yard orchestrator assigns moves against dock schedules and trailer state, while a safety layer independent of the orchestrator governs right-of-way in mixed zones with human traffic always holding priority. Degradation is designed: when the orchestrator is unavailable, the yard falls back to a manual mode that is operationally complete rather than a frozen fleet.",
+      "Separate task allocation from motion safety. A yard orchestrator assigns moves against dock schedules and trailer state, while a safety layer independent of the orchestrator governs right-of-way in mixed zones with human traffic always holding priority. Degradation is designed: when the orchestrator is unavailable, the yard falls back to a manual mode that is operationally complete instead of a frozen fleet.",
     phases: [
       {
         name: "Yard digital model and zoning",
@@ -269,10 +269,10 @@ export const engIndustry: ProjectRecord[] = [
     outcomes: [
       "Human traffic always holds priority, enforced by a layer the orchestrator cannot override.",
       "Loss of the orchestrator degrades to a complete manual mode rather than a stopped yard.",
-      "Autonomous and human moves appear in one plan rather than two competing ones.",
+      "Autonomous and human moves appear in one plan instead of two competing ones.",
     ],
     risks: [
-      { risk: "Perception degrades in weather and the fleet halts.", mitigation: "Conservative degradation policy reduces speed and shrinks autonomous zones progressively rather than stopping outright." },
+      { risk: "Perception degrades in weather and the fleet halts.", mitigation: "Conservative degradation policy reduces speed and shrinks autonomous zones progressively instead of stopping outright." },
       { risk: "Orchestrator optimisation creates unsafe congestion.", mitigation: "Zone occupancy limits sit in the safety layer and are not negotiable by the allocator." },
       { risk: "Dock schedule changes invalidate in-flight moves.", mitigation: "Moves are re-planned continuously and a trailer in motion completes to a safe position before reallocation." },
     ],
@@ -364,7 +364,7 @@ export const engIndustry: ProjectRecord[] = [
     ],
     risks: [
       { risk: "The issuing company ceases trading.", mitigation: "Federated resolvers and issuer-independent archival snapshots keep the passport retrievable." },
-      { risk: "Suppliers refuse to declare composition.", mitigation: "Declarations roll up without exposing component source or cost downstream; gaps are attributed rather than hidden." },
+      { risk: "Suppliers refuse to declare composition.", mitigation: "Declarations roll up without exposing component source or cost downstream; gaps are attributed, not hidden." },
       { risk: "Archive formats become unreadable over a product lifetime.", mitigation: "Self-describing formats with schema embedded, plus periodic format migration with integrity verification." },
     ],
     tags: ["Circular economy", "Digital product passport", "Archival", "Regulation", "Supply chain"],
@@ -383,7 +383,7 @@ export const engIndustry: ProjectRecord[] = [
     problem:
       "A fab runs hundreds of process tools from different vendors across different equipment-interface generations. When yield drops on a lot, the question is which tool, which chamber, which recipe and which maintenance event, and answering it requires joining data that lives in tool controllers, the MES and a dozen engineering systems that never agreed on a lot identifier.",
     approach:
-      "Normalise at the equipment boundary and keep genealogy as a first-class graph. An integration layer terminates SECS/GEM and newer interfaces, mapping every tool into one event vocabulary with chamber-level granularity. Wafer genealogy, which wafer saw which chamber under which recipe version, is recorded as a graph so a yield excursion becomes a traversal rather than an investigation.",
+      "Normalise at the equipment boundary and keep genealogy as a first-class graph. An integration layer terminates SECS/GEM and newer interfaces, mapping every tool into one event vocabulary with chamber-level granularity. Wafer genealogy, which wafer saw which chamber under which recipe version, is recorded as a graph so a yield excursion becomes a traversal instead of an investigation.",
     phases: [
       {
         name: "Equipment interface normalisation",
@@ -458,7 +458,7 @@ export const engIndustry: ProjectRecord[] = [
     risks: [
       { risk: "Trace data volume overwhelms storage and query.", mitigation: "Tiered retention; full resolution hot for the investigation window, summarised thereafter, with raw recall on demand." },
       { risk: "A tool reports chamber data inconsistently after a firmware change.", mitigation: "Per-tool conformance tests run against the adapter before firmware is accepted into production." },
-      { risk: "Automated holds stop the line on false positives.", mitigation: "Hold rules are tiered by confidence, with low-confidence signals raising review rather than stopping material." },
+      { risk: "Automated holds stop the line on false positives.", mitigation: "Hold rules are tiered by confidence, with low-confidence signals raising review instead of stopping material." },
     ],
     tags: ["Semiconductors", "MES", "SECS/GEM", "Graph data", "SPC", "Industrial integration"],
   },
@@ -487,7 +487,7 @@ export const engIndustry: ProjectRecord[] = [
       {
         name: "Floor zoning and lease authority",
         detail:
-          "Divide the floor into zones with a single lease authority; a fleet must hold a lease to enter, and deadlock is prevented by ordered acquisition rather than resolved after the fact.",
+          "Divide the floor into zones with a single lease authority; a fleet must hold a lease to enter, and deadlock is prevented by ordered acquisition, not resolved after the fact.",
         artefacts: ["Zone map", "Lease protocol", "Deadlock prevention rules"],
       },
       {
@@ -640,7 +640,7 @@ export const engIndustry: ProjectRecord[] = [
     ],
     integrations: ["External UTM and ATC services", "Weather providers", "Aircraft command and control links", "Regulatory reporting"],
     outcomes: [
-      "The aircraft carries its authorisation, so a lost link triggers a planned contingency rather than an improvised one.",
+      "The aircraft carries its authorisation, so a lost link triggers a planned contingency instead of an improvised one.",
       "One supervisor handles many flights because the system escalates by exception.",
       "Every flight produces regulator-ready evidence as a by-product of operating.",
     ],
@@ -737,7 +737,7 @@ export const engIndustry: ProjectRecord[] = [
       "Zoning improves each season because applied-versus-outcome variance feeds back.",
     ],
     risks: [
-      { risk: "Cloud cover makes satellite indices stale at the decision point.", mitigation: "Freshness is carried per grid cell and the zoning model degrades confidence rather than using stale data silently." },
+      { risk: "Cloud cover makes satellite indices stale at the decision point.", mitigation: "Freshness is carried per grid cell and the zoning model degrades confidence instead of using stale data silently." },
       { risk: "Machinery formats differ by manufacturer.", mitigation: "Prescription export is an adapter layer with per-manufacturer validation before the file reaches a machine." },
       { risk: "Offline edits conflict on sync.", mitigation: "As-applied records are append-only observations rather than edits, so they merge without conflict." },
     ],

@@ -47,10 +47,10 @@ export default function ContactForm() {
         return;
       }
       setState("error");
-      setMessage(data.error ?? "Something went wrong. Email me directly and it will reach me.");
+      setMessage(data.error ?? "Something went wrong at my end.");
     } catch {
       setState("error");
-      setMessage("The message did not send. Email me directly and it will reach me.");
+      setMessage("The message did not send.");
     }
   }
 
@@ -146,7 +146,7 @@ export default function ContactForm() {
           {state === "sending" ? "Sending…" : "Send message"}
         </button>
         <a className="btn" href={mailto}>
-          Use my own email client
+          Email me instead
         </a>
       </div>
     </form>

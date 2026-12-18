@@ -84,11 +84,11 @@ export const aiPlatform: ProjectRecord[] = [
     outcomes: [
       "Agent output enters the same pipeline as human work, with extra checks aimed at how generated code fails.",
       "Throughput is bounded by review capacity, so the factory cannot flood the team.",
-      "Outcome tracking shows which work agents handle reliably rather than assuming all of it.",
+      "Outcome tracking shows which work agents handle reliably instead of assuming all of it.",
     ],
     risks: [
       { risk: "Agents produce more change than the team can review.", mitigation: "Concurrency is governed against measured review capacity, and oversized diffs are rejected at the gate." },
-      { risk: "Generated tests pass while testing nothing.", mitigation: "Test quality assessment, including mutation-style checks, forms part of the gate rather than coverage alone." },
+      { risk: "Generated tests pass while testing nothing.", mitigation: "Test quality assessment, including mutation-style checks, forms part of the gate, not coverage alone." },
       { risk: "An agent reaches beyond its scope.", mitigation: "Isolated workspaces, scoped credentials, declared file boundaries and no production access." },
     ],
     tags: ["Agentic AI", "SDLC automation", "Quality gates", "Governance", "Developer platform"],
@@ -131,7 +131,7 @@ export const aiPlatform: ProjectRecord[] = [
       {
         name: "Evaluation and feedback",
         detail:
-          "A maintained evaluation set covering correctness, citation accuracy and refusal behaviour, with user feedback routed to content owners rather than only to the model.",
+          "A maintained evaluation set covering correctness, citation accuracy and refusal behaviour, with user feedback routed to content owners, not only to the model.",
         artefacts: ["Evaluation suite", "Citation accuracy metric", "Content owner feedback loop"],
       },
     ],
@@ -178,7 +178,7 @@ export const aiPlatform: ProjectRecord[] = [
     outcomes: [
       "The index cannot become a privilege-escalation path, because filtering happens before the model sees anything.",
       "Answers cite the version used and flag when the only match is superseded.",
-      "The system declines rather than inventing when retrieval is insufficient.",
+      "The system declines instead of inventing when retrieval is insufficient.",
     ],
     risks: [
       { risk: "Permission changes leave stale entitlements in the index.", mitigation: "Entitlements are resolved at query time from the identity service, not cached in the index." },
@@ -269,9 +269,9 @@ export const aiPlatform: ProjectRecord[] = [
     ],
     integrations: ["Model providers", "Self-hosted inference", "Identity and access", "Cost and billing systems"],
     outcomes: [
-      "Model choice becomes a central policy decision rather than a constant in a dozen services.",
+      "Model choice becomes a central policy decision instead of a constant in a dozen services.",
       "Spend is attributable to a team and a feature before the invoice arrives.",
-      "A provider outage degrades through failover rather than taking features down.",
+      "A provider outage degrades through failover instead of taking features down.",
     ],
     risks: [
       { risk: "The gateway becomes a single point of failure.", mitigation: "Horizontally scaled and stateless, with a documented direct-provider break-glass path under policy." },
@@ -311,7 +311,7 @@ export const aiPlatform: ProjectRecord[] = [
       {
         name: "Output-side verification",
         detail:
-          "Independent checks on generated responses for disclosure, commitment language, grounding and policy compliance, applied before delivery rather than after.",
+          "Independent checks on generated responses for disclosure, commitment language, grounding and policy compliance, applied before delivery, not after.",
         artefacts: ["Output verifiers", "Grounding check", "Pre-delivery enforcement"],
       },
       {
@@ -362,7 +362,7 @@ export const aiPlatform: ProjectRecord[] = [
     outcomes: [
       "Checks run before a response reaches a customer, not as a retrospective review.",
       "The false-positive rate is measured, so tightening a policy has a visible cost.",
-      "Red-team findings become regression tests rather than one-off reports.",
+      "Red-team findings become regression tests instead of one-off reports.",
     ],
     risks: [
       { risk: "Guardrails block legitimate use and get disabled.", mitigation: "False-positive rate is tracked per policy with severity-based enforcement, so blunt rules are visible and tunable." },
@@ -450,7 +450,7 @@ export const aiPlatform: ProjectRecord[] = [
     integrations: ["Model providers", "CI/CD", "Prompt and configuration management", "Production traffic sampling"],
     outcomes: [
       "A model upgrade is a measured decision against the task that matters, not a vendor announcement.",
-      "Prompt changes are evaluated rather than argued about.",
+      "Prompt changes are evaluated, not argued about.",
       "Quality, cost and latency appear in one comparison.",
     ],
     risks: [
@@ -491,7 +491,7 @@ export const aiPlatform: ProjectRecord[] = [
       {
         name: "Proxy quality signals",
         detail:
-          "Track user corrections, abandonment, escalation and downstream rework as quality proxies where ground truth is delayed, with alerting on trend rather than single events.",
+          "Track user corrections, abandonment, escalation and downstream rework as quality proxies where ground truth is delayed, with alerting on trend, not single events.",
         artefacts: ["Proxy signal catalogue", "Trend alerting", "Ground truth backfill"],
       },
       {
@@ -566,7 +566,7 @@ export const aiPlatform: ProjectRecord[] = [
     problem:
       "Fine-tuned models accumulate as artefacts nobody can account for: trained on a dataset that no longer exists, by someone who has left, with no record of what data went in. When a customer exercises a deletion right, or a regulator asks what the model was trained on, there is no answer.",
     approach:
-      "Treat training data as a governed asset and the model as its derivative. Every dataset version records provenance, consent basis and licence; every model records the exact dataset version, code commit, hyper-parameters and base model. Deletion requests propagate to the models derived from the affected data, with a defined remediation path rather than a shrug.",
+      "Treat training data as a governed asset and the model as its derivative. Every dataset version records provenance, consent basis and licence; every model records the exact dataset version, code commit, hyper-parameters and base model. Deletion requests propagate to the models derived from the affected data, with a defined remediation path instead of a shrug.",
     phases: [
       {
         name: "Dataset governance",
@@ -632,7 +632,7 @@ export const aiPlatform: ProjectRecord[] = [
     ],
     integrations: ["Compute platforms", "Data warehouses", "Model gateway", "Privacy and consent systems"],
     outcomes: [
-      "What a model was trained on is a recorded fact rather than an institutional memory.",
+      "What a model was trained on is a recorded fact instead of an institutional memory.",
       "A deletion request propagates to the models derived from the affected data.",
       "Any model in production can be reproduced from pinned inputs.",
     ],
@@ -663,7 +663,7 @@ export const aiPlatform: ProjectRecord[] = [
       {
         name: "Automated system discovery",
         detail:
-          "Discover AI systems from gateway traffic, deployment metadata, procurement records and third-party contracts rather than relying on teams to register themselves.",
+          "Discover AI systems from gateway traffic, deployment metadata, procurement records and third-party contracts instead of relying on teams to register themselves.",
         artefacts: ["Discovery sources", "AI system inventory", "Third-party register"],
       },
       {
@@ -727,12 +727,12 @@ export const aiPlatform: ProjectRecord[] = [
     integrations: ["Model gateway", "Deployment platforms", "Procurement systems", "Evaluation and observability platforms"],
     outcomes: [
       "The AI inventory comes from infrastructure, so unregistered systems still appear.",
-      "Obligations are derived from classification and linked to evidence rather than tracked in a spreadsheet.",
+      "Obligations are derived from classification and linked to evidence, not tracked in a spreadsheet.",
       "Conformity reporting is assembled from current evidence, not reconstructed annually.",
     ],
     risks: [
       { risk: "Shadow AI usage escapes discovery.", mitigation: "Discovery draws on gateway traffic, network egress and procurement rather than self-registration, and coverage gaps are themselves reported." },
-      { risk: "Classification is disputed internally.", mitigation: "Rationale is recorded against framework criteria and reviewed, so disagreement is about criteria rather than opinion." },
+      { risk: "Classification is disputed internally.", mitigation: "Rationale is recorded against framework criteria and reviewed, so disagreement is about criteria, not opinion." },
       { risk: "Evidence becomes stale as systems change.", mitigation: "Evidence is linked to live sources where possible, with staleness surfaced in the gap register." },
     ],
     tags: ["AI governance", "EU AI Act", "Risk classification", "Conformity", "Evidence"],

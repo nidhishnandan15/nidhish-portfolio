@@ -106,7 +106,7 @@ export const aiExperience: ProjectRecord[] = [
     problem:
       "Serving customers in their own language is commercially obvious and operationally hard. Machine translation handles general text well and fails precisely where it matters: product terminology, legal wording, and the sentence where a mistranslation becomes a commitment the business did not make.",
     approach:
-      "Control the vocabulary and protect the sentences that carry risk. A maintained terminology base and translation memory keep product and legal language consistent, while legally significant content is served from human-approved translations rather than generated. Quality is estimated per segment so low-confidence output routes to review rather than reaching a customer.",
+      "Control the vocabulary and protect the sentences that carry risk. A maintained terminology base and translation memory keep product and legal language consistent, while legally significant content is served from human-approved translations, not generated. Quality is estimated per segment so low-confidence output routes to review instead of reaching a customer.",
     phases: [
       {
         name: "Terminology and memory",
@@ -197,7 +197,7 @@ export const aiExperience: ProjectRecord[] = [
     problem:
       "Recommendation systems narrow quickly: they learn what a person clicked and show more of it, which looks good on click-through and erodes discovery and long-term value. They also depend on behavioural data that privacy regulation and platform changes increasingly restrict.",
     approach:
-      "Optimise for the outcome the business actually wants and work with less data. Content and context signals carry cold start so a useful experience does not require a behavioural history; exploration is deliberate and budgeted rather than accidental; and business rules (margin, availability, editorial, compliance), are applied as constraints rather than being learned implicitly by the model.",
+      "Optimise for the outcome the business actually wants and work with less data. Content and context signals carry cold start so a useful experience does not require a behavioural history; exploration is deliberate and budgeted, not accidental; and business rules (margin, availability, editorial, compliance), are applied as constraints instead of being learned implicitly by the model.",
     phases: [
       {
         name: "Objective and constraint definition",
@@ -268,7 +268,7 @@ export const aiExperience: ProjectRecord[] = [
     ],
     risks: [
       { risk: "Click-through improves while long-term value falls.", mitigation: "Experiments are evaluated on long-horizon retention and value metrics, with click-through treated as a diagnostic." },
-      { risk: "Loss of behavioural data degrades the system sharply.", mitigation: "Content and context signals carry the experience, so behavioural data improves rather than enables it." },
+      { risk: "Loss of behavioural data degrades the system sharply.", mitigation: "Content and context signals carry the experience, so behavioural data improves, not enables it." },
       { risk: "Recommendations become narrow and repetitive.", mitigation: "Explicit diversity controls and exploration budget, monitored as first-class metrics." },
     ],
     tags: ["Recommendation", "Personalisation", "Privacy", "Experimentation", "Ranking"],
@@ -304,7 +304,7 @@ export const aiExperience: ProjectRecord[] = [
       {
         name: "Constrained optimisation",
         detail:
-          "Optimise within the guardrails rather than clipping afterwards, so the recommended price is always policy-compliant by construction.",
+          "Optimise within the guardrails instead of clipping afterwards, so the recommended price is always policy-compliant by construction.",
         artefacts: ["Constrained optimiser", "Objective definition", "Compliance by construction"],
       },
       {
@@ -377,7 +377,7 @@ export const aiExperience: ProjectRecord[] = [
     problem:
       "Teams need realistic data to build and test with, and production data in a development environment is a breach waiting to happen. Naive anonymisation preserves re-identification risk, while poor-quality synthetic data produces systems that work in testing and fail on real inputs.",
     approach:
-      "Treat utility and privacy as two measured properties, not one claim. Generators preserve the distributions and referential relationships that make data useful, while privacy is quantified through membership inference and attribute disclosure testing. Every dataset ships with both scores, so a team can see what they are getting rather than trusting a label.",
+      "Treat utility and privacy as two measured properties, not one claim. Generators preserve the distributions and referential relationships that make data useful, while privacy is quantified through membership inference and attribute disclosure testing. Every dataset ships with both scores, so a team can see what they are getting instead of trusting a label.",
     phases: [
       {
         name: "Source profiling and schema",
@@ -394,7 +394,7 @@ export const aiExperience: ProjectRecord[] = [
       {
         name: "Privacy measurement",
         detail:
-          "Test membership inference and attribute disclosure risk, with differential privacy applied where guarantees are required rather than claimed.",
+          "Test membership inference and attribute disclosure risk, with differential privacy applied where guarantees are required, not claimed.",
         artefacts: ["Privacy test suite", "Risk scores", "Differential privacy options"],
       },
       {
@@ -480,7 +480,7 @@ export const aiExperience: ProjectRecord[] = [
       {
         name: "Harmonisation and site readiness",
         detail:
-          "Harmonise schemas and clinical coding across sites, assess data quality, and characterise distribution differences before training rather than discovering them in results.",
+          "Harmonise schemas and clinical coding across sites, assess data quality, and characterise distribution differences before training instead of discovering them in results.",
         artefacts: ["Schema harmonisation", "Quality assessment", "Distribution characterisation"],
       },
       {
@@ -556,9 +556,9 @@ export const aiExperience: ProjectRecord[] = [
     period: "2026",
     role: "Solutions architect, authored design",
     problem:
-      "Many enterprise questions are relational rather than textual, which suppliers sit behind our top ten products, which systems would a given outage affect, which customers are exposed to a changed regulation. Retrieval over documents cannot answer these, and the underlying facts are scattered across systems that model the same entity differently.",
+      "Many enterprise questions are relational, not textual, which suppliers sit behind our top ten products, which systems would a given outage affect, which customers are exposed to a changed regulation. Retrieval over documents cannot answer these, and the underlying facts are scattered across systems that model the same entity differently.",
     approach:
-      "Build the graph from the systems of record and let the model translate questions into queries rather than invent answers. Entity resolution produces a maintained graph with provenance on every edge; natural language questions compile to graph queries that execute deterministically; and results come back with the path that produced them, so an answer can be inspected rather than believed.",
+      "Build the graph from the systems of record and let the model translate questions into queries rather than invent answers. Entity resolution produces a maintained graph with provenance on every edge; natural language questions compile to graph queries that execute deterministically; and results come back with the path that produced them, so an answer can be inspected, not believed.",
     phases: [
       {
         name: "Ontology and entity resolution",
@@ -569,7 +569,7 @@ export const aiExperience: ProjectRecord[] = [
       {
         name: "Graph construction and maintenance",
         detail:
-          "Build and continuously update the graph from systems of record via change data capture, with conflicting assertions represented rather than silently resolved.",
+          "Build and continuously update the graph from systems of record via change data capture, with conflicting assertions represented, not silently resolved.",
         artefacts: ["Ingestion pipelines", "CDC updates", "Conflict representation"],
       },
       {
@@ -581,7 +581,7 @@ export const aiExperience: ProjectRecord[] = [
       {
         name: "Explained results and feedback",
         detail:
-          "Return results with the traversal path and source provenance, and route corrections to the owning system rather than patching the graph.",
+          "Return results with the traversal path and source provenance, and route corrections to the owning system instead of patching the graph.",
         artefacts: ["Path explanation", "Provenance display", "Correction routing"],
       },
     ],
@@ -626,7 +626,7 @@ export const aiExperience: ProjectRecord[] = [
       "Corrections go to the owning system, so the graph does not drift from reality.",
     ],
     risks: [
-      { risk: "Entity resolution merges distinct entities.", mitigation: "Confidence and provenance on every link, with low-confidence merges surfaced rather than applied silently." },
+      { risk: "Entity resolution merges distinct entities.", mitigation: "Confidence and provenance on every link, with low-confidence merges surfaced, not applied silently." },
       { risk: "Query compilation produces a valid but wrong query.", mitigation: "Compiled queries are validated against the schema and shown with the answer, so an analyst can check the question was understood." },
       { risk: "The graph becomes a stale second copy.", mitigation: "Continuous CDC updates from systems of record, with freshness per source visible in results." },
     ],

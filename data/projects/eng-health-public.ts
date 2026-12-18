@@ -84,8 +84,8 @@ export const engHealthPublic: ProjectRecord[] = [
     integrations: ["Home medical and consumer devices", "EHR systems", "Emergency response dispatch"],
     outcomes: [
       "A patient the team cannot see is treated as a risk, not as a quiet patient.",
-      "Alerting tuned to each patient's own baseline rather than a population threshold.",
-      "Clinicians work a prioritised cohort rather than an alarm queue.",
+      "Alerting tuned to each patient's own baseline instead of a population threshold.",
+      "Clinicians work a prioritised cohort instead of an alarm queue.",
     ],
     risks: [
       { risk: "Alarm fatigue causes real deterioration to be missed.", mitigation: "Tiered, baseline-relative alerting with measured precision, and suppression rules that are themselves audited." },
@@ -219,7 +219,7 @@ export const engHealthPublic: ProjectRecord[] = [
       {
         name: "Federated analysis execution",
         detail:
-          "Approved pipelines execute inside each data custodian's boundary, returning results at a governed aggregation level rather than moving records.",
+          "Approved pipelines execute inside each data custodian's boundary, returning results at a governed aggregation level instead of moving records.",
         artefacts: ["Federated execution model", "Pipeline approval process", "Aggregation thresholds"],
       },
       {
@@ -268,7 +268,7 @@ export const engHealthPublic: ProjectRecord[] = [
     integrations: ["Institutional data custodians", "Sequencing pipelines", "Reference databases", "Identity federation"],
     outcomes: [
       "Cohort-scale analysis runs without genomic data crossing a jurisdictional boundary.",
-      "Consent and committee decisions are enforced by the platform rather than by policy documents.",
+      "Consent and committee decisions are enforced by the platform, not by policy documents.",
       "Any published result can be regenerated from pinned pipeline and dataset references.",
     ],
     risks: [
@@ -361,7 +361,7 @@ export const engHealthPublic: ProjectRecord[] = [
       "Hybrid schemes mean adopting a new algorithm never reduces current security.",
     ],
     risks: [
-      { risk: "Shadow cryptography is missed by discovery.", mitigation: "Continuous conformance monitoring compares deployed cryptography against the CBOM and reports drift rather than assuming completeness." },
+      { risk: "Shadow cryptography is missed by discovery.", mitigation: "Continuous conformance monitoring compares deployed cryptography against the CBOM and reports drift instead of assuming completeness." },
       { risk: "New algorithms prove weak.", mitigation: "Hybrid schemes retain classical security; the abstraction layer allows replacement without re-engineering." },
       { risk: "Third parties do not migrate in step.", mitigation: "Supplier assurance tracked in the CBOM, with interoperability matrices driving sequencing." },
     ],
@@ -392,7 +392,7 @@ export const engHealthPublic: ProjectRecord[] = [
       {
         name: "Agreed query surface",
         detail:
-          "Queries are pre-agreed, reviewed and compiled artefacts rather than free-form SQL, so what runs is what both parties approved.",
+          "Queries are pre-agreed, reviewed and compiled artefacts, not free-form SQL, so what runs is what both parties approved.",
         artefacts: ["Query approval process", "Compiled query artefacts", "Review record"],
       },
       {
@@ -542,8 +542,8 @@ export const engHealthPublic: ProjectRecord[] = [
     ],
     integrations: ["Industrial control systems", "AGV and robot fleets", "Vision systems", "Enterprise IT networks"],
     outcomes: [
-      "A video upload cannot delay a control message, because slices enforce it rather than policy requesting it.",
-      "Workloads sit where their latency budget allows rather than where it was convenient to deploy them.",
+      "A video upload cannot delay a control message, because slices enforce it, not policy requesting it.",
+      "Workloads sit where their latency budget allows, not where it was convenient to deploy them.",
       "Performance problems are diagnosed across radio, network and application in one view.",
     ],
     risks: [
@@ -636,7 +636,7 @@ export const engHealthPublic: ProjectRecord[] = [
     outcomes: [
       "Entitlement does not depend on which channel a person can use.",
       "Every decision carries reasons and can be reproduced against the rules in force at the time.",
-      "Cross-department data sharing is consented and purpose-bound rather than pooled.",
+      "Cross-department data sharing is consented and purpose-bound, not pooled.",
     ],
     risks: [
       { risk: "Digital-first design excludes the most vulnerable.", mitigation: "Assisted and paper channels consume the same service definition and are held to the same entitlement outcomes, measured explicitly." },
@@ -659,7 +659,7 @@ export const engHealthPublic: ProjectRecord[] = [
     problem:
       "Satellite imagery is abundant and almost unusable at scale. Scenes arrive in different projections, resolutions and sensor characteristics; cloud obscures a third of them; and the questions customers actually ask (has this site changed, how much vegetation was lost, is that vessel where it claims), require analysis across time, not a single picture.",
     approach:
-      "Build an analysis-ready data cube rather than an image archive. Scenes are harmonised onto a common grid with cloud masking and sensor normalisation at ingestion, so a time series query is cheap. Change detection runs as pipelines over the cube with results carrying confidence and the evidence scenes, and compute is scoped by area of interest so cost tracks the question rather than the archive.",
+      "Build an analysis-ready data cube instead of an image archive. Scenes are harmonised onto a common grid with cloud masking and sensor normalisation at ingestion, so a time series query is cheap. Change detection runs as pipelines over the cube with results carrying confidence and the evidence scenes, and compute is scoped by area of interest so cost tracks the question rather than the archive.",
     phases: [
       {
         name: "Ingestion and harmonisation",
@@ -670,7 +670,7 @@ export const engHealthPublic: ProjectRecord[] = [
       {
         name: "Analysis-ready data cube",
         detail:
-          "Store harmonised observations as a queryable cube so a time series for an area of interest is a direct read rather than a scene-by-scene assembly.",
+          "Store harmonised observations as a queryable cube so a time series for an area of interest is a direct read instead of a scene-by-scene assembly.",
         artefacts: ["Data cube design", "Spatio-temporal indexing", "Tiering and cost model"],
       },
       {
@@ -728,7 +728,7 @@ export const engHealthPublic: ProjectRecord[] = [
     ],
     integrations: ["Satellite imagery providers", "Tasking services", "Customer GIS systems", "Alerting channels"],
     outcomes: [
-      "A time series query over an area of interest is a direct read rather than an assembly job.",
+      "A time series query over an area of interest is a direct read instead of an assembly job.",
       "Every change result cites the scenes that evidence it, with a confidence score.",
       "Compute cost is attributable to the question that caused it.",
     ],

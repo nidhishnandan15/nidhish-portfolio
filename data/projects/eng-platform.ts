@@ -15,9 +15,9 @@ export const engPlatform: ProjectRecord[] = [
     role: "Solutions architect, authored design",
     featured: true,
     problem:
-      "As an organisation grows, every team rebuilds the same pipeline, infrastructure and observability setup slightly differently. Security and compliance respond with review gates, which slows everyone down without making anything safer, because the controls live in a checklist rather than in the path to production.",
+      "As an organisation grows, every team rebuilds the same pipeline, infrastructure and observability setup slightly differently. Security and compliance respond with review gates, which slows everyone down without making anything safer, because the controls live in a checklist, not in the path to production.",
     approach:
-      "Build golden paths that are genuinely faster than doing it yourself, and put the controls inside them. A service template provisions pipeline, infrastructure, secrets, observability and security scanning from one declaration; policy-as-code enforces the standards at build and deploy rather than at a meeting. Teams can leave the path, but then they own the obligations explicitly rather than invisibly.",
+      "Build golden paths that are genuinely faster than doing it yourself, and put the controls inside them. A service template provisions pipeline, infrastructure, secrets, observability and security scanning from one declaration; policy-as-code enforces the standards at build and deploy, not at a meeting. Teams can leave the path, but then they own the obligations explicitly rather than invisibly.",
     phases: [
       {
         name: "Service declaration and golden paths",
@@ -28,7 +28,7 @@ export const engPlatform: ProjectRecord[] = [
       {
         name: "Policy as code",
         detail:
-          "Security, compliance and architectural standards expressed as executable policy evaluated in the pipeline and at admission, with clear remediation guidance rather than a refusal.",
+          "Security, compliance and architectural standards expressed as executable policy evaluated in the pipeline and at admission, with clear remediation guidance instead of a refusal.",
         artefacts: ["Policy set", "Admission control", "Remediation guidance"],
       },
       {
@@ -85,7 +85,7 @@ export const engPlatform: ProjectRecord[] = [
     integrations: ["Cloud providers", "CI/CD systems", "Secret management", "Identity and access", "Observability stack"],
     outcomes: [
       "The compliant path is the fastest path, so adoption does not depend on enforcement.",
-      "Standards are executable policy rather than review meetings.",
+      "Standards are executable policy, not review meetings.",
       "Leaving the golden path is a recorded, time-bound decision with named owners.",
     ],
     risks: [
@@ -109,7 +109,7 @@ export const engPlatform: ProjectRecord[] = [
     problem:
       "Central data teams become a queue: they do not know the domains well enough to model them, and the domains cannot self-serve. Decentralising without standards produces the opposite failure: hundreds of incompatible datasets that cannot be joined and nobody is accountable for.",
     approach:
-      "Domains own data products with contracts. A data product publishes a versioned schema, declared quality guarantees and an owner, and the platform enforces those guarantees rather than trusting them. Streaming and batch share one storage and table format so a product is consumable either way, and global governance covers interoperability (identifiers, privacy classification, lineage), rather than modelling decisions.",
+      "Domains own data products with contracts. A data product publishes a versioned schema, declared quality guarantees and an owner, and the platform enforces those guarantees instead of trusting them. Streaming and batch share one storage and table format so a product is consumable either way, and global governance covers interoperability (identifiers, privacy classification, lineage), not modelling decisions.",
     phases: [
       {
         name: "Data product contract and ownership",
@@ -182,7 +182,7 @@ export const engPlatform: ProjectRecord[] = [
     ],
     risks: [
       { risk: "Decentralisation produces incompatible products.", mitigation: "Global governance covers identifiers, classification and lineage, which is what interoperability actually requires." },
-      { risk: "Quality guarantees are declared but not met.", mitigation: "Contracts are enforced continuously, with breaches visible to consumers and the owner rather than discovered downstream." },
+      { risk: "Quality guarantees are declared but not met.", mitigation: "Contracts are enforced continuously, with breaches visible to consumers and the owner, not discovered downstream." },
       { risk: "Domain teams lack data engineering capability.", mitigation: "Platform provides templates and self-service pipelines so publishing a product does not require a specialist team." },
     ],
     tags: ["Data mesh", "Lakehouse", "Data contracts", "CDC", "Governance"],
@@ -201,7 +201,7 @@ export const engPlatform: ProjectRecord[] = [
     problem:
       "The corporate network still grants implicit trust: being inside it means reaching almost everything. Replacing that with per-request authorisation is straightforward for modern applications and extremely difficult for the legacy estate that cannot be changed, which is usually where the most sensitive data lives.",
     approach:
-      "Move the trust decision to an enforcement point in front of every application, so legacy systems gain identity-aware access without modification. Decisions combine identity, device posture, context and sensitivity, and they are continuous rather than at login. Migration runs application by application with the network perimeter shrinking behind it, not removed in advance.",
+      "Move the trust decision to an enforcement point in front of every application, so legacy systems gain identity-aware access without modification. Decisions combine identity, device posture, context and sensitivity, and they are continuous, not at login. Migration runs application by application with the network perimeter shrinking behind it, not removed in advance.",
     phases: [
       {
         name: "Inventory and access mapping",
@@ -269,12 +269,12 @@ export const engPlatform: ProjectRecord[] = [
     outcomes: [
       "Legacy applications gain per-request authorisation without being modified.",
       "Access decisions continue during a session rather than ending at login.",
-      "The network perimeter shrinks behind completed migrations rather than ahead of them.",
+      "The network perimeter shrinks behind completed migrations, not ahead of them.",
     ],
     risks: [
       { risk: "Enforcement breaks a critical legacy application.", mitigation: "Monitor-then-enforce per application, with observed traffic validated against policy before denial is switched on." },
       { risk: "The enforcement layer becomes a single point of failure.", mitigation: "Distributed enforcement with cached decisions and a defined fail posture agreed per application sensitivity." },
-      { risk: "Policy sprawl makes access unreviewable.", mitigation: "Policies are expressed against sensitivity classes and roles rather than per application, keeping the set reviewable." },
+      { risk: "Policy sprawl makes access unreviewable.", mitigation: "Policies are expressed against sensitivity classes and roles, not per application, keeping the set reviewable." },
     ],
     tags: ["Zero trust", "Security architecture", "Legacy integration", "Access control", "Migration"],
   },
@@ -404,7 +404,7 @@ export const engPlatform: ProjectRecord[] = [
       {
         name: "Consent and preference enforcement",
         detail:
-          "Consent and channel preferences evaluated at the moment of activation across every channel, with suppression applied centrally rather than per tool.",
+          "Consent and channel preferences evaluated at the moment of activation across every channel, with suppression applied centrally, not per tool.",
         artefacts: ["Consent model", "Activation-time evaluation", "Central suppression"],
       },
       {
@@ -454,7 +454,7 @@ export const engPlatform: ProjectRecord[] = [
     ],
     integrations: ["Web and app event streams", "CRM and transaction systems", "Email, push, advertising and on-site channels"],
     outcomes: [
-      "Decisions use a profile measured in seconds rather than hours.",
+      "Decisions use a profile measured in seconds, not hours.",
       "A probabilistic match is never mistaken for a confirmed one.",
       "Every message can be explained by the profile version and consent state that produced it.",
     ],
@@ -502,7 +502,7 @@ export const engPlatform: ProjectRecord[] = [
       {
         name: "Remote expert and knowledge feedback",
         detail:
-          "Opportunistic remote expert sessions with shared spatial context, and field feedback that improves procedures rather than being lost in a report.",
+          "Opportunistic remote expert sessions with shared spatial context, and field feedback that improves procedures instead of being lost in a report.",
         artefacts: ["Remote session design", "Bandwidth adaptation", "Procedure feedback loop"],
       },
     ],
@@ -547,7 +547,7 @@ export const engPlatform: ProjectRecord[] = [
     outcomes: [
       "Guidance works at sites with no connectivity, because the procedure is already on the device.",
       "Safety gates require explicit confirmation and produce evidence as a by-product.",
-      "Field feedback improves the procedure rather than disappearing into a visit report.",
+      "Field feedback improves the procedure instead of disappearing into a visit report.",
     ],
     risks: [
       { risk: "Recognition fails on an unexpected equipment variant.", mitigation: "Marker fallback and a manual step-selection path, with unrecognised variants reported to extend the library." },
@@ -639,7 +639,7 @@ export const engPlatform: ProjectRecord[] = [
     outcomes: [
       "Coverage does not depend on teams remembering to instrument their services.",
       "Cost and performance are in one model, so an expensive service can be explained.",
-      "Recommendations name the engineering change rather than suggesting generic rightsizing.",
+      "Recommendations name the engineering change instead of suggesting generic rightsizing.",
     ],
     risks: [
       { risk: "Kernel-level collection adds unacceptable overhead.", mitigation: "An explicit overhead budget with sampling and automatic back-off under load." },

@@ -20,7 +20,7 @@ export const engEnergy: ProjectRecord[] = [
     problem:
       "A charge point operator's reputation is set by the worst charger a driver meets. Hardware comes from a dozen vendors with uneven OCPP support, sites sit behind poor connectivity, and a charger that reports 'available' while refusing to start a session is worse than one that reports a fault. Meanwhile the business needs roaming settlement, demand-charge management and a tariff engine that can change per site, per hour.",
     approach:
-      "The platform treats the charger as an unreliable remote device, not a trusted service. An OCPP gateway terminates vendor sessions and normalises them into one internal device model, so vendor quirks are absorbed at the edge. Session state is event-sourced because the money depends on reconstructing exactly what happened during a 40-minute charge that dropped connection twice. Smart charging runs as a control loop against site power limits, and roaming settlement is a reconciliation engine rather than a trust relationship.",
+      "The platform treats the charger as an unreliable remote device, not a trusted service. An OCPP gateway terminates vendor sessions and normalises them into one internal device model, so vendor quirks are absorbed at the edge. Session state is event-sourced because the money depends on reconstructing exactly what happened during a 40-minute charge that dropped connection twice. Smart charging runs as a control loop against site power limits, and roaming settlement is a reconciliation engine instead of a trust relationship.",
     phases: [
       {
         name: "Device abstraction and OCPP gateway",
@@ -43,7 +43,7 @@ export const engEnergy: ProjectRecord[] = [
       {
         name: "Roaming, settlement and field operations",
         detail:
-          "OCPI roaming with partner networks, settlement reconciliation against our own ledger, and a field-operations queue that ranks faults by revenue and driver impact rather than by arrival order.",
+          "OCPI roaming with partner networks, settlement reconciliation against our own ledger, and a field-operations queue that ranks faults by revenue and driver impact, not by arrival order.",
         artefacts: ["OCPI integration", "Settlement reconciliation", "Fault triage ranking"],
       },
     ],
@@ -92,7 +92,7 @@ export const engEnergy: ProjectRecord[] = [
     ],
     integrations: ["Roaming partners via OCPI", "Payment providers", "Distribution network operator signals", "Vendor firmware management"],
     outcomes: [
-      "A disputed charging session can be reconstructed event by event rather than estimated.",
+      "A disputed charging session can be reconstructed event by event, not estimated.",
       "Vendor hardware differences are absorbed at the gateway, so onboarding a new charger model does not change core services.",
       "Site power limits are respected automatically, with a safe static profile when connectivity drops.",
     ],
@@ -131,7 +131,7 @@ export const engEnergy: ProjectRecord[] = [
       {
         name: "Asset onboarding and telemetry normalisation",
         detail:
-          "One internal asset model across battery, heat pump, EV charger and controllable load, fed by vendor cloud APIs and local gateways, with availability derived from observed behaviour rather than nameplate rating.",
+          "One internal asset model across battery, heat pump, EV charger and controllable load, fed by vendor cloud APIs and local gateways, with availability derived from observed behaviour, not nameplate rating.",
         artefacts: ["Asset model", "Vendor adapter set", "Availability derivation"],
       },
       {
@@ -196,7 +196,7 @@ export const engEnergy: ProjectRecord[] = [
     ],
     integrations: ["Flexibility and balancing markets", "DSO/TSO dispatch signals", "DER vendor cloud APIs", "Metering data"],
     outcomes: [
-      "Committed volume is bounded by measured confidence, so penalty exposure is a chosen number rather than a surprise.",
+      "Committed volume is bounded by measured confidence, so penalty exposure is a chosen number instead of a surprise.",
       "Consumer override never fights the platform: it is an input to the forecast.",
       "Settlement evidence is captured during delivery rather than reconstructed afterwards.",
     ],
@@ -230,7 +230,7 @@ export const engEnergy: ProjectRecord[] = [
     problem:
       "Digital battery passport rules require a verifiable record of material origin, carbon footprint, state of health and end-of-life handling: across a supply chain where each participant considers their own data commercially sensitive and none of them trusts a shared database owned by another.",
     approach:
-      "Hold claims, not raw data. Each participant publishes signed, scoped attestations about the batteries they handled; the passport is an assembled view of those attestations, and selective disclosure lets a regulator see what it is entitled to without exposing a supplier's cost structure to a competitor. State of health is a continuously updated attestation from telemetry rather than a certificate issued once at manufacture.",
+      "Hold claims, not raw data. Each participant publishes signed, scoped attestations about the batteries they handled; the passport is an assembled view of those attestations, and selective disclosure lets a regulator see what it is entitled to without exposing a supplier's cost structure to a competitor. State of health is a continuously updated attestation from telemetry instead of a certificate issued once at manufacture.",
     phases: [
       {
         name: "Identity and claim model",
@@ -247,7 +247,7 @@ export const engEnergy: ProjectRecord[] = [
       {
         name: "In-life telemetry and state of health",
         detail:
-          "Battery management telemetry feeds a state-of-health model that publishes periodic attestations, giving a second-life buyer evidence rather than an assertion.",
+          "Battery management telemetry feeds a state-of-health model that publishes periodic attestations, giving a second-life buyer evidence instead of an assertion.",
         artefacts: ["Telemetry ingestion", "SoH model", "Periodic attestation job"],
       },
       {
@@ -304,7 +304,7 @@ export const engEnergy: ProjectRecord[] = [
     risks: [
       {
         risk: "A participant refuses to publish claims and breaks the chain.",
-        mitigation: "The passport renders partial provenance explicitly as a gap attributed to an issuer, rather than silently omitting it.",
+        mitigation: "The passport renders partial provenance explicitly as a gap attributed to an issuer, not silently omitting it.",
       },
       {
         risk: "Two issuers assert conflicting facts about the same pack.",
@@ -322,7 +322,7 @@ export const engEnergy: ProjectRecord[] = [
     ref: "ENG-015",
     slug: "carbon-mrv-esg-disclosure",
     title: "Carbon MRV and ESG disclosure platform",
-    tagline: "Sustainability numbers that survive an auditor rather than a slide review.",
+    tagline: "Sustainability numbers that survive an auditor instead of a slide review.",
     practice: "engineering",
     recordClass: "completed",
     industry: "Climate & compliance",
@@ -405,12 +405,12 @@ export const engEnergy: ProjectRecord[] = [
     outcomes: [
       "Any published figure traces to a source document, a factor version and a calculation method.",
       "A revised emission factor triggers a replay, not a rebuild, with prior publications preserved.",
-      "Data quality is disclosed alongside the number rather than hidden behind it.",
+      "Data quality is disclosed alongside the number, not hidden behind it.",
     ],
     risks: [
       {
         risk: "Scope 3 is dominated by low-quality spend-based estimates.",
-        mitigation: "A graded fallback hierarchy makes quality explicit per line, and the report shows the mix rather than a single undifferentiated total.",
+        mitigation: "A graded fallback hierarchy makes quality explicit per line, and the report shows the mix instead of a single undifferentiated total.",
       },
       {
         risk: "Restating a published figure damages credibility.",
@@ -504,7 +504,7 @@ export const engEnergy: ProjectRecord[] = [
     ],
     integrations: ["Plant SCADA", "Day-ahead and intraday power markets", "Guarantee-of-origin registries", "Offtaker systems"],
     outcomes: [
-      "Production schedules account for stack degradation as a cost rather than ignoring it until replacement.",
+      "Production schedules account for stack degradation as a cost instead of ignoring it until replacement.",
       "Hourly renewable matching evidence exists at the moment of production, not reconstructed at certification.",
       "Offtake obligations are visible to the optimiser, so commercial commitments constrain the schedule directly.",
     ],
@@ -538,7 +538,7 @@ export const engEnergy: ProjectRecord[] = [
     problem:
       "An offshore turbine fault costs lost generation plus a vessel day, and vessel days are only available when the sea state allows. Planners juggle weather forecasts, vessel availability, technician certifications, spare parts and permit-to-work rules: usually in a spreadsheet, usually the night before, usually wrong by morning.",
     approach:
-      "Make the schedule a continuously re-solved plan rather than a document. Work orders carry their real constraints (required certifications, parts, access method, weather limits), and a scheduler re-optimises as forecasts update, ranking interventions by lost-generation value. Technician safety constraints such as permit-to-work and certification validity are hard constraints the optimiser cannot trade away.",
+      "Make the schedule a continuously re-solved plan instead of a document. Work orders carry their real constraints (required certifications, parts, access method, weather limits), and a scheduler re-optimises as forecasts update, ranking interventions by lost-generation value. Technician safety constraints such as permit-to-work and certification validity are hard constraints the optimiser cannot trade away.",
     phases: [
       {
         name: "Asset, fault and work-order model",
@@ -638,7 +638,7 @@ export const engEnergy: ProjectRecord[] = [
     problem:
       "Utilities lose a large share of treated water before it reaches a customer, and most of it leaks quietly from places nobody is looking. Detection relies on pressure anomalies in a network with sparse sensors, old assets and no reliable as-built map, while regulators increasingly set binding leakage targets.",
     approach:
-      "Treat the network as a graph with district metered areas as the unit of accounting. Night-flow analysis per district localises loss, acoustic and pressure sensors narrow it, and a hydraulic model constrained by observed data proposes the likely segment. Field confirmation feeds back into the model so localisation improves with every dig rather than resetting.",
+      "Treat the network as a graph with district metered areas as the unit of accounting. Night-flow analysis per district localises loss, acoustic and pressure sensors narrow it, and a hydraulic model constrained by observed data proposes the likely segment. Field confirmation feeds back into the model so localisation improves with every dig instead of resetting.",
     phases: [
       {
         name: "Network graph and district metering",
@@ -655,7 +655,7 @@ export const engEnergy: ProjectRecord[] = [
       {
         name: "Hydraulic-model-assisted localisation",
         detail:
-          "Run a calibrated hydraulic model constrained by live observations to rank candidate leak segments, producing a dig list with confidence rather than a district-level alert.",
+          "Run a calibrated hydraulic model constrained by live observations to rank candidate leak segments, producing a dig list with confidence instead of a district-level alert.",
         artefacts: ["Calibrated hydraulic model", "Candidate ranking", "Dig list"],
       },
       {
@@ -748,7 +748,7 @@ export const engEnergy: ProjectRecord[] = [
       {
         name: "State-of-charge reservation ledger",
         detail:
-          "A single ledger where every market commitment reserves energy and power envelopes over time, making over-commitment structurally impossible rather than policy-prevented.",
+          "A single ledger where every market commitment reserves energy and power envelopes over time, making over-commitment structurally impossible, not policy-prevented.",
         artefacts: ["Reservation schema", "Conflict rejection rules", "Envelope visualisation"],
       },
       {
@@ -805,7 +805,7 @@ export const engEnergy: ProjectRecord[] = [
     integrations: ["Frequency response, wholesale and capacity markets", "Battery management system", "Metering and settlement"],
     outcomes: [
       "Over-commitment is structurally impossible because every market reserves against one ledger.",
-      "Degradation is priced into each trade rather than discovered at warranty review.",
+      "Degradation is priced into each trade, not discovered at warranty review.",
       "Dispatch enforces warranty limits regardless of what the trading layer committed.",
     ],
     risks: [

@@ -17,7 +17,7 @@ export const engFintech: ProjectRecord[] = [
     problem:
       "Platforms want to hold balances, issue cards and pay out to their sellers, but the regulatory obligations (safeguarding, KYC, sanctions screening, transaction monitoring), belong to a licensed entity. Most implementations blur the boundary, which is exactly what a regulator will find first.",
     approach:
-      "Draw the regulatory perimeter in the architecture and make it visible. A ledger service owns balances with strict double-entry and safeguarding segregation; compliance controls sit on the money path as blocking services rather than asynchronous checks; and the platform-facing API exposes only what a non-licensed partner may initiate. Every money movement carries the compliance decisions that permitted it.",
+      "Draw the regulatory perimeter in the architecture and make it visible. A ledger service owns balances with strict double-entry and safeguarding segregation; compliance controls sit on the money path as blocking services, not asynchronous checks; and the platform-facing API exposes only what a non-licensed partner may initiate. Every money movement carries the compliance decisions that permitted it.",
     phases: [
       {
         name: "Ledger and safeguarding model",
@@ -86,7 +86,7 @@ export const engFintech: ProjectRecord[] = [
     ],
     integrations: ["Banking partner", "Payment rails", "Identity verification providers", "Sanctions and PEP data", "Regulatory reporting"],
     outcomes: [
-      "The regulatory perimeter is visible in the architecture rather than described in a policy document.",
+      "The regulatory perimeter is visible in the architecture, not described in a policy document.",
       "Every money movement carries the compliance decisions that permitted it.",
       "Partners never have to guess a payout's outcome: states are explicit and terminal.",
     ],
@@ -178,12 +178,12 @@ export const engFintech: ProjectRecord[] = [
     integrations: ["Payment schemes", "Core banking", "Sanctions screening", "Channel applications"],
     outcomes: [
       "Rich message data survives the journey even when a downstream system cannot model it.",
-      "Each component migrates behind a stable canonical model rather than in a coordinated big bang.",
+      "Each component migrates behind a stable canonical model, not in a coordinated big bang.",
       "Equivalence is proven by reconciliation before any legacy path is retired.",
     ],
     risks: [
       { risk: "A downstream system silently truncates data.", mitigation: "Downgrade is explicit and the original is retained; lineage references let operators recover the full message." },
-      { risk: "Dual running doubles operational load.", mitigation: "Reconciliation is automated with variance thresholds, so operators review differences rather than every payment." },
+      { risk: "Dual running doubles operational load.", mitigation: "Reconciliation is automated with variance thresholds, so operators review differences, not every payment." },
       { risk: "Scheme timeout breached during peak.", mitigation: "The real-time path is isolated from batch workloads with capacity headroom and timeout-aware degradation." },
     ],
     tags: ["ISO 20022", "Payments", "Migration", "Banking", "Real-time"],
@@ -272,10 +272,10 @@ export const engFintech: ProjectRecord[] = [
     outcomes: [
       "No data is read without naming the consent that permits it.",
       "Withdrawal propagates to derived data with evidence, not just to the primary store.",
-      "A provider changing its interface is an adapter change rather than a platform incident.",
+      "A provider changing its interface is an adapter change instead of a platform incident.",
     ],
     risks: [
-      { risk: "Scope creep through gradual product changes.", mitigation: "Purpose is bound at access time; a new purpose requires a new consent rather than reuse of an existing one." },
+      { risk: "Scope creep through gradual product changes.", mitigation: "Purpose is bound at access time; a new purpose requires a new consent, not reuse of an existing one." },
       { risk: "Derived aggregates survive withdrawal.", mitigation: "A derived data registry records every downstream copy, and withdrawal propagation is evidenced." },
       { risk: "Provider interface change breaks aggregation silently.", mitigation: "Connection health monitoring with contract assertions; a failing adapter surfaces rather than returning partial data." },
     ],
@@ -293,9 +293,9 @@ export const engFintech: ProjectRecord[] = [
     period: "2026",
     role: "Solutions architect, authored design",
     problem:
-      "Parametric cover pays on a measured trigger rather than an assessed loss, which removes claims handling but moves all the risk into the data. If the index source is disputed, delayed or revised, the insurer has either paid wrongly or refused wrongly, and both are reputational events.",
+      "Parametric cover pays on a measured trigger instead of an assessed loss, which removes claims handling but moves all the risk into the data. If the index source is disputed, delayed or revised, the insurer has either paid wrongly or refused wrongly, and both are reputational events.",
     approach:
-      "Treat the index as a contract term with the same rigour as the payout. Each product names its data source, resolution, revision policy and dispute procedure at binding time, and the platform snapshots the index value at evaluation with provenance. Settlement is automatic but reversible under a defined revision window, which is stated in the policy rather than discovered during a dispute.",
+      "Treat the index as a contract term with the same rigour as the payout. Each product names its data source, resolution, revision policy and dispute procedure at binding time, and the platform snapshots the index value at evaluation with provenance. Settlement is automatic but reversible under a defined revision window, which is stated in the policy, not discovered during a dispute.",
     phases: [
       {
         name: "Product and trigger definition",
@@ -361,12 +361,12 @@ export const engFintech: ProjectRecord[] = [
     ],
     integrations: ["Weather, seismic and satellite index providers", "IoT sensor networks", "Payment rails", "Reinsurance systems"],
     outcomes: [
-      "Payout decisions reference an immutable snapshot rather than a live feed that may have changed.",
+      "Payout decisions reference an immutable snapshot instead of a live feed that may have changed.",
       "Source revisions are governed by a policy agreed at binding, not negotiated at dispute.",
       "Settlement happens without a claim being filed.",
     ],
     risks: [
-      { risk: "The index source revises a value after settlement.", mitigation: "Revision policy and a bounded reversal window are named in the product at binding, with mechanics implemented rather than described." },
+      { risk: "The index source revises a value after settlement.", mitigation: "Revision policy and a bounded reversal window are named in the product at binding, with mechanics implemented, not described." },
       { risk: "A single index provider becomes unavailable.", mitigation: "Products declare fallback sources with stated resolution differences; evaluation records which source was used." },
       { risk: "Basis risk; the trigger fires but no loss occurred, or the reverse.", mitigation: "Basis risk is quantified per product at design and disclosed; it is a pricing input rather than a defect." },
     ],
@@ -386,7 +386,7 @@ export const engFintech: ProjectRecord[] = [
     problem:
       "Tokenising real assets fails where the on-chain record and the legal reality diverge. A transfer can succeed technically while being void legally, a holder can be sanctioned after issuance, and the asset itself (a building, an invoice, a bond), lives in a registry that has never heard of a blockchain.",
     approach:
-      "Make the legal register authoritative and the token a synchronised representation. Transfers are pre-validated against eligibility (jurisdiction, accreditation, sanctions, holding limits), before they can settle, so an invalid transfer cannot occur rather than being unwound. Corporate actions and asset servicing originate off-chain and propagate, with reconciliation proving the two records agree continuously.",
+      "Make the legal register authoritative and the token a synchronised representation. Transfers are pre-validated against eligibility (jurisdiction, accreditation, sanctions, holding limits), before they can settle, so an invalid transfer cannot occur instead of being unwound. Corporate actions and asset servicing originate off-chain and propagate, with reconciliation proving the two records agree continuously.",
     phases: [
       {
         name: "Legal register and token binding",
@@ -397,7 +397,7 @@ export const engFintech: ProjectRecord[] = [
       {
         name: "Eligibility and transfer pre-validation",
         detail:
-          "Evaluate jurisdiction, accreditation, sanctions status and concentration limits before a transfer can settle, so invalid transfers are prevented rather than reversed.",
+          "Evaluate jurisdiction, accreditation, sanctions status and concentration limits before a transfer can settle, so invalid transfers are prevented, not reversed.",
         artefacts: ["Eligibility rules", "Pre-validation service", "Holder attribute registry"],
       },
       {
@@ -456,12 +456,12 @@ export const engFintech: ProjectRecord[] = [
     outcomes: [
       "An ineligible transfer cannot settle, rather than being unwound afterwards.",
       "The legal register remains authoritative, with the token as a synchronised representation.",
-      "Register-to-chain breaks are detected continuously rather than at audit.",
+      "Register-to-chain breaks are detected continuously, not at audit.",
     ],
     risks: [
       { risk: "On-chain state diverges from the legal register.", mitigation: "Continuous reconciliation with break workflow; the register is authoritative and forced-transfer mechanics exist to restore agreement." },
       { risk: "A holder becomes sanctioned after acquiring tokens.", mitigation: "Holder attributes are continuously re-evaluated, with freeze and forced-transfer mechanics available to the issuer." },
-      { risk: "Entitlement disputes around corporate actions.", mitigation: "Entitlements compute from immutable record-date snapshots rather than live balances." },
+      { risk: "Entitlement disputes around corporate actions.", mitigation: "Entitlements compute from immutable record-date snapshots, not live balances." },
     ],
     tags: ["Tokenisation", "Capital markets", "Compliance", "Reconciliation", "Registry"],
   },
@@ -479,12 +479,12 @@ export const engFintech: ProjectRecord[] = [
     problem:
       "Rule-based monitoring generates alert volumes that no investigation team can clear, so the backlog becomes the control failure. Tuning the rules down risks missing genuine activity, and every change must be explained to a regulator who will ask why the threshold moved.",
     approach:
-      "Separate detection from triage and make both auditable. Detection stays explainable and versioned, because a regulator must be able to reconstruct why an alert fired on a given date. Triage ranks and bundles alerts by entity rather than by transaction, so an investigator works a subject once rather than seven times. Every tuning change is a governed, back-tested version with its impact quantified before deployment.",
+      "Separate detection from triage and make both auditable. Detection stays explainable and versioned, because a regulator must be able to reconstruct why an alert fired on a given date. Triage ranks and bundles alerts by entity rather than by transaction, so an investigator works a subject once, not seven times. Every tuning change is a governed, back-tested version with its impact quantified before deployment.",
     phases: [
       {
         name: "Entity resolution and behaviour profiles",
         detail:
-          "Resolve accounts, customers and counterparties into entities with behavioural baselines, so detection reasons about subjects rather than isolated transactions.",
+          "Resolve accounts, customers and counterparties into entities with behavioural baselines, so detection reasons about subjects, not isolated transactions.",
         artefacts: ["Entity resolution", "Behaviour baselines", "Relationship graph"],
       },
       {
@@ -554,7 +554,7 @@ export const engFintech: ProjectRecord[] = [
       "Threshold changes are back-tested and approved with their impact quantified.",
     ],
     risks: [
-      { risk: "Backlog growth becomes the control failure.", mitigation: "Bundling and risk ranking reduce case count rather than alert count, and backlog age is itself a monitored control." },
+      { risk: "Backlog growth becomes the control failure.", mitigation: "Bundling and risk ranking reduce case count, not alert count, and backlog age is itself a monitored control." },
       { risk: "Model or rule changes cannot be explained to a regulator.", mitigation: "Scenarios are versioned artefacts with explanation payloads; detection remains reconstructable for any date." },
       { risk: "Tuning reduces volume by reducing detection.", mitigation: "Back-testing quantifies the detection effect, not just the volume effect, and both are recorded in the approval." },
     ],
@@ -574,7 +574,7 @@ export const engFintech: ProjectRecord[] = [
     problem:
       "Identity checks today over-collect by default: to prove one attribute, a person surrenders a whole document, and the verifier then holds data it never wanted and must now protect. Credential systems that fix this fail on the practical edges: revocation, device loss, offline verification and issuer trust.",
     approach:
-      "Hold credentials on the holder's device and present derived proofs rather than documents. Verification answers a predicate (over 18, resident of, qualified as) without disclosing the underlying attribute. Revocation uses privacy-preserving status lists so checking does not tell the issuer where the credential was used, and recovery is designed up front because people lose phones far more often than they lose passports.",
+      "Hold credentials on the holder's device and present derived proofs, not documents. Verification answers a predicate (over 18, resident of, qualified as) without disclosing the underlying attribute. Revocation uses privacy-preserving status lists so checking does not tell the issuer where the credential was used, and recovery is designed up front because people lose phones far more often than they lose passports.",
     phases: [
       {
         name: "Trust framework and issuer registry",
@@ -661,7 +661,7 @@ export const engFintech: ProjectRecord[] = [
     period: "2026",
     role: "Solutions architect, authored design",
     problem:
-      "Treasury teams moving value over stablecoin rails gain instant settlement and lose every safety net they relied on. There is no recall, an address typo is final, counterparty screening must happen before signing rather than after, and the accounting treatment has to satisfy an auditor who is new to the instrument.",
+      "Treasury teams moving value over stablecoin rails gain instant settlement and lose every safety net they relied on. There is no recall, an address typo is final, counterparty screening must happen before signing, not after, and the accounting treatment has to satisfy an auditor who is new to the instrument.",
     approach:
       "Put the controls before the signature, because afterwards there are none. Every outbound movement passes an approval workflow, allow-listed destinations, screening and policy limits before a transaction is constructed, and signing requires a threshold of approvers. Positions, exposure and accounting entries are produced continuously so treasury sees one view across fiat and token balances.",
     phases: [
@@ -732,7 +732,7 @@ export const engFintech: ProjectRecord[] = [
     integrations: ["Chains and stablecoin issuers", "Banking and fiat rails", "Screening data providers", "ERP and accounting systems"],
     outcomes: [
       "Every control runs before signing, because there is nothing to do afterwards.",
-      "Treasury sees one position across fiat and token holdings rather than two.",
+      "Treasury sees one position across fiat and token holdings instead of two.",
       "Each movement carries immutable approval provenance for audit.",
     ],
     risks: [
