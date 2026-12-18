@@ -19,7 +19,19 @@ export async function generateMetadata({ params }: Params): Promise<Metadata> {
   return {
     title: p.title,
     description: `${p.tagline} ${statusOf(p.recordClass).label} work in ${p.industry}.`,
-    openGraph: { title: p.title, description: p.tagline },
+    // 85 pages with no canonical of their own would all have inherited the
+    // site's, telling a crawler they were duplicates of the home page.
+    alternates: { canonical: `/work/${p.slug}/` },
+    openGraph: {
+      type: "article",
+      title: p.title,
+      description: p.tagline,
+      url: `/work/${p.slug}/`,
+      // openGraph is overwritten, not merged, by the last segment that
+      // defines it, so the card has to be repeated here or these 85 pages
+      // would share a link preview with no image at all.
+      images: [{ url: "/og.jpg", width: 1200, height: 630, alt: p.title }],
+    },
   };
 }
 
@@ -50,9 +62,14 @@ export default async function WorkDetail({ params }: Params) {
         </div>
       </div>
 
-      <div className="wrap" style={{ marginBottom: "clamp(2.5rem,5vw,4rem)" }}>
+      <section className="wrap" style={{ marginBottom: "clamp(2.5rem,5vw,4rem)" }}>
+        {/* The figcaption under the drawing is a live hover readout, not a
+            heading, so this section needs one of its own. Hidden visually:
+            the drawing speaks for itself, but it gives the text alternative
+            a parent and a screen reader something to jump to. */}
+        <h2 className="sr">System architecture</h2>
         <Schematic architecture={p.architecture} height={480} caption="System architecture" compact />
-      </div>
+      </section>
 
       <section className="wrap" style={{ paddingBottom: "clamp(3rem,6vw,5rem)" }}>
         <div className="detail-grid">
@@ -91,7 +108,7 @@ export default async function WorkDetail({ params }: Params) {
               <div className="cols">
                 {p.stack.map((g) => (
                   <div className="col" key={g.group}>
-                    <h4>{g.group}</h4>
+                    <h3>{g.group}</h3>
                     <ul>
                       {g.items.map((i) => (
                         <li key={i}>{i}</li>

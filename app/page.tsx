@@ -6,6 +6,10 @@ import { WorkItem } from "@/components/WorkList";
 import { profile, roles } from "@/data/profile";
 import { deliveredProjects, featuredProjects, registerCounts } from "@/data/projects";
 
+export const metadata = {
+  alternates: { canonical: "/" },
+};
+
 export default function Home() {
   const delivered = deliveredProjects.slice(0, 6);
   const otherFeatured = featuredProjects

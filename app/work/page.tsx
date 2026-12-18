@@ -4,6 +4,7 @@ import WorkList from "@/components/WorkList";
 import { allProjects, registerCounts } from "@/data/projects";
 
 export const metadata: Metadata = {
+  alternates: { canonical: "/work/" },
   title: "Work",
   description: `${registerCounts.total} pieces of work across ${registerCounts.industries} industries: ${registerCounts.delivered} delivered for clients, ${registerCounts.completed} enterprise architectures authored end to end.`,
 };

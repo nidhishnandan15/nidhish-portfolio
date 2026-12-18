@@ -411,7 +411,7 @@ export default function Schematic({ architecture, height = 420, caption, compact
       <details className="schem-text">
         <summary>Read the architecture as text</summary>
         <div className="schem-text-body">
-          <h4>Components ({architecture.nodes.length})</h4>
+          <h3>Components ({architecture.nodes.length})</h3>
           <ul>
             {architecture.nodes.map((n) => (
               <li key={n.id}>
@@ -420,7 +420,7 @@ export default function Schematic({ architecture, height = 420, caption, compact
               </li>
             ))}
           </ul>
-          <h4>Connections ({architecture.edges.length})</h4>
+          <h3>Connections ({architecture.edges.length})</h3>
           <ul>
             {architecture.edges.map((e, i) => {
               const from = architecture.nodes.find((n) => n.id === e.from)?.label ?? e.from;

@@ -4,6 +4,7 @@ import PageHeader from "@/components/PageHeader";
 import { profile } from "@/data/profile";
 
 export const metadata: Metadata = {
+  alternates: { canonical: "/contact/" },
   title: "Contact",
   description: `Contact Nidhish Nandan. ${profile.email}, ${profile.phone}, ${profile.location}.`,
 };
