@@ -15,6 +15,8 @@ export const profile = {
   role: "Developer, Technical Project Manager and Solutions Architect",
   /** Short form, for tight spots such as the footer. */
   roleShort: "Development, delivery and architecture",
+  /** The line under the wordmark in the logo. Short enough to letterspace. */
+  logoLine: "Technical Product Leader",
   location: "Chandigarh, India",
   email: "nidhishnandan15@gmail.com",
   phone: "+91 98154 04519",
