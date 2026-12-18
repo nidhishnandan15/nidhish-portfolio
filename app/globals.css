@@ -1140,16 +1140,37 @@ select.chip {
   color: var(--faint);
 }
 
-/* The sphere now has a section of its own rather than sitting behind the hero. */
+/* The copy and the sphere sit side by side. The sphere was an absolutely
+   positioned backdrop across the whole section, which drew it centred: half
+   of it behind the text, and an empty column beside it. */
+.sphere-section {
+  position: relative;
+  overflow: hidden;
+}
+.sphere-grid {
+  display: grid;
+  grid-template-columns: minmax(0, 1fr) minmax(0, 1.1fr);
+  gap: clamp(1.5rem, 4vw, 3.5rem);
+  align-items: center;
+}
 .sphere-holder {
-  position: absolute;
-  inset: 0;
-  z-index: 0;
+  position: relative;
+  min-height: clamp(360px, 42vw, 580px);
+}
+/* now centred in its own column rather than pushed across the section */
+.sphere-holder .sphere-canvas {
+  -webkit-mask-image: radial-gradient(ellipse 72% 78% at 50% 50%, #000 48%, transparent 82%);
+  mask-image: radial-gradient(ellipse 72% 78% at 50% 50%, #000 48%, transparent 82%);
 }
 
-.sphere-holder .sphere-canvas {
-  -webkit-mask-image: radial-gradient(ellipse 60% 80% at 78% 50%, #000 35%, transparent 78%);
-  mask-image: radial-gradient(ellipse 60% 80% at 78% 50%, #000 35%, transparent 78%);
+@media (max-width: 60em) {
+  .sphere-grid {
+    grid-template-columns: minmax(0, 1fr);
+  }
+  .sphere-holder {
+    min-height: clamp(260px, 52vw, 380px);
+    order: -1;
+  }
 }
 
 /* =========================================================================

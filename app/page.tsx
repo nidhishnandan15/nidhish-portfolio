@@ -138,11 +138,8 @@ export default function Home() {
       </section>
 
       {/* -------------------------------------------------- the work, in 3D */}
-      <section className="section" style={{ position: "relative", overflow: "hidden" }}>
-        <div className="sphere-holder">
-          <WorkSphere />
-        </div>
-        <div className="wrap" style={{ position: "relative", zIndex: 2 }}>
+      <section className="section sphere-section">
+        <div className="wrap sphere-grid">
           <Reveal>
             <p className="eyebrow">The register</p>
             <h2 className="section-title" style={{ maxWidth: "18ch" }}>
@@ -158,6 +155,13 @@ export default function Home() {
               </Link>
             </div>
           </Reveal>
+          {/* The sphere used to be an absolutely positioned backdrop across
+              the whole section, so it drew centred: under the copy on one
+              side and nothing on the other. As a column of its own it has
+              its own space to fill. */}
+          <div className="sphere-holder">
+            <WorkSphere />
+          </div>
         </div>
       </section>
 
