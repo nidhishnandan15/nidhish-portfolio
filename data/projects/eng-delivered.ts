@@ -21,7 +21,7 @@ export const engDelivered: ProjectRecord[] = [
     problem:
       "Creators were running the same live show five times, once per network, because no single tool could push one camera feed to Facebook, Instagram, YouTube, TikTok and Twitch together. Every extra destination meant another encoder, another operator and another set of comments nobody was reading.",
     approach:
-      "We separated capture from distribution. The browser captures once over WebRTC into a media server, and a fan-out layer re-publishes that single ingest to each destination over RTMP via Restream, so adding a network costs a configuration row rather than a second broadcast. Around that sit four coordinated applications (viewer web, creator console, Android and iOS), all speaking to the same API surface so a feature ships once and appears everywhere.",
+      "We separated capture from distribution. The browser captures once over WebRTC into a media server, and a fan-out layer re-publishes that single ingest to each destination over RTMP via Restream, so adding a network costs a configuration row instead of a second broadcast. Around that sit four coordinated applications (viewer web, creator console, Android and iOS), all speaking to the same API surface so a feature ships once and appears everywhere.",
     phases: [
       {
         name: "Requirement definition and streaming feasibility",
@@ -93,7 +93,7 @@ export const engDelivered: ProjectRecord[] = [
     risks: [
       {
         risk: "A destination network changes stream-key or policy rules without notice.",
-        mitigation: "Destinations are configuration, not code; a policy matrix is reviewed per release and a failed publish degrades that one target rather than the broadcast.",
+        mitigation: "Destinations are configuration, not code; a policy matrix is reviewed per release and a failed publish degrades that one target instead of the broadcast.",
       },
       {
         risk: "Restrictive corporate and mobile networks block peer connections.",
@@ -122,7 +122,7 @@ export const engDelivered: ProjectRecord[] = [
     problem:
       "Channel sales in real estate runs on referrals between brokers, agents and transaction coordinators who are commercially wary of each other. Shared tooling kept failing on the same point: the moment one party could see another's client contact details, nobody would put real inventory into the system.",
     approach:
-      "Privacy is the product, so the data model enforces it rather than the UI hiding it. Contact identity sits behind a disclosure policy evaluated per role and per deal stage, and the three roles (broker, agent, transaction coordinator), get genuinely different workflows over the same deal record rather than one screen with buttons greyed out. The platform ships web, iOS and Android against one requirement set.",
+      "Privacy is the product, so the data model enforces it rather than the UI hiding it. Contact identity sits behind a disclosure policy evaluated per role and per deal stage, and the three roles (broker, agent, transaction coordinator), get genuinely different workflows over the same deal record instead of one screen with buttons greyed out. The platform ships web, iOS and Android against one requirement set.",
     phases: [
       {
         name: "Requirement definition across three adversarial roles",
@@ -193,7 +193,7 @@ export const engDelivered: ProjectRecord[] = [
     risks: [
       {
         risk: "A privacy rule leaks through an unguarded report or export.",
-        mitigation: "Reads route through the policy engine without exception, including exports; reporting consumes a redacted projection rather than the source tables.",
+        mitigation: "Reads route through the policy engine without exception, including exports; reporting consumes a redacted projection instead of the source tables.",
       },
       {
         risk: "Role workflows diverge so far that the product becomes three products.",
@@ -221,7 +221,7 @@ export const engDelivered: ProjectRecord[] = [
     problem:
       "A fitness product that works in one country rarely survives four. Payments, health-data handling, trainer certification claims and even what you are allowed to call a nutrition plan all change between the UAE, the EU, the UK and the USA, and the business wanted all four live, not sequenced.",
     approach:
-      "Treated region as a configuration dimension rather than a fork. A single product core carries region-scoped policy for payments, data residency, consent and content claims, so a new market is onboarded through configuration and legal review rather than a code branch. Phase 2 and Phase 3 roadmaps were defined up front so scalability work was budgeted before the first launch, not after it.",
+      "Treated region as a configuration dimension instead of a fork. A single product core carries region-scoped policy for payments, data residency, consent and content claims, so a new market is onboarded through configuration and legal review instead of a code branch. Phase 2 and Phase 3 roadmaps were defined up front so scalability work was budgeted before the first launch, not after it.",
     phases: [
       {
         name: "Market and compliance mapping",
@@ -287,12 +287,12 @@ export const engDelivered: ProjectRecord[] = [
     outcomes: [
       "Four regions (UAE, EU, UK and USA), served from one product core with region as configuration.",
       "Branding, positioning and business-entity registration led alongside the technical build.",
-      "Phase 2 and Phase 3 scalability work defined and sequenced before launch rather than retrofitted.",
+      "Phase 2 and Phase 3 scalability work defined and sequenced before launch, not retrofitted.",
     ],
     risks: [
       {
         risk: "A region's health-data rules force a data move after launch.",
-        mitigation: "Residency routing designed in from the start, so member data location is a policy value rather than a migration project.",
+        mitigation: "Residency routing designed in from the start, so member data location is a policy value instead of a migration project.",
       },
       {
         risk: "Marketing claims that are legal in one market are not in another.",
@@ -326,7 +326,7 @@ export const engDelivered: ProjectRecord[] = [
       {
         name: "Dependency and breaking-change audit",
         detail:
-          "Walked the full upgrade path version by version, cataloguing framework breaking changes, abandoned packages and behaviour that had quietly changed. Produced an ordered remediation backlog rather than a single big-bang branch.",
+          "Walked the full upgrade path version by version, cataloguing framework breaking changes, abandoned packages and behaviour that had quietly changed. Produced an ordered remediation backlog instead of a single big-bang branch.",
         artefacts: ["Breaking-change register", "Dependency replacement plan", "Ordered remediation backlog"],
       },
       {
@@ -338,7 +338,7 @@ export const engDelivered: ProjectRecord[] = [
       {
         name: "Regression safety net",
         detail:
-          "Built regression coverage over the revenue-critical journeys first (purchase, consultation booking, content delivery), so the migration had an objective pass condition rather than a visual check.",
+          "Built regression coverage over the revenue-critical journeys first (purchase, consultation booking, content delivery), so the migration had an objective pass condition instead of a visual check.",
         artefacts: ["Regression suite", "Critical journey catalogue", "Pass criteria"],
       },
       {
@@ -385,7 +385,7 @@ export const engDelivered: ProjectRecord[] = [
     risks: [
       {
         risk: "A behaviour change surfaces only under real traffic.",
-        mitigation: "Progressive traffic shift with health gates on error rate, latency and business KPIs; the shift holds automatically rather than continuing.",
+        mitigation: "Progressive traffic shift with health gates on error rate, latency and business KPIs; the shift holds automatically instead of continuing.",
       },
       {
         risk: "Schema changes break the outgoing version mid-migration.",
@@ -414,7 +414,7 @@ export const engDelivered: ProjectRecord[] = [
     problem:
       "Service-plan operations were split between an admin tool, a retailer process and a finance system that disagreed with each other. Activations and cancellations reached NetSuite late or not at all, SKU replacements were handled by hand, and invoicing exceptions were found at month end instead of when they happened.",
     approach:
-      "Built one operations platform that owns the service-plan lifecycle and treats NetSuite as a synchronised system of record rather than a destination for nightly files. A middleware layer carries activations, cancellations and replacements both ways with idempotency and a visible exception queue, and SKU replacement logic, previously tribal knowledge, became codified rules that produce the correct invoice line automatically.",
+      "Built one operations platform that owns the service-plan lifecycle and treats NetSuite as a synchronised system of record instead of a destination for nightly files. A middleware layer carries activations, cancellations and replacements both ways with idempotency and a visible exception queue, and SKU replacement logic, previously tribal knowledge, became codified rules that produce the correct invoice line automatically.",
     phases: [
       {
         name: "Lifecycle and retailer process definition",
@@ -482,13 +482,13 @@ export const engDelivered: ProjectRecord[] = [
     integrations: ["NetSuite", "Retailer systems", "Invoicing and finance reporting"],
     outcomes: [
       "Service-plan activations, cancellations and retailer workflows managed in one platform instead of three disconnected processes.",
-      "NetSuite kept in real-time sync through middleware rather than batch handoff.",
+      "NetSuite kept in real-time sync through middleware, not batch handoff.",
       "SKU replacement and invoicing exceptions automated, with failures surfaced to operators instead of discovered at month end.",
     ],
     risks: [
       {
         risk: "Duplicate events create duplicate financial records in NetSuite.",
-        mitigation: "Idempotency keys on every lifecycle event, so a retry is a no-op rather than a second invoice.",
+        mitigation: "Idempotency keys on every lifecycle event, so a retry is a no-op instead of a second invoice.",
       },
       {
         risk: "Integration failures stay invisible until reconciliation.",
@@ -623,7 +623,7 @@ export const engDelivered: ProjectRecord[] = [
     problem:
       "Clinical records, billing, pharmacy stock and patient movement were handled in separate systems that only met at a reception desk. Clinicians retyped information, billing chased missing charges after discharge, and nobody could answer basic questions about patient flow without assembling a report by hand.",
     approach:
-      "Built the patient as the spine of the system. One patient identity carries the full lifecycle (registration, encounter, order, dispense, discharge, invoice) with EMR/EHR, billing and pharmacy as services over that shared record rather than separate databases. Access is role-scoped and every clinical read and write is audited, because in healthcare the audit trail is part of the product. Analytics and BI run on a reporting projection so clinical performance is never affected by a dashboard query.",
+      "Built the patient as the spine of the system. One patient identity carries the full lifecycle (registration, encounter, order, dispense, discharge, invoice) with EMR/EHR, billing and pharmacy as services over that shared record, not separate databases. Access is role-scoped and every clinical read and write is audited, because in healthcare the audit trail is part of the product. Analytics and BI run on a reporting projection so clinical performance is never affected by a dashboard query.",
     phases: [
       {
         name: "Clinical and administrative requirement definition",
@@ -640,7 +640,7 @@ export const engDelivered: ProjectRecord[] = [
       {
         name: "Platform build: EMR, billing, pharmacy",
         detail:
-          "Secure REST services over a scalable backend: electronic medical and health records, charge capture that fires from clinical events rather than post-discharge data entry, and pharmacy with stock, dispensing and interaction checks.",
+          "Secure REST services over a scalable backend: electronic medical and health records, charge capture that fires from clinical events, not post-discharge data entry, and pharmacy with stock, dispensing and interaction checks.",
         artefacts: ["API specification", "Charge capture rules", "Pharmacy stock model"],
       },
       {
@@ -702,7 +702,7 @@ export const engDelivered: ProjectRecord[] = [
     risks: [
       {
         risk: "Clinical access is over-broad because scoping is inconvenient.",
-        mitigation: "Access scoped by role and record type with break-glass as an explicit, audited action rather than a default.",
+        mitigation: "Access scoped by role and record type with break-glass as an explicit, audited action instead of a default.",
       },
       {
         risk: "Reporting queries degrade clinical system performance.",
@@ -710,7 +710,7 @@ export const engDelivered: ProjectRecord[] = [
       },
       {
         risk: "Pharmacy and clinical records disagree on what was dispensed.",
-        mitigation: "Dispensing writes against the same patient spine and emits the charge event, so there is one record rather than two.",
+        mitigation: "Dispensing writes against the same patient spine and emits the charge event, so there is one record instead of two.",
       },
     ],
     tags: ["Healthcare", "EMR/EHR", "HIPAA", "BI", "Secure APIs", "Enterprise platform"],
@@ -730,12 +730,12 @@ export const engDelivered: ProjectRecord[] = [
     problem:
       "Sales ran on individual judgement and personal follow-up lists. Pipeline was a conversation rather than a number, conversion drivers were unknown, and when a salesperson left, their pipeline left with them.",
     approach:
-      "Implemented Salesforce as the operating system for sales rather than a contact database. Defined the stage model from how deals genuinely progress, enforced qualification criteria at the gates, and instrumented the funnel so management decisions came from the same data the team worked in. Adoption was treated as the hard part and planned for explicitly.",
+      "Implemented Salesforce as the operating system for sales instead of a contact database. Defined the stage model from how deals genuinely progress, enforced qualification criteria at the gates, and instrumented the funnel so management decisions came from the same data the team worked in. Adoption was treated as the hard part and planned for explicitly.",
     phases: [
       {
         name: "Sales process definition",
         detail:
-          "Captured the real selling motion across locations, then defined stages, qualification criteria and exit conditions that a manager could audit rather than interpret.",
+          "Captured the real selling motion across locations, then defined stages, qualification criteria and exit conditions that a manager could audit, not interpret.",
         artefacts: ["Stage model", "Qualification criteria", "Process map per location"],
       },
       {
@@ -825,7 +825,7 @@ export const engDelivered: ProjectRecord[] = [
     problem:
       "Each new company-owned location was being opened as a one-off project. Systems, SLAs, staffing and reporting were rebuilt locally every time, so the third opening was no faster than the first and head office could not compare performance between cities.",
     approach:
-      "Turned a location launch into a product. Defined one operating model (systems, roles, SLAs, governance and reporting), that a new city instantiates rather than invents, and ran the openings as a programme with a shared backlog in Jira so dependencies between property, hiring, systems and marketing were visible in one place.",
+      "Turned a location launch into a product. Defined one operating model (systems, roles, SLAs, governance and reporting), that a new city instantiates, not invents, and ran the openings as a programme with a shared backlog in Jira so dependencies between property, hiring, systems and marketing were visible in one place.",
     phases: [
       {
         name: "Operating model definition",
@@ -890,7 +890,7 @@ export const engDelivered: ProjectRecord[] = [
     risks: [
       {
         risk: "Local teams diverge from the blueprint and comparability is lost.",
-        mitigation: "Reporting standard is part of provisioning, not an afterthought; deviations are raised in the governance forum rather than absorbed.",
+        mitigation: "Reporting standard is part of provisioning, not an afterthought; deviations are raised in the governance forum, not absorbed.",
       },
       {
         risk: "Openings compete for the same scarce central resources.",
@@ -915,7 +915,7 @@ export const engDelivered: ProjectRecord[] = [
     problem:
       "Across parallel squads and multiple client programmes, delivery status was assembled by asking people. Status decks took a day to build, were out of date on arrival, and two squads reporting 'on track' could mean two entirely different things.",
     approach:
-      "Made the tool the instrument. Standardised boards, workflows, issue types and definition-of-done across squads so a status means the same thing everywhere, then built dashboards that derive delivery health from the work items themselves. Reporting became a read of live data rather than an authoring exercise, which also removed the incentive to present a status rather than report one.",
+      "Made the tool the instrument. Standardised boards, workflows, issue types and definition-of-done across squads so a status means the same thing everywhere, then built dashboards that derive delivery health from the work items themselves. Reporting became a read of live data rather than an authoring exercise, which also removed the incentive to present a status, not report one.",
     phases: [
       {
         name: "Workflow and taxonomy standardisation",
@@ -932,7 +932,7 @@ export const engDelivered: ProjectRecord[] = [
       {
         name: "Dashboard and reporting layer",
         detail:
-          "Built custom dashboards covering story and task closure, sprint velocity, scope change, defect flow and blocked age: the metrics that predict a missed date early rather than confirm it late.",
+          "Built custom dashboards covering story and task closure, sprint velocity, scope change, defect flow and blocked age: the metrics that predict a missed date early, not confirm it late.",
         artefacts: ["Dashboard suite", "Metric definitions", "Leading-indicator set"],
       },
       {
@@ -1008,12 +1008,12 @@ export const engDelivered: ProjectRecord[] = [
     problem:
       "Large-scale operational processes across EdTech and analytics environments were consuming effort disproportionate to their output, with no reliable measurement of where the time actually went or which exceptions drove rework.",
     approach:
-      "Instrumented before optimising. Established the baseline from transaction data rather than from estimates, isolated the exception categories that generated most of the handling time, and worked the process changes through structured project delivery with client engagement at each step.",
+      "Instrumented before optimising. Established the baseline from transaction data, not from estimates, isolated the exception categories that generated most of the handling time, and worked the process changes through structured project delivery with client engagement at each step.",
     phases: [
       {
         name: "Baseline measurement",
         detail:
-          "Built the data picture of how work actually flows (volumes, handling times, exception rates and rework loops), so improvement claims could be evidenced rather than asserted.",
+          "Built the data picture of how work actually flows (volumes, handling times, exception rates and rework loops), so improvement claims could be evidenced, not asserted.",
         artefacts: ["Baseline analysis", "Exception taxonomy", "Volume and handling model"],
       },
       {
@@ -1051,7 +1051,7 @@ export const engDelivered: ProjectRecord[] = [
     ],
     risks: [
       {
-        risk: "Improvement claims rest on estimates rather than evidence.",
+        risk: "Improvement claims rest on estimates, not evidence.",
         mitigation: "Baseline established from transaction data before any change, so the delta is measured against a recorded starting point.",
       },
     ],

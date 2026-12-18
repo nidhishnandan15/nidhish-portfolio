@@ -16,7 +16,7 @@ export const aiRegulated: ProjectRecord[] = [
     problem:
       "Legal teams cannot answer basic portfolio questions (which contracts have uncapped liability, which auto-renew next quarter, which let a counterparty assign on change of control), because the answers live in thousands of PDFs with inconsistent drafting and no consistent structure.",
     approach:
-      "Extract to a clause-level model with a span citation for every value, so a lawyer verifies against the actual text rather than trusting a label. Obligations and dates become tracked entities with owners, and deviations are measured against the organisation's own playbook rather than a generic standard, because 'non-standard' only means anything relative to your standard.",
+      "Extract to a clause-level model with a span citation for every value, so a lawyer verifies against the actual text instead of trusting a label. Obligations and dates become tracked entities with owners, and deviations are measured against the organisation's own playbook rather than a generic standard, because 'non-standard' only means anything relative to your standard.",
     phases: [
       {
         name: "Ingestion and document understanding",
@@ -87,7 +87,7 @@ export const aiRegulated: ProjectRecord[] = [
       "Renewal and notice dates become tracked obligations with owners.",
     ],
     risks: [
-      { risk: "Extraction errors create false confidence.", mitigation: "Span citations and confidence scores on every field; low confidence is surfaced rather than smoothed over." },
+      { risk: "Extraction errors create false confidence.", mitigation: "Span citations and confidence scores on every field; low confidence is surfaced, not smoothed over." },
       { risk: "Amendments are missed and the wrong terms are reported.", mitigation: "Documents are handled as families, with amendment linkage explicit and unlinked amendments flagged." },
       { risk: "Playbook drift makes deviation analysis misleading.", mitigation: "Playbook positions are versioned, and analyses record which version they were evaluated against." },
     ],
@@ -107,7 +107,7 @@ export const aiRegulated: ProjectRecord[] = [
     problem:
       "Document automation stalls at the last mile. A pipeline that is ninety per cent accurate still needs every document checked, because nobody knows which ten per cent is wrong, so the review cost remains and the business sees no benefit.",
     approach:
-      "Make the system's own confidence trustworthy, so review can be targeted. Calibrated confidence per field combined with business validation (does the arithmetic add up, does the supplier exist, does the total match the purchase order), determines whether a document goes straight through or to review. Straight-through rate becomes a managed number per document type rather than an aspiration.",
+      "Make the system's own confidence trustworthy, so review can be targeted. Calibrated confidence per field combined with business validation (does the arithmetic add up, does the supplier exist, does the total match the purchase order), determines whether a document goes straight through or to review. Straight-through rate becomes a managed number per document type instead of an aspiration.",
     phases: [
       {
         name: "Classification and extraction",
@@ -118,13 +118,13 @@ export const aiRegulated: ProjectRecord[] = [
       {
         name: "Calibrated confidence and validation",
         detail:
-          "Calibrate confidence against observed accuracy and combine it with business rule validation, so routing is driven by likely correctness rather than model self-report.",
+          "Calibrate confidence against observed accuracy and combine it with business rule validation, so routing is driven by likely correctness, not model self-report.",
         artefacts: ["Confidence calibration", "Business validation rules", "Routing policy"],
       },
       {
         name: "Targeted human review",
         detail:
-          "Review interfaces that show only the uncertain fields with source highlighted, and capture corrections as training signal rather than as a one-off fix.",
+          "Review interfaces that show only the uncertain fields with source highlighted, and capture corrections as training signal, not as a one-off fix.",
         artefacts: ["Review interface", "Correction capture", "Training feedback loop"],
       },
       {
@@ -262,10 +262,10 @@ export const aiRegulated: ProjectRecord[] = [
     outcomes: [
       "Nothing reaches the clinical record without a clinician signing it.",
       "Every clinically significant statement traces to the moment in the encounter it came from.",
-      "Edit rates serve as an ongoing safety signal rather than a satisfaction metric.",
+      "Edit rates serve as an ongoing safety signal instead of a satisfaction metric.",
     ],
     risks: [
-      { risk: "A fabricated clinical detail reaches the record.", mitigation: "Statement-level traceability with mandatory review; unsupported statements are flagged for the clinician rather than presented as drafted text." },
+      { risk: "A fabricated clinical detail reaches the record.", mitigation: "Statement-level traceability with mandatory review; unsupported statements are flagged for the clinician, not presented as drafted text." },
       { risk: "Clinicians sign without reading under time pressure.", mitigation: "Edit and review-time metrics are monitored as a governance signal, and low-confidence sections require explicit acknowledgement." },
       { risk: "Audio retention creates a privacy liability.", mitigation: "Retention is bounded by policy with discard on consent withdrawal and automatic expiry after sign-off." },
     ],
@@ -349,7 +349,7 @@ export const aiRegulated: ProjectRecord[] = [
     outcomes: [
       "Time-critical studies move up the queue without the model producing a diagnosis.",
       "A negative result never implies a normal study, so the failure mode stays on the side of delay.",
-      "Performance is tracked by scanner, protocol and cohort rather than as a single headline number.",
+      "Performance is tracked by scanner, protocol and cohort, not as a single headline number.",
     ],
     risks: [
       { risk: "Clinicians treat an absent flag as reassurance.", mitigation: "Negative results are not surfaced at all and the routine pathway is unchanged, so there is nothing to misread." },
@@ -372,7 +372,7 @@ export const aiRegulated: ProjectRecord[] = [
     problem:
       "Better models improve credit decisions and simultaneously make them harder to justify. Regulators require adverse action reasons, fairness across protected characteristics, and the ability to reconstruct why a specific person was declined on a specific day: none of which a high-performing model provides by default.",
     approach:
-      "Design the explanation as part of the decision, not as a post-hoc approximation. Features are documented and policy-constrained, reason codes are derived from a method validated against the model's actual behaviour, and every decision is stored with its model version, feature values and reasons. Fairness testing is continuous and the results are part of release approval rather than an annual review.",
+      "Design the explanation as part of the decision, not as a post-hoc approximation. Features are documented and policy-constrained, reason codes are derived from a method validated against the model's actual behaviour, and every decision is stored with its model version, feature values and reasons. Fairness testing is continuous and the results are part of release approval instead of an annual review.",
     phases: [
       {
         name: "Feature governance",
@@ -464,7 +464,7 @@ export const aiRegulated: ProjectRecord[] = [
     problem:
       "Claims teams handle a long tail of straightforward claims and a small number of complex or fraudulent ones with the same process, so everyone waits. Automating the simple end risks paying claims that should have been questioned; automating the complex end is both unwise and unacceptable.",
     approach:
-      "Segment first, then automate only the segment where automation is safe. Complexity and fraud indicators determine the path: clean low-value claims settle automatically within a defined envelope, anything with complexity, injury or fraud signals routes to a human with the analysis already assembled. The automation envelope is a business decision with a measured leakage cost, reviewed rather than assumed.",
+      "Segment first, then automate only the segment where automation is safe. Complexity and fraud indicators determine the path: clean low-value claims settle automatically within a defined envelope, anything with complexity, injury or fraud signals routes to a human with the analysis already assembled. The automation envelope is a business decision with a measured leakage cost, reviewed, not assumed.",
     phases: [
       {
         name: "Intake and claim understanding",
@@ -537,7 +537,7 @@ export const aiRegulated: ProjectRecord[] = [
     ],
     risks: [
       { risk: "Automated settlement pays claims that should have been questioned.", mitigation: "The envelope is bounded by value and claim type, leakage is measured continuously, and the envelope tightens automatically when leakage exceeds threshold." },
-      { risk: "Fraud models flag legitimate claimants unfairly.", mitigation: "Flags route to human investigation rather than refusal, with fairness monitoring across cohorts." },
+      { risk: "Fraud models flag legitimate claimants unfairly.", mitigation: "Flags route to human investigation, not refusal, with fairness monitoring across cohorts." },
       { risk: "Policy terms are misapplied at the date of loss.", mitigation: "Validation resolves the policy version in force at the loss date rather than the current version." },
     ],
     tags: ["Insurance", "Claims automation", "Fraud detection", "Segmentation", "Human in the loop"],
@@ -556,12 +556,12 @@ export const aiRegulated: ProjectRecord[] = [
     problem:
       "Commercial underwriters receive submissions as email threads with inconsistent attachments, and much of their day is spent assembling a picture before any judgement happens. Submissions are declined for capacity reasons that could have been identified in seconds, and appetite is applied inconsistently across a team.",
     approach:
-      "Prepare the submission, leave the risk judgement alone. The copilot extracts the exposure picture from whatever arrived, checks it against appetite and capacity, assembles comparable historic risks, and presents the underwriter with a referenced summary. Pricing and acceptance remain the underwriter's; the system's job is that they start from a complete picture rather than an inbox.",
+      "Prepare the submission, leave the risk judgement alone. The copilot extracts the exposure picture from whatever arrived, checks it against appetite and capacity, assembles comparable historic risks, and presents the underwriter with a referenced summary. Pricing and acceptance remain the underwriter's; the system's job is that they start from a complete picture instead of an inbox.",
     phases: [
       {
         name: "Submission intake and normalisation",
         detail:
-          "Parse email threads, schedules, surveys and broker formats into a normalised exposure record, flagging what is missing rather than guessing.",
+          "Parse email threads, schedules, surveys and broker formats into a normalised exposure record, flagging what is missing instead of guessing.",
         artefacts: ["Intake parsing", "Exposure schema", "Missing information flags"],
       },
       {
@@ -622,12 +622,12 @@ export const aiRegulated: ProjectRecord[] = [
     ],
     integrations: ["Policy administration", "Aggregation and exposure management", "Broker portals", "Reinsurance treaties"],
     outcomes: [
-      "Capacity and appetite declines happen in minutes rather than after days of work.",
+      "Capacity and appetite declines happen in minutes, not after days of work.",
       "Underwriters start from a complete, referenced picture instead of an email thread.",
       "The risk judgement and the price stay with the underwriter.",
     ],
     risks: [
-      { risk: "Extraction errors misstate the exposure.", mitigation: "Every fact in the summary cites its source document, and missing information is flagged rather than inferred." },
+      { risk: "Extraction errors misstate the exposure.", mitigation: "Every fact in the summary cites its source document, and missing information is flagged, not inferred." },
       { risk: "Appetite screening declines a risk the business wanted.", mitigation: "Early declines are reviewable with the reason shown, and appetite rules are versioned and owned by the portfolio team." },
       { risk: "Underwriters anchor on comparables that are not comparable.", mitigation: "Comparables show their differences explicitly and carry outcome data rather than a recommendation." },
     ],
@@ -647,7 +647,7 @@ export const aiRegulated: ProjectRecord[] = [
     problem:
       "Most transaction-monitoring alerts are false positives, and investigators spend their time re-gathering the same context to write the same closure narrative. Automating closure is tempting and dangerous: a wrongly auto-closed alert is a regulatory failure that is discovered years later.",
     approach:
-      "Automate the gathering, recommend the disposition, leave the decision with the investigator. The copilot assembles customer context, transaction history, prior dispositions and adverse media, drafts a narrative with every assertion sourced, and proposes an outcome. The investigator decides. Agreement rate between recommendation and decision is tracked as the quality metric, and the system is tuned on that rather than on throughput.",
+      "Automate the gathering, recommend the disposition, leave the decision with the investigator. The copilot assembles customer context, transaction history, prior dispositions and adverse media, drafts a narrative with every assertion sourced, and proposes an outcome. The investigator decides. Agreement rate between recommendation and decision is tracked as the quality metric, and the system is tuned on that, not on throughput.",
     phases: [
       {
         name: "Context assembly",
@@ -658,7 +658,7 @@ export const aiRegulated: ProjectRecord[] = [
       {
         name: "Sourced narrative drafting",
         detail:
-          "Draft the investigation narrative with every assertion linked to the underlying data, so review is verification rather than rewriting.",
+          "Draft the investigation narrative with every assertion linked to the underlying data, so review is verification instead of rewriting.",
         artefacts: ["Narrative templates", "Assertion sourcing", "Draft quality criteria"],
       },
       {
