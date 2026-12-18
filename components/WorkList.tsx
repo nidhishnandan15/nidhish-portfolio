@@ -13,7 +13,7 @@ export function WorkItem({ p, index }: { p: ProjectRecord; index?: number }) {
         {index !== undefined ? String(index).padStart(2, "0") : p.ref}
       </span>
       <div>
-        <h3>{p.title}</h3>
+        <h2>{p.title}</h2>
         <p>{p.tagline}</p>
         <div className="work-meta">
           <span>{p.industry}</span>

@@ -7,6 +7,7 @@ import { profile, roles, skillGroups } from "@/data/profile";
 import { deliveredProjects, registerCounts } from "@/data/projects";
 
 export const metadata: Metadata = {
+  alternates: { canonical: "/about/" },
   title: "About",
   description:
     "How Nidhish Nandan works, where he has worked, and what he can do: ten years of enterprise SaaS, ERP and AI-enabled delivery, with the full capability matrix and résumé.",
