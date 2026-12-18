@@ -1860,3 +1860,130 @@ span {
     position: static;
   }
 }
+
+/* ============================================================== brand mark
+   The portrait in a ring. The ring carries the motion so the face itself
+   never distorts, and every movement here is either a one-off on load or a
+   response to the reader's own pointer. */
+.mark {
+  position: relative;
+  display: inline-grid;
+  place-items: center;
+  flex: 0 0 auto;
+  width: 2.5rem;
+  height: 2.5rem;
+  border-radius: 50%;
+  background: var(--bg-2);
+  overflow: hidden;
+  isolation: isolate;
+}
+.mark[data-size="lg"] {
+  width: 5.5rem;
+  height: 5.5rem;
+}
+
+.mark-face {
+  width: 112%;
+  height: 112%;
+  object-fit: cover;
+  object-position: 50% 12%;
+  display: block;
+  transform: translateY(2%);
+  transition:
+    transform 480ms var(--ease-out),
+    filter 480ms var(--ease);
+  will-change: transform;
+}
+
+/* the ring sits above the face and is the only thing that animates on load */
+.mark-ring {
+  position: absolute;
+  inset: 0;
+  width: 100%;
+  height: 100%;
+  z-index: 1;
+  pointer-events: none;
+  transform: rotate(-90deg);
+}
+.mark-ring circle {
+  fill: none;
+  stroke-width: 3.5;
+}
+.mark-ring-track {
+  stroke: var(--line-2);
+}
+.mark-ring-draw {
+  stroke: var(--accent);
+  stroke-linecap: round;
+  stroke-dasharray: 295;
+  stroke-dashoffset: 295;
+  animation: mark-draw 1100ms var(--ease-out) 240ms forwards;
+}
+@keyframes mark-draw {
+  to {
+    stroke-dashoffset: 206;  /* leaves roughly a third of the ring drawn */
+  }
+}
+
+/* The resting state: a drift of barely over a pixel across six seconds. It
+   reads as alive without ever asking to be looked at. */
+@media (prefers-reduced-motion: no-preference) {
+  .mark-face {
+    animation: mark-drift 6s var(--ease) 1.4s infinite;
+  }
+}
+@keyframes mark-drift {
+  0%,
+  100% {
+    transform: translateY(2%) scale(1);
+  }
+  50% {
+    transform: translateY(0.6%) scale(1.018);
+  }
+}
+
+/* The response to a pointer: the ring closes, the portrait lifts. */
+.hdr-brand:hover .mark-ring-draw,
+.hdr-brand:focus-visible .mark-ring-draw,
+.ftr-brand:hover .mark-ring-draw {
+  animation: none;
+  stroke-dashoffset: 0;
+  transition: stroke-dashoffset 620ms var(--ease-out);
+}
+.hdr-brand:hover .mark-face,
+.hdr-brand:focus-visible .mark-face,
+.ftr-brand:hover .mark-face {
+  animation: none;
+  transform: translateY(-2%) scale(1.07);
+  filter: saturate(1.08);
+}
+
+/* The name and the mark travel together. */
+.hdr-brand,
+.ftr-brand {
+  display: inline-flex;
+  align-items: center;
+  gap: 0.7rem;
+  text-decoration: none;
+  color: inherit;
+  min-width: 0;
+}
+.ftr-brand {
+  gap: 1rem;
+  align-items: center;
+  margin-bottom: 0.75rem;
+}
+
+@media (prefers-reduced-motion: reduce) {
+  .mark-ring-draw {
+    animation: none;
+    stroke-dashoffset: 206;
+  }
+  .mark-face,
+  .hdr-brand:hover .mark-face,
+  .ftr-brand:hover .mark-face {
+    animation: none;
+    transform: translateY(2%);
+    transition: none;
+  }
+}

@@ -1,6 +1,7 @@
 "use client";
 
 import Link from "next/link";
+import BrandMark from "@/components/BrandMark";
 import { usePathname } from "next/navigation";
 import { useEffect, useRef, useState } from "react";
 import { profile } from "@/data/profile";
@@ -62,8 +63,9 @@ export function Header() {
   return (
     <header className="hdr" data-scrolled={scrolled}>
       <div className="wrap hdr-in">
-        <Link href="/" className="hdr-name">
-          Nidhish Nandan
+        <Link href="/" className="hdr-brand" aria-label={`${profile.name}, home`}>
+          <BrandMark size="sm" decorative />
+          <span className="hdr-name">Nidhish Nandan</span>
         </Link>
 
         <nav className="hdr-nav" data-open={open} aria-label="Main">
@@ -102,9 +104,10 @@ export function Footer() {
       <div className="wrap">
         <div className="ftr-grid">
           <div>
-            <p className="hdr-name" style={{ marginBottom: "0.5rem" }}>
-              Nidhish Nandan
-            </p>
+            <Link href="/" className="ftr-brand">
+              <BrandMark size="lg" decorative />
+              <span className="hdr-name">Nidhish Nandan</span>
+            </Link>
             <p className="faint" style={{ fontSize: "var(--t-sm)", margin: 0 }}>
               {profile.roleShort} · {profile.location}
             </p>
