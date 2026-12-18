@@ -227,3 +227,14 @@ describe("prose style", () => {
     expect(offenders).toEqual([]);
   });
 });
+
+describe("brand mark", () => {
+  it("ships both the mark and its retina source", async () => {
+    const { existsSync, statSync } = await import("node:fs");
+    for (const f of ["public/img/mark.webp", "public/img/mark@2x.webp"]) {
+      expect(existsSync(f), `${f} is missing`).toBe(true);
+      // a mark that grows past ~60KB is being served larger than it renders
+      expect(statSync(f).size).toBeLessThan(60_000);
+    }
+  });
+});
