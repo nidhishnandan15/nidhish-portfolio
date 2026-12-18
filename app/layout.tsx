@@ -73,12 +73,17 @@ export const metadata: Metadata = {
 };
 
 export const viewport: Viewport = {
+  // These tint the browser chrome on a phone, so they have to be the page's
+  // real background. They were left behind by an earlier blue palette.
   themeColor: [
-    { media: "(prefers-color-scheme: dark)", color: "#06121f" },
-    { media: "(prefers-color-scheme: light)", color: "#f4f6f8" },
+    { media: "(prefers-color-scheme: dark)", color: "#0b0906" },
+    { media: "(prefers-color-scheme: light)", color: "#fbf8f4" },
   ],
   width: "device-width",
   initialScale: 1,
+  // Draw behind the notch and the home indicator; the safe-area insets in
+  // the stylesheet keep content clear of both.
+  viewportFit: "cover",
 };
 
 const personSchema = {

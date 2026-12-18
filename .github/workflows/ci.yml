@@ -45,7 +45,7 @@ jobs:
           retention-days: 14
 
   layout:
-    name: Layout (320px to 1440px)
+    name: Layout (320px to 2560px, landscape, touch, 200% text)
     runs-on: ubuntu-latest
     steps:
       - uses: actions/checkout@v7

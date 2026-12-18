@@ -95,7 +95,8 @@ export const COLLECT = `(() => {
     const wordWidth = probe.getBoundingClientRect().width;
     // a column that cannot fit its own longest word will break mid-word or
     // set one word per line
-    if (wordWidth > 0 && r.width + 1 < wordWidth && cs.overflowWrap !== 'break-word' && cs.wordBreak !== 'break-all' && cs.hyphens !== 'auto') {
+    if (wordWidth > 0 && r.width + 1 < wordWidth && cs.overflowWrap !== 'break-word' && cs.overflowWrap !== 'anywhere' &&
+        cs.wordBreak !== 'break-all' && cs.hyphens !== 'auto') {
       faults.push({ kind: 'text-too-narrow',
         detail: describe(el) + ' is ' + Math.round(r.width) + 'px but needs ' +
                 Math.round(wordWidth) + 'px for "' + longest.slice(0, 24) + '"' });
