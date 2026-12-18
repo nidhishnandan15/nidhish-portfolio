@@ -299,7 +299,7 @@ a {
   display: none;
 }
 
-@media (max-width: 860px) {
+@media (max-width: 53.75em) {
   .hdr-nav {
     display: none;
   }
@@ -344,9 +344,9 @@ a {
     radial-gradient(ellipse 60% 40% at 15% 85%, var(--accent-soft), transparent 70%);
 }
 
-@media (max-width: 900px) {}
+@media (max-width: 56.25em) {}
 
-@media (max-width: 900px) {
+@media (max-width: 56.25em) {
 }
 
 /* ---------- Buttons ------------------------------------------------------ */
@@ -472,7 +472,7 @@ a {
   gap: 0.9rem;
 }
 
-@media (max-width: 760px) {
+@media (max-width: 47.5em) {
   .work-item {
     grid-template-columns: 2.5rem minmax(0, 1fr);
   }
@@ -609,7 +609,7 @@ select.chip {
   align-items: start;
 }
 
-@media (max-width: 960px) {
+@media (max-width: 60em) {
   .detail-grid {
     grid-template-columns: 1fr;
   }
@@ -636,7 +636,7 @@ select.chip {
   background: var(--surface);
 }
 
-@media (max-width: 960px) {
+@media (max-width: 60em) {
   .facts {
     position: static;
   }
@@ -781,7 +781,7 @@ select.chip {
   line-height: 1.55;
 }
 
-@media (max-width: 680px) {
+@media (max-width: 42.5em) {
   .risk {
     grid-template-columns: 1fr;
     gap: 0.5rem;
@@ -916,7 +916,7 @@ select.chip {
   border-top: 1px solid var(--line);
 }
 
-@media (max-width: 760px) {
+@media (max-width: 47.5em) {
   .role {
     grid-template-columns: 1fr;
     gap: 0.6rem;
@@ -1080,7 +1080,7 @@ select.chip {
 /* ---------- Mobile ergonomics -------------------------------------------- */
 /* Width goes to 1024 rather than the mobile breakpoint: a tablet sits above
    it, and pointer: coarse alone cannot be relied on. */
-@media (pointer: coarse), (max-width: 1024px) {
+@media (pointer: coarse), (max-width: 64em) {
   /* Restored after a stylesheet rewrite dropped them: the wordmark and the
      nav links fall below 44px without these. */
   .hdr-name,
@@ -1176,6 +1176,7 @@ select.chip {
 .hero-photo {
   position: relative;
   min-height: min(94vh, 880px);
+  min-height: min(94svh, 880px);
   display: flex;
   align-items: flex-end;
   overflow: hidden;
@@ -1307,7 +1308,7 @@ select.chip {
   line-height: 1.35;
 }
 
-@media (max-width: 860px) {
+@media (max-width: 53.75em) {
   .hero-photo {
     min-height: auto;
   }
@@ -1382,7 +1383,7 @@ select.chip {
   line-height: 1.7;
 }
 
-@media (max-width: 860px) {
+@media (max-width: 53.75em) {
   .band img {
     object-position: 70% center;
   }
@@ -1499,7 +1500,7 @@ select.chip {
   font-weight: 650;
 }
 
-@media (max-width: 860px) {
+@media (max-width: 53.75em) {
   .page-head {
     min-height: auto;
   }
@@ -1517,7 +1518,7 @@ select.chip {
 
 /* Links inside the facts panel are tap targets on a phone; the panel's own
    padding does not make the anchor itself tappable. */
-@media (pointer: coarse), (max-width: 1024px) {
+@media (pointer: coarse), (max-width: 64em) {
   .facts dd a {
     display: inline-flex;
     align-items: center;
@@ -1607,7 +1608,7 @@ select.chip {
   color: var(--muted);
   margin-bottom: 1.1rem;
 }
-@media (max-width: 720px) {
+@media (max-width: 45em) {
   .method-stage {
     grid-template-columns: 1fr;
     gap: 0.5rem;
@@ -1647,7 +1648,7 @@ select.chip {
   color: var(--muted);
   font-size: var(--t-sm);
 }
-@media (max-width: 760px) {
+@media (max-width: 47.5em) {
   .method-brief li {
     grid-template-columns: 2.5rem minmax(0, 1fr);
   }
@@ -1715,12 +1716,20 @@ select.chip {
    At 320px a long technical word such as "implementation" is wider than the
    column the heading sits in. Hyphenation is the typographic answer; the
    break-word fallback only applies if the browser has no dictionary. */
+/* Display type should not hyphenate: "Enterprise prod-ucts, from require-ment"
+   is worse than a slightly tighter line. Hyphenation is kept only for the
+   narrowest screens, where a single long technical word genuinely cannot
+   fit the column and the alternative is a mid-word break with no hyphen. */
 h1, h2, h3, .section-title, .page-head h1, .hero-photo h1 {
-  hyphens: auto;
   overflow-wrap: break-word;
 }
+@media (max-width: 23.75em) {
+  h1, h2, h3, .section-title, .page-head h1, .hero-photo h1 {
+    hyphens: auto;
+  }
+}
 
-@media (max-width: 380px) {
+@media (max-width: 23.75em) {
   /* the filter row becomes a single column rather than overflowing */
   .filters {
     flex-direction: column;
@@ -1728,5 +1737,126 @@ h1, h2, h3, .section-title, .page-head h1, .hero-photo h1 {
   }
   .filters > * {
     width: 100%;
+  }
+}
+
+
+/* ------------------------------------------------- enlarged text
+   WCAG 1.4.4: the layout has to survive the reader doubling the text size.
+   Every rule below fixes something that overflowed when it was doubled. */
+
+/* A button row must wrap before it pushes a button off the screen. */
+.btns,
+.btn-row {
+  flex-wrap: wrap;
+}
+.btns .btn,
+.btn-row .btn {
+  max-width: 100%;
+}
+
+/* The register row collapses to two columns on a narrow screen, which left
+   the status pill as a third item with no track of its own. Give it a row. */
+@media (max-width: 47.5em) {
+  .work-item > .work-right {
+    grid-column: 1 / -1;
+    justify-self: start;
+  }
+}
+
+/* The contact facts list uses a fixed label column. Doubled, that column is
+   wider than the screen, so below this width the pairs stack. */
+@media (max-width: 47.5em) {
+  .facts {
+    grid-template-columns: minmax(0, 1fr);
+    gap: 0.25rem 0;
+  }
+}
+
+/* An email address or a profile URL has no spaces to break at. */
+.facts dd,
+.facts dd a,
+.ftr-links a {
+  overflow-wrap: anywhere;
+}
+
+/* Compound words such as "Cross-functional" must be allowed to break at the
+   hyphen when the column is narrower than the word. */
+body,
+p,
+li,
+dd,
+span {
+  overflow-wrap: break-word;
+}
+
+/* A control that exists to be tapped does not need to grow with the reading
+   text. Left uncapped, the header buttons doubled to 88px and pushed the row
+   past the right edge of a 390px screen. The floor keeps the 44px touch
+   target; the ceiling keeps the header on the screen. */
+.burger,
+.hdr-tools button {
+  width: clamp(2.75rem, 2.75rem, 56px);
+  height: clamp(2.75rem, 2.75rem, 56px);
+  flex: 0 0 auto;
+}
+.hdr-tools {
+  flex-shrink: 0;
+}
+.hdr .wrap {
+  gap: 0.75rem;
+}
+.hdr-name {
+  min-width: 0;
+  overflow-wrap: anywhere;
+}
+
+/* --------------------------------------------------- notch and home bar
+   viewportFit: cover lets the full-bleed photography reach the edges of a
+   notched phone. These insets keep the content itself clear of the notch in
+   landscape and of the home indicator at the bottom. They resolve to zero on
+   every device that has neither. */
+/* .wrap is sized by width and centred, so the inset belongs in the width
+   calculation. Adding padding would fight the rule above it. A full-bleed
+   photograph still reaches the edge; only the text column moves. */
+.wrap {
+  width: min(1240px, 100% - 2.5rem - env(safe-area-inset-left) - env(safe-area-inset-right));
+}
+.wrap-narrow {
+  width: min(780px, 100% - 2.5rem - env(safe-area-inset-left) - env(safe-area-inset-right));
+}
+.hdr {
+  padding-top: env(safe-area-inset-top);
+}
+.ftr {
+  padding-bottom: max(2rem, env(safe-area-inset-bottom));
+}
+
+
+/* ------------------------------------------------- short landscape
+   A phone on its side is around 390px tall. A hero asking for 94% of that
+   leaves no room for the heading, the paragraph and the buttons, so the
+   content sat on the bottom edge. Here the band sizes to its content. */
+@media (orientation: landscape) and (max-height: 32em) {
+  .hero-photo {
+    min-height: auto;
+    padding-block: 0;
+  }
+  /* The narrow-screen rule reserves room below the heading for a stats bar
+     that wraps onto two rows. On a phone held sideways the bar sits on one
+     row and that reservation made the hero 964px tall on a 390px screen,
+     so the first thing a reader saw was the photograph and nothing else. */
+  .hero-photo-inner {
+    padding-block: 4.5rem 2rem;
+  }
+  .page-head {
+    min-height: auto;
+    padding-block: 5rem 1.75rem;
+  }
+  .hero-photo h1 {
+    font-size: clamp(1.9rem, 4.4vw, 2.6rem);
+  }
+  .stats-bar {
+    position: static;
   }
 }
