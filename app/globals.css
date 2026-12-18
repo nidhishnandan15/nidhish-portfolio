@@ -212,15 +212,6 @@ a {
   padding-block: 1rem;
 }
 
-.hdr-name {
-  font-family: var(--font-display), sans-serif;
-  font-size: var(--t-md);
-  font-weight: 700;
-  letter-spacing: -0.03em;
-  display: inline-flex;
-  align-items: center;
-}
-
 .hdr-nav {
   display: flex;
   gap: 1.9rem;
@@ -1081,9 +1072,8 @@ select.chip {
 /* Width goes to 1024 rather than the mobile breakpoint: a tablet sits above
    it, and pointer: coarse alone cannot be relied on. */
 @media (pointer: coarse), (max-width: 64em) {
-  /* Restored after a stylesheet rewrite dropped them: the wordmark and the
-     nav links fall below 44px without these. */
-  .hdr-name,
+  /* The brand link and the nav links fall below 44px without these. */
+  .lockup[data-size="sm"],
   .hdr-nav a {
     min-height: 44px;
     display: inline-flex;
@@ -1711,7 +1701,6 @@ select.chip {
   margin-top: 1.5rem;
 }
 
-
 /* ------------------------------------------------------- narrow screens
    At 320px a long technical word such as "implementation" is wider than the
    column the heading sits in. Hyphenation is the typographic answer; the
@@ -1739,7 +1728,6 @@ h1, h2, h3, .section-title, .page-head h1, .hero-photo h1 {
     width: 100%;
   }
 }
-
 
 /* ------------------------------------------------- enlarged text
    WCAG 1.4.4: the layout has to survive the reader doubling the text size.
@@ -1806,9 +1794,8 @@ span {
 .hdr .wrap {
   gap: 0.75rem;
 }
-.hdr-name {
+.lockup-name {
   min-width: 0;
-  overflow-wrap: anywhere;
 }
 
 /* --------------------------------------------------- notch and home bar
@@ -1831,7 +1818,6 @@ span {
 .ftr {
   padding-bottom: max(2rem, env(safe-area-inset-bottom));
 }
-
 
 /* ------------------------------------------------- short landscape
    A phone on its side is around 390px tall. A hero asking for 94% of that
@@ -1856,15 +1842,28 @@ span {
   .hero-photo h1 {
     font-size: clamp(1.9rem, 4.4vw, 2.6rem);
   }
-  .stats-bar {
-    position: static;
-  }
 }
 
-/* ============================================================== brand mark
-   The portrait in a ring. The ring carries the motion so the face itself
-   never distorts, and every movement here is either a one-off on load or a
-   response to the reader's own pointer. */
+/* ================================================================== logo
+   Portrait, wordmark and role line. The ring is the only animated part, so
+   the face never distorts, and it draws from the accent token so the logo
+   re-colours itself with the theme. */
+
+.lockup {
+  display: inline-flex;
+  align-items: center;
+  gap: 0.75rem;
+  text-decoration: none;
+  color: inherit;
+  min-width: 0;
+}
+.lockup[data-layout="stack"] {
+  flex-direction: column;
+  gap: 1rem;
+  text-align: center;
+}
+
+/* ---------------------------------------------------------------- the mark */
 .mark {
   position: relative;
   display: inline-grid;
@@ -1877,9 +1876,13 @@ span {
   overflow: hidden;
   isolation: isolate;
 }
+.mark[data-size="md"] {
+  width: 4.5rem;
+  height: 4.5rem;
+}
 .mark[data-size="lg"] {
-  width: 5.5rem;
-  height: 5.5rem;
+  width: 8.25rem;
+  height: 8.25rem;
 }
 
 .mark-face {
@@ -1889,13 +1892,9 @@ span {
   object-position: 50% 12%;
   display: block;
   transform: translateY(2%);
-  transition:
-    transform 480ms var(--ease-out),
-    filter 480ms var(--ease);
-  will-change: transform;
+  transition: transform 480ms var(--ease-out), filter 480ms var(--ease);
 }
 
-/* the ring sits above the face and is the only thing that animates on load */
 .mark-ring {
   position: absolute;
   inset: 0;
@@ -1903,87 +1902,185 @@ span {
   height: 100%;
   z-index: 1;
   pointer-events: none;
-  transform: rotate(-90deg);
+  transform: rotate(-120deg);
 }
 .mark-ring circle {
   fill: none;
-  stroke-width: 3.5;
+  stroke-width: 4;
 }
 .mark-ring-track {
   stroke: var(--line-2);
 }
+/* The arc: bright, open at the lower left, as in the reference. */
 .mark-ring-draw {
   stroke: var(--accent);
   stroke-linecap: round;
-  stroke-dasharray: 295;
-  stroke-dashoffset: 295;
-  animation: mark-draw 1100ms var(--ease-out) 240ms forwards;
+  stroke-dasharray: 292;
+  stroke-dashoffset: 292;
+  animation: mark-draw 1200ms var(--ease-out) 220ms forwards;
+  filter: drop-shadow(0 0 4px color-mix(in srgb, var(--accent) 55%, transparent));
 }
 @keyframes mark-draw {
   to {
-    stroke-dashoffset: 206;  /* leaves roughly a third of the ring drawn */
+    stroke-dashoffset: 94;
   }
 }
 
-/* The resting state: a drift of barely over a pixel across six seconds. It
-   reads as alive without ever asking to be looked at. */
-@media (prefers-reduced-motion: no-preference) {
-  .mark-face {
-    animation: mark-drift 6s var(--ease) 1.4s infinite;
-  }
+/* ------------------------------------------------------------ the wordmark */
+.lockup-type {
+  display: flex;
+  flex-direction: column;
+  gap: 0.18rem;
+  min-width: 0;
 }
-@keyframes mark-drift {
-  0%,
-  100% {
-    transform: translateY(2%) scale(1);
-  }
-  50% {
-    transform: translateY(0.6%) scale(1.018);
-  }
+.lockup[data-layout="stack"] .lockup-type {
+  align-items: center;
+  gap: 0.45rem;
+}
+.lockup-name {
+  font-family: var(--font-display);
+  font-weight: 680;
+  letter-spacing: -0.025em;
+  line-height: 1;
+  font-size: 1.0625rem;
+  color: var(--text);
+  white-space: nowrap;
+}
+.lockup[data-size="md"] .lockup-name {
+  font-size: 1.6rem;
+}
+.lockup[data-size="lg"] .lockup-name {
+  font-size: clamp(1.9rem, 4.2vw, 2.6rem);
 }
 
-/* The response to a pointer: the ring closes, the portrait lifts. */
-.hdr-brand:hover .mark-ring-draw,
-.hdr-brand:focus-visible .mark-ring-draw,
-.ftr-brand:hover .mark-ring-draw {
+/* The role line, with a rule either side as in the first reference. */
+.lockup-role {
+  display: flex;
+  align-items: center;
+  gap: 0.5rem;
+  font-family: var(--font-mono);
+  font-size: 0.5625rem;
+  letter-spacing: 0.17em;
+  text-transform: uppercase;
+  color: var(--faint);
+  line-height: 1;
+  white-space: nowrap;
+}
+.lockup[data-size="md"] .lockup-role {
+  font-size: 0.6875rem;
+}
+.lockup[data-size="lg"] .lockup-role {
+  font-size: 0.8125rem;
+  letter-spacing: 0.2em;
+}
+.lockup-role i {
+  display: none;
+  height: 1px;
+  width: 1.75rem;
+  background: linear-gradient(to right, transparent, var(--accent));
+}
+.lockup-role i:last-child {
+  background: linear-gradient(to left, transparent, var(--accent));
+}
+/* the rules only earn their place at the larger sizes */
+.lockup[data-size="md"] .lockup-role i,
+.lockup[data-size="lg"] .lockup-role i {
+  display: block;
+}
+.lockup[data-size="lg"] .lockup-role i {
+  width: 2.75rem;
+}
+
+/* --------------------------------------------------------------- behaviour */
+.lockup:hover .mark-ring-draw,
+.lockup:focus-visible .mark-ring-draw {
   animation: none;
   stroke-dashoffset: 0;
-  transition: stroke-dashoffset 620ms var(--ease-out);
+  transition: stroke-dashoffset 640ms var(--ease-out);
 }
-.hdr-brand:hover .mark-face,
-.hdr-brand:focus-visible .mark-face,
-.ftr-brand:hover .mark-face {
-  animation: none;
+.lockup:hover .mark-face,
+.lockup:focus-visible .mark-face {
   transform: translateY(-2%) scale(1.07);
   filter: saturate(1.08);
 }
-
-/* The name and the mark travel together. */
-.hdr-brand,
-.ftr-brand {
-  display: inline-flex;
-  align-items: center;
-  gap: 0.7rem;
-  text-decoration: none;
-  color: inherit;
-  min-width: 0;
+.lockup:hover .lockup-role,
+.lockup:focus-visible .lockup-role {
+  color: var(--accent);
+  transition: color 320ms var(--ease);
 }
-.ftr-brand {
-  gap: 1rem;
-  align-items: center;
-  margin-bottom: 0.75rem;
+
+/* The role line is the first thing to go when the header runs out of room. */
+@media (max-width: 30em) {
+  .lockup[data-size="sm"] .lockup-role {
+    display: none;
+  }
 }
 
 @media (prefers-reduced-motion: reduce) {
   .mark-ring-draw {
     animation: none;
-    stroke-dashoffset: 206;
+    stroke-dashoffset: 94;
   }
   .mark-face,
-  .hdr-brand:hover .mark-face,
-  .ftr-brand:hover .mark-face {
+  .lockup:hover .mark-face,
+  .lockup:focus-visible .mark-face {
     animation: none;
     transform: translateY(2%);
     transition: none;
   }
+}
+
+/* The footer lockup is set at md, which is 359px wide before the gutters.
+   On a 320px screen that is wider than the page, so below this width it
+   steps down to the header's proportions. */
+@media (max-width: 30em) {
+  .lockup {
+    max-width: 100%;
+  }
+  .lockup[data-size="md"] .mark {
+    width: 2.75rem;
+    height: 2.75rem;
+  }
+  .lockup[data-size="md"] .lockup-name {
+    font-size: 1.125rem;
+  }
+  .lockup[data-size="md"] .lockup-role {
+    font-size: 0.5625rem;
+    letter-spacing: 0.12em;
+  }
+  .lockup[data-size="md"] .lockup-role i {
+    display: none;
+  }
+}
+
+/* A logo is identity, not reading matter. When someone doubles the text size
+   they want the content larger, not the mark, and an uncapped logo pushed
+   the footer 73px off a 390px screen. These ceilings let it grow a little
+   with the reader's setting and then stop. The role line is left to scale,
+   because at nine pixels it genuinely does need to. */
+.mark {
+  width: min(2.5rem, 44px);
+  height: min(2.5rem, 44px);
+}
+.mark[data-size="md"] {
+  width: min(4.5rem, 76px);
+  height: min(4.5rem, 76px);
+}
+.mark[data-size="lg"] {
+  width: min(8.25rem, 140px);
+  height: min(8.25rem, 140px);
+}
+.lockup-name {
+  font-size: min(1.0625rem, 19px);
+}
+.lockup[data-size="md"] .lockup-name {
+  font-size: min(1.6rem, 28px);
+}
+.lockup[data-size="lg"] .lockup-name {
+  font-size: clamp(1.9rem, 4.2vw, 2.6rem);
+}
+/* and a safety net: the type block drops below the mark before it overflows */
+.lockup {
+  flex-wrap: wrap;
+  max-width: 100%;
 }
