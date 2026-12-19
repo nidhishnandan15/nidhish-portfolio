@@ -21,7 +21,7 @@ export const profile = {
   email: "nidhishnandan15@gmail.com",
   phone: "+91 98154 04519",
   phoneHref: "+919815404519",
-  linkedin: "https://www.linkedin.com/in/nidhishnandan",
+  linkedin: "https://www.linkedin.com/in/nidhish-nandan-6b8412307",
   github: "https://github.com/nidhishnandan15",
   availability: "Open to senior delivery and architecture mandates",
   /** Used in the hero. Written to be read aloud in eight seconds. */
