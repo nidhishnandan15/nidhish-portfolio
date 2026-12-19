@@ -52,7 +52,7 @@ export default function ContactPage() {
                 <dt>LinkedIn</dt>
                 <dd>
                   <a href={profile.linkedin} target="_blank" rel="noopener noreferrer">
-                    linkedin.com/in/nidhishnandan
+                    {profile.linkedin.replace(/^https:\/\/(www\.)?/, "")}
                   </a>
                 </dd>
               </div>
@@ -60,7 +60,7 @@ export default function ContactPage() {
                 <dt>GitHub</dt>
                 <dd>
                   <a href={profile.github} target="_blank" rel="noopener noreferrer">
-                    github.com/nidhishnandan15
+                    {profile.github.replace(/^https:\/\/(www\.)?/, "")}
                   </a>
                 </dd>
               </div>

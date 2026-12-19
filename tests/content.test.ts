@@ -1,3 +1,4 @@
+import { readFileSync } from "node:fs";
 import { describe, expect, it } from "vitest";
 import {
   aiProjects,
@@ -10,6 +11,7 @@ import {
   registerCounts,
 } from "@/data/projects";
 import { STATUS, statusOf } from "@/data/status";
+import { profile } from "@/data/profile";
 
 /**
  * The site is 8,000+ lines of hand-written content. These tests exist because
@@ -235,6 +237,27 @@ describe("brand mark", () => {
       expect(existsSync(f), `${f} is missing`).toBe(true);
       // a mark that grows past ~60KB is being served larger than it renders
       expect(statSync(f).size).toBeLessThan(60_000);
+    }
+  });
+});
+
+describe("contact details", () => {
+  it("keeps every profile URL absolute and well formed", () => {
+    for (const [k, v] of Object.entries({ linkedin: profile.linkedin, github: profile.github })) {
+      expect(v, `${k} must be an absolute https URL`).toMatch(/^https:\/\/[^\s"']+$/);
+      expect(() => new URL(v)).not.toThrow();
+    }
+  });
+
+  it("never hardcodes a profile URL as display text", () => {
+    // The contact page used to print linkedin.com/in/nidhishnandan beside an
+    // href built from profile.linkedin. The two drifted apart and the site
+    // advertised a LinkedIn account that was not his.
+    const pages = ["app/contact/page.tsx", "components/Chrome.tsx", "app/page.tsx"];
+    for (const f of pages) {
+      const src = readFileSync(f, "utf8");
+      expect(src, `${f} spells a profile URL out instead of reading profile.*`)
+        .not.toMatch(/>\s*(www\.)?(linkedin\.com|github\.com)\//);
     }
   });
 });
