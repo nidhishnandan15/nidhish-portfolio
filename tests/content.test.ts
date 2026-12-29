@@ -228,6 +228,17 @@ describe("prose style", () => {
     }
     expect(offenders).toEqual([]);
   });
+
+  it("keeps em dashes out of package.json, escaped or not", async () => {
+    // JSON may hold an em dash as the literal character or as the six-character
+    // escape \u2014. The escape form reads as plain ASCII on disk, so a search
+    // for the character alone walks straight past it, which is how one survived
+    // the sweep that removed the rest.
+    const { readFileSync } = await import("node:fs");
+    const raw = readFileSync("package.json", "utf8");
+    expect(raw, "package.json holds a literal em dash").not.toContain("\u2014");
+    expect(raw, "package.json holds an escaped em dash").not.toContain("\\u2014");
+  });
 });
 
 describe("brand mark", () => {
